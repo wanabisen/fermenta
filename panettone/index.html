@@ -558,6 +558,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
     <div class="chips"><span class="chip">Calor estático</span><span class="chip">Sin vapor</span><span class="chip t">Sonda 92 °C en el centro</span></div>
     <div class="grid2">
       <ol class="steps">
+        <li>Precalienta el horno con la rejilla ya colocada a su altura (recuadro de abajo).</li>
         <li>A 1 dedo del borde, saca los moldes y deja secar la piel 10–20 min.</li>
         <li>Glassa según la tabla, azúcar perlado y almendras.</li>
         <li>Sin corte: la glassa se rompe sola.</li>
@@ -567,6 +568,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
       <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Glassa</th><th class="n">Horno</th><th class="n">Tiempo</th></tr></thead><tbody id="horno-mine"></tbody></table>
       <p class="note" style="padding:8px 10px">750 g y 900 g altos: tapa la cúpula con aluminio a los 30–35 min si se dora demasiado. Los tiempos de los moldes bajos son orientativos: fíate de la sonda.</p></div>
     </div>
+    <div class="callout info" id="rejilla-mine"></div>
   </div>
 </section>
 
@@ -621,7 +623,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
     <div style="display:grid;gap:8px;align-content:start"><h3>Carga del molde</h3>
       <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Masa total</th><th class="n">Cargar</th><th class="n">Sobrante</th></tr></thead><tbody id="carga"></tbody></table></div></div>
     <div style="display:grid;gap:8px;align-content:start"><h3>Glassa y horno</h3>
-      <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Glassa</th><th class="n">Horno</th><th class="n">Tiempo</th></tr></thead><tbody id="horno"></tbody></table></div>
+      <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Glassa</th><th class="n">Horno</th><th class="n">Tiempo</th><th class="n">Rejilla</th></tr></thead><tbody id="horno"></tbody></table></div>
       <p class="note">Glassa: un lote da ~220 g.</p></div>
   </div>
 </section>
@@ -643,6 +645,8 @@ const IMP2=[
 const CAC=[['Cacao puro en polvo',[9,15,22.5,27]],['Agua hirviendo',[20,35,53,65]],['Azúcar extra',[3,5,7.5,9]]];
 const LOAD=[345,575,860,1035], GLASSA=[40,65,95,115];
 const OVEN=[['300 g alto',0,'160 °C','28–35 min'],['500 g alto',1,'160 °C','35–42 min'],['500 g bajo',1,'160 °C','30–35 min'],['750 g alto',2,'155 °C','45–50 min'],['900 g alto',3,'155 °C','50–55 min'],['900 g bajo',3,'160 °C','40–45 min']];
+/* altura de rejilla en un horno doméstico de 5 alturas, contando desde abajo; [texto, nivel para ordenar] */
+const RACK={'300 g alto':['2ª o 3ª',2.5],'500 g alto':['2ª',2],'500 g bajo':['3ª (centro)',3],'750 g alto':['2ª',2],'900 g alto':['1ª o 2ª',1.5],'900 g bajo':['3ª (centro)',3]};
 const MOLDS=[['300 g alto',0,9,8.5],['500 g alto',1,13,9.5],['500 g bajo',1,15.5,5.5],['750 g alto',2,15.5,11],['900 g alto',3,17,12.5],['900 g bajo',3,21,7]];
 const counts=[0,1,0,0];
 const TIPO={1:'alto',3:'alto'};
@@ -679,12 +683,17 @@ function render(){
     const tag=i===0?' <span class="chip" style="background:var(--warn-soft);font-size:10.5px">revisa molde</span>':'';
     return `<tr><td>${S[i]}${tag}</td><td class="n">${fmtN(t)} g</td><td class="n"><b>${fmtN(LOAD[i])} g</b></td><td class="n">~${fmtN(s)} g</td></tr>`}).join('');
   // horno
-  document.getElementById('horno').innerHTML=OVEN.map(o=>`<tr><td>${o[0]}</td><td class="n">${GLASSA[o[1]]} g</td><td class="n">${o[2]}</td><td class="n">${o[3]}</td></tr>`).join('');
+  document.getElementById('horno').innerHTML=OVEN.map(o=>`<tr><td>${o[0]}</td><td class="n">${GLASSA[o[1]]} g</td><td class="n">${o[2]}</td><td class="n">${o[3]}</td><td class="n">${RACK[o[0]][0]}</td></tr>`).join('');
   const mine=IDX.filter(i=>counts[i]>0), none='<tr><td colspan="4" class="note">Elige tus panettones en Mi hornada.</td></tr>';
   const glT=counts.reduce((a,c,i)=>a+c*GLASSA[i],0);
   document.getElementById('glassa-note').innerHTML=mine.length?`Para tu hornada: <b>${fmtN(glT)} g</b> (${mine.map(i=>`${counts[i]}×${S[i].replace(' g','')} → ${GLASSA[i]} g cada uno`).join(' · ')}). El lote da ~220 g${glT>220?`: haz <b>${Math.ceil(glT/220)} lotes</b>`:''}.`:'Elige tus panettones en Mi hornada.';
   document.getElementById('cacao-mine').innerHTML=mine.length?`<div class="tbl" style="background:transparent;border:0"><table><thead><tr><th>Para tu hornada</th><th class="n">Total</th></tr></thead><tbody>${CAC.map(c=>`<tr><td>${c[0]}</td><td class="n">${fmt(counts.reduce((a,n,i)=>a+n*c[1][i],0))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Elige tus panettones en Mi hornada.</p>';
   document.getElementById('carga-mine').innerHTML=mine.length?mine.map(i=>{const t=totals(i);return `<tr><td>${counts[i]} × ${sizeName(i)}</td><td class="n">${fmtN(t)} g</td><td class="n"><b>${fmtN(LOAD[i])} g</b></td><td class="n">~${fmtN(t*0.97-LOAD[i])} g</td></tr>`}).join(''):none;
+  const myOven=OVEN.filter(o=>counts[o[1]]>0&&(!TIPO[o[1]]||o[0].endsWith(TIPO[o[1]])));
+  const low=myOven.slice().sort((a,b)=>RACK[a[0]][1]-RACK[b[0]][1])[0];
+  document.getElementById('rejilla-mine').innerHTML=`<b>Altura de la rejilla</b><span>${myOven.length?(myOven.length===1
+      ?`${myOven[0][0]}: <b>rejilla ${RACK[myOven[0][0]][0]}</b> contando desde abajo, en un horno de 5 alturas.`
+      :(new Set(myOven.map(o=>RACK[o[0]][0])).size===1?`Todos tus moldes: <b>rejilla ${RACK[low[0]][0]}</b> contando desde abajo, en un horno de 5 alturas.`:`${myOven.map(o=>`${o[0]} → ${RACK[o[0]][0]}`).join(' · ')}. Si van juntos, usa la del más alto: <b>rejilla ${RACK[low[0]][0]}</b>, y empieza a pinchar antes con la sonda los pequeños.`))+' ':''}Regla: entre la parte de arriba del molde y la resistencia superior deben quedar al menos 10–12 cm, porque el panettone crece 3–5 cm en el horno; mídelo en tu horno. Hornea sobre rejilla, no sobre bandeja, con los moldes a la misma altura y separados 3–4 cm. Si la base se dora demasiado, pon una bandeja vacía en el nivel de debajo.</span>`;
   document.getElementById('horno-mine').innerHTML=mine.length?OVEN.filter(o=>counts[o[1]]>0&&(!TIPO[o[1]]||o[0].endsWith(TIPO[o[1]]))).map(o=>`<tr><td>${o[0]}</td><td class="n">${GLASSA[o[1]]} g</td><td class="n">${o[2]}</td><td class="n">${o[3]}</td></tr>`).join(''):none;
   // needs
   const n=counts, any=n.some(x=>x>0);
