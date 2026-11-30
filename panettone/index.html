@@ -274,8 +274,17 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   .scroll,.tbl{overflow:visible}
   a{color:inherit;text-decoration:none}
   .tog,.step{display:none}
-  #anexo .grid2{display:block}
-  #anexo .grid2>div{margin-bottom:14px}
+  /* Chromium parte mal las rejillas entre páginas: en papel todo va en bloque, una cosa debajo de otra */
+  section,.phase,.phase .grid2,#anexo .grid2,.tandas-body,.tandas,.when-panel,.flow{display:block!important}
+  section>*+*,.phase>*+*,.phase .grid2>*+*,#anexo .grid2>*+*,.tandas-body>*+*,.tandas>*+*,.when-panel>*+*,.flow>*+*{margin-top:10px}
+  .phase{padding-top:12px}
+  .phase .grid2>*,#anexo .grid2>*{display:block}
+  .phase .grid2>div>*+*,#anexo .grid2>div>*+*{margin-top:8px}
+  .tbl,.callout,.panel,.br,.steps,fieldset,.day,.check>*{break-inside:avoid}
+  .tandas-body h3,#anexo h3{break-after:avoid}
+  .callout{display:block}
+  .callout>b:first-child{display:block;margin-bottom:3px}
+  body:not(.cacao):not(.printall) .only-cacao,body:not(.liq):not(.printall) .only-liq{display:none!important}
   .date-in,.print-row{display:none!important}
   .when-panel{border-color:var(--line)}
   .scroll>div,.gantt{min-width:0!important}
