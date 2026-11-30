@@ -175,6 +175,7 @@ tr.changed td:first-child::after{content:"corregido";margin-left:8px;font-family
 .tandas-body{display:grid;gap:12px}
 .tandas-body:empty{display:none}
 .tandas-body .tbl table{min-width:0}
+.tcol{background:var(--orange-soft)}
 .tsum{font-size:14px}
 .tsum b{font-weight:600}
 .tag-over{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:999px;background:var(--bad-soft);color:var(--bad);margin-left:6px}
@@ -764,11 +765,13 @@ const tl=k=>{const s=T2+k*STEP, mix=s+MIX;return {s,mix,mold:mix+1.25,oven:mix+7
 function hhmm(h){const t=8+h, day=Math.floor(t/24)-1;let H=Math.floor(t)%24,M=Math.round((t-Math.floor(t))*60);if(M===60){M=0;H=(H+1)%24}
   const c=`${String(H).padStart(2,'0')}:${String(M).padStart(2,'0')}`;return day===0?c:`${DS[dayAt(day).getDay()]} ${c}`}
 function wtable(B,rows,first,totLabel){
-  const head=`<tr><th>Ingrediente</th>${B.map((b,k)=>`<th class="n">${B.length>1?'Tanda '+LET[k]:'Todo'}<br><span style="text-transform:none;letter-spacing:0">${bdesc(b)}</span></th>`).join('')}</tr>`;
+  const many=B.length>1, all={items:B.flatMap(b=>b.items),m:B.reduce((t,b)=>t+b.m,0)};
+  const tc=(v,bold)=>many?`<td class="n tcol">${bold?'<b>':''}${v}${bold?'</b>':''}</td>`:'';
+  const head=`<tr><th>Ingrediente</th>${B.map((b,k)=>`<th class="n">${many?'Tanda '+LET[k]:'Todo'}<br><span style="text-transform:none;letter-spacing:0">${bdesc(b)}</span></th>`).join('')}${many?`<th class="n tcol">Total<br><span style="text-transform:none;letter-spacing:0">a preparar</span></th>`:''}</tr>`;
   let body='';
-  if(first) body+=`<tr><td><b>${first[0]}</b></td>${B.map(b=>`<td class="n"><b>${fmt(bsum(b,first[1]))}</b></td>`).join('')}</tr>`;
-  rows.forEach(r=>{body+=`<tr class="${r[2]||''}"><td>${r[0]}</td>${B.map(b=>`<td class="n">${r[1]?fmt(bsum(b,r[1])):'—'}</td>`).join('')}</tr>`});
-  body+=`<tr class="total"><td>${totLabel||'Total en el bol'}</td>${B.map(b=>`<td class="n">${fmtN(b.m)} g</td>`).join('')}</tr>`;
+  if(first) body+=`<tr><td><b>${first[0]}</b></td>${B.map(b=>`<td class="n"><b>${fmt(bsum(b,first[1]))}</b></td>`).join('')}${tc(fmt(bsum(all,first[1])),true)}</tr>`;
+  rows.forEach(r=>{body+=`<tr class="${r[2]||''}"><td>${r[0]}</td>${B.map(b=>`<td class="n">${r[1]?fmt(bsum(b,r[1])):'—'}</td>`).join('')}${tc(r[1]?fmt(bsum(all,r[1])):'—',true)}</tr>`});
+  body+=`<tr class="total"><td>${totLabel||'Total en el bol'}</td>${B.map(b=>`<td class="n">${fmtN(b.m)} g</td>`).join('')}${tc(fmtN(B.reduce((t,b)=>t+Math.round(b.m),0))+' g')}</tr>`;
   return `<div class="tbl"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
 function renderTandas(){
