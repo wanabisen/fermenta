@@ -345,8 +345,8 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   </div>
   <div class="panel tandas" id="tandas-panel">
     <div class="tandas-head"><h3>Tandas de amasado</h3>
-      <label class="capl" for="cap">Capacidad de tu amasadora <input type="number" id="cap" min="0.3" max="5" step="0.05" value="1.4" inputmode="decimal"> kg</label></div>
-    <p class="note">Por defecto 1,4 kg para la kMix KMX750 (Kenwood declara 1,35 kg). Cuenta el peso total de masa en el bol, chocolate incluido.</p>
+      <label class="capl" for="cap">Capacidad de tu amasadora <input type="number" id="cap" min="0.3" max="5" step="0.05" value="2.5" inputmode="decimal"> kg</label></div>
+    <p class="note">Por defecto 2,5 kg para la kMix KMX750: su manual admite 2,93 kg de masa enriquecida con el gancho en espiral (1,35 kg de harina), y se deja margen porque el panettone se amasa más rato. Cuenta el peso total de masa en el bol, chocolate incluido.</p>
     <div id="tandas" class="tandas-body"></div>
   </div>
 </section>
@@ -453,7 +453,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
         </ol>
         <div class="callout mix"><b>Con tu kMix KMX750 · gancho en espiral</b>
           <ul>
-            <li>Madre, agua y harina: <span class="mono">mín → 1</span> hasta unir. Desarrollo: <span class="mono">1</span>, como mucho <span class="mono">2</span> a ratos, hasta que la masa esté lisa.</li>
+            <li>Madre, agua y harina: <span class="mono">mín → 1</span> hasta unir. Desarrollo: <span class="mono">1</span> hasta que la masa esté lisa.</li>
             <li>Con poca masa (un solo molde de 300 o 500 g) la espiral puede girar sin atraparla: une los ingredientes 1–2 min con el batidor K a <span class="mono">mín</span> y cambia a la espiral.</li>
             <li>Azúcar y yemas: <span class="mono">1</span>, en tandas pequeñas y sin prisa. Mantequilla: <span class="mono">mín–1</span>.</li>
             <li>Cada 4–5 min, para, baja la masa del gancho y mide: objetivo 26 °C.</li>
@@ -495,10 +495,10 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
         <div class="callout mix"><b>Con tu kMix KMX750 · gancho en espiral</b>
           <ul>
             <li>Harina y 1º impasto: <span class="mono">1</span>, unos 15–20 min, hasta que la masa se despegue del bol y forme velo.</li>
-            <li>Azúcar<span class="only-cacao">, pasta de cacao</span> y yemas: <span class="mono">1</span>, en tandas pequeñas. Sube a <span class="mono">2</span> solo a ratos para recuperar el velo.</li>
+            <li>Azúcar<span class="only-cacao">, pasta de cacao</span> y yemas: <span class="mono">1</span>, en tandas pequeñas. Si cuesta recuperar el velo, dale más tiempo, no más velocidad.</li>
             <li>Aromas: <span class="mono">1</span>. Mantequilla: <span class="mono">mín–1</span>, en 3 tandas. Bassinage: <span class="mono">1</span>, en hilo.</li>
             <li>Chocolate: <span class="mono">mín</span>, 1 min.</li>
-            <li>No pases de <span class="mono">2</span> con el gancho. Si la masa pasa de 27 °C, bol y masa 10 min a la nevera.</li>
+            <li>No pases de <span class="mono">1</span> con el gancho: es lo que indica el manual. Como amasas más rato que los 4–9 min del manual, para un par de minutos si el motor se calienta. Si la masa pasa de 27 °C, bol y masa 10 min a la nevera.</li>
             <li>El batidor K desgarra la masa enriquecida: úsalo solo para arrancar el 1º impasto cuando hay poca masa.</li>
           </ul>
         </div>
@@ -721,7 +721,7 @@ bakeIn.addEventListener('change',()=>{if(!bakeIn.value)return;const [y,m,d]=bake
 /* tandas de amasado según la capacidad de la amasadora */
 const capIn=document.getElementById('cap');
 {const v=store.get('pan-cap'); if(v) capIn.value=v;}
-const capKg=()=>{const v=parseFloat(String(capIn.value).replace(',','.'));return isFinite(v)&&v>=0.3?v:1.4};
+const capKg=()=>{const v=parseFloat(String(capIn.value).replace(',','.'));return isFinite(v)&&v>=0.3?v:2.5};
 const imp1T=i=>sum(IMP1,i,true);
 const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 function pack(mass){
