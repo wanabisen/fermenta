@@ -409,7 +409,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
         <p class="note" id="glassa-note"></p>
       </div>
       <div class="panel only-cacao" style="display:grid;gap:8px;background:var(--cocoa-soft);border-color:var(--cocoa)"><span class="eyebrow" style="color:var(--cocoa)"><span class="dn" data-o="-1" data-cap="1" data-fmt="w">·</span> noche</span><h3>Pasta de cacao hidratada</h3>
-        <div class="tbl" style="background:transparent;border:0"><table><thead><tr><th>Por molde</th><th class="n">300</th><th class="n">500</th><th class="n">750</th><th class="n">900</th></tr></thead><tbody id="cacao-tbl"></tbody></table></div>
+        <div id="cacao-mine"></div>
         <ol class="steps"><li>Mezcla el cacao con el agua hirviendo hasta tener una pasta densa y brillante.</li><li>Enfría por completo en nevera.</li></ol>
         <p class="note">Pre-hidratar evita que el cacao robe agua a la red de gluten. Indica en tu hoja si usas cacao natural o alcalinizado.</p>
       </div>
@@ -439,9 +439,8 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="phase" style="--ph:var(--orange)">
     <div class="phase-head"><h3>3 · Primer impasto</h3><span class="when"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span> · ~21:00</span></div>
     <div class="chips"><span class="chip t">Masa final 26 °C</span><span class="chip t">Fermenta 26 °C (25,5–26,5)</span><span class="chip">12–14 h</span><span class="chip ph">Fin pH 5,2–5,4</span></div>
-    <div id="tandas-f3" class="tandas-body"></div>
     <div class="grid2">
-      <div class="tbl"><table><thead><tr><th>Ingrediente</th><th class="n">300</th><th class="n">500</th><th class="n">750</th><th class="n">900</th></tr></thead><tbody id="imp1"></tbody></table></div>
+      <div id="tandas-f3" class="tandas-body"></div>
       <div style="display:grid;gap:12px;align-content:start">
         <ol class="steps">
           <li>Disuelve la madre en rodajas en el agua fría.</li>
@@ -478,9 +477,8 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="phase" style="--ph:var(--orange)">
     <div class="phase-head"><h3>4 · Segundo impasto</h3><span class="when"><span class="dn" data-o="0" data-cap="1" data-fmt="wd">·</span> · ~10:45</span></div>
     <div class="chips"><span class="chip c">1º impasto a 18–20 °C</span><span class="chip t">Masa final 24–26 °C · máx. 27</span><span class="chip c">Bassinage helado</span></div>
-    <div id="tandas-f4" class="tandas-body"></div>
     <div class="grid2">
-      <div class="tbl"><table><thead><tr><th>Ingrediente</th><th class="n">300</th><th class="n">500</th><th class="n">750</th><th class="n">900</th></tr></thead><tbody id="imp2"></tbody></table></div>
+      <div id="tandas-f4" class="tandas-body"></div>
       <div style="display:grid;gap:12px;align-content:start">
         <ol class="steps" id="steps2">
           <li><b>Harina + leche en polvo + 1º impasto</b> enfriado. Amasa ~15 min hasta tener nervio.</li>
@@ -521,7 +519,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
           <li class="ctrl">Fermenta hasta que la masa esté a 1 dedo (~2 cm) del borde.</li>
         </ol>
       </div>
-      <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Masa total</th><th class="n">Cargar</th><th class="n">Sobrante</th></tr></thead><tbody id="carga"></tbody></table>
+      <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Masa total</th><th class="n">Cargar</th><th class="n">Sobrante</th></tr></thead><tbody id="carga-mine"></tbody></table>
         <p class="note" style="padding:8px 10px">Sobrante con un 3 % de pérdida en el amasado.<span class="only-cacao"> Con cacao sobra más masa, suficiente para un mini panettone.</span></p></div>
     </div>
     <div class="panel flow">
@@ -548,7 +546,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
         <li>Al salir, atraviesa la base con 2 brochetas a 1–2 cm del fondo y cuélgalo boca abajo de inmediato.</li>
         <li>Enfría boca abajo 8–12 h y luego guárdalo en bolsa.</li>
       </ol>
-      <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Glassa</th><th class="n">Horno</th><th class="n">Tiempo</th></tr></thead><tbody id="horno"></tbody></table>
+      <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Glassa</th><th class="n">Horno</th><th class="n">Tiempo</th></tr></thead><tbody id="horno-mine"></tbody></table>
       <p class="note" style="padding:8px 10px">750 g y 900 g altos: tapa la cúpula con aluminio a los 30–35 min si se dora demasiado. Los tiempos de los moldes bajos son orientativos: fíate de la sonda.</p></div>
     </div>
   </div>
@@ -589,6 +587,25 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
     <li><span class="sev lo">horno</span><span>Tabla separada para moldes altos y bajos, y glassa pesada por molde.</span></li>
     <li><span class="sev lo">texto</span><span>Rango único de pH de la madre (4,0–4,2), baño a las 08:00 y 1º impasto "enfriado", no "templado".</span></li>
   </ul>
+</section>
+
+<!-- ANEXO -->
+<section id="anexo">
+  <div><span class="eyebrow">Anexo</span><h2>Cantidades por molde</h2></div>
+  <p class="lead">Referencia para un solo panettone de cada tamaño. Para preparar tu hornada usa las tablas de cada fase, que ya están sumadas y repartidas en tandas.</p>
+  <div class="grid2">
+    <div style="display:grid;gap:8px;align-content:start"><h3>1º impasto</h3>
+      <div class="tbl"><table><thead><tr><th>Ingrediente</th><th class="n">300</th><th class="n">500</th><th class="n">750</th><th class="n">900</th></tr></thead><tbody id="imp1"></tbody></table></div></div>
+    <div style="display:grid;gap:8px;align-content:start"><h3>2º impasto</h3>
+      <div class="tbl"><table><thead><tr><th>Ingrediente</th><th class="n">300</th><th class="n">500</th><th class="n">750</th><th class="n">900</th></tr></thead><tbody id="imp2"></tbody></table></div></div>
+    <div class="only-cacao" style="gap:8px;align-content:start"><h3>Pasta de cacao</h3>
+      <div class="tbl"><table><thead><tr><th>Ingrediente</th><th class="n">300</th><th class="n">500</th><th class="n">750</th><th class="n">900</th></tr></thead><tbody id="cacao-tbl"></tbody></table></div></div>
+    <div style="display:grid;gap:8px;align-content:start"><h3>Carga del molde</h3>
+      <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Masa total</th><th class="n">Cargar</th><th class="n">Sobrante</th></tr></thead><tbody id="carga"></tbody></table></div></div>
+    <div style="display:grid;gap:8px;align-content:start"><h3>Glassa y horno</h3>
+      <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Glassa</th><th class="n">Horno</th><th class="n">Tiempo</th></tr></thead><tbody id="horno"></tbody></table></div>
+      <p class="note">Glassa: un lote da ~220 g.</p></div>
+  </div>
 </section>
 </div>
 
@@ -643,7 +660,12 @@ function render(){
     return `<tr><td>${S[i]}${tag}</td><td class="n">${fmtN(t)} g</td><td class="n"><b>${fmtN(LOAD[i])} g</b></td><td class="n">~${fmtN(s)} g</td></tr>`}).join('');
   // horno
   document.getElementById('horno').innerHTML=OVEN.map(o=>`<tr><td>${o[0]}</td><td class="n">${GLASSA[o[1]]} g</td><td class="n">${o[2]}</td><td class="n">${o[3]}</td></tr>`).join('');
-  document.getElementById('glassa-note').textContent=`Por molde: 300 g → ${GLASSA[0]} g · 500 g → ${GLASSA[1]} g · 750 g → ${GLASSA[2]} g · 900 g → ${GLASSA[3]} g. El lote da ~220 g.`;
+  const mine=IDX.filter(i=>counts[i]>0), none='<tr><td colspan="4" class="note">Elige tus panettones en Mi hornada.</td></tr>';
+  const glT=counts.reduce((a,c,i)=>a+c*GLASSA[i],0);
+  document.getElementById('glassa-note').innerHTML=mine.length?`Para tu hornada: <b>${fmtN(glT)} g</b> (${mine.map(i=>`${counts[i]}×${S[i].replace(' g','')} → ${GLASSA[i]} g cada uno`).join(' · ')}). El lote da ~220 g${glT>220?`: haz <b>${Math.ceil(glT/220)} lotes</b>`:''}.`:'Elige tus panettones en Mi hornada.';
+  document.getElementById('cacao-mine').innerHTML=mine.length?`<div class="tbl" style="background:transparent;border:0"><table><thead><tr><th>Para tu hornada</th><th class="n">Total</th></tr></thead><tbody>${CAC.map(c=>`<tr><td>${c[0]}</td><td class="n">${fmt(counts.reduce((a,n,i)=>a+n*c[1][i],0))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Elige tus panettones en Mi hornada.</p>';
+  document.getElementById('carga-mine').innerHTML=mine.length?mine.map(i=>{const t=totals(i);return `<tr><td>${counts[i]} × ${S[i]}</td><td class="n">${fmtN(t)} g</td><td class="n"><b>${fmtN(LOAD[i])} g</b></td><td class="n">~${fmtN(t*0.97-LOAD[i])} g</td></tr>`}).join(''):none;
+  document.getElementById('horno-mine').innerHTML=mine.length?OVEN.filter(o=>counts[o[1]]>0).map(o=>`<tr><td>${o[0]}</td><td class="n">${GLASSA[o[1]]} g</td><td class="n">${o[2]}</td><td class="n">${o[3]}</td></tr>`).join(''):none;
   // needs
   const n=counts, any=n.some(x=>x>0);
   const madre=n.reduce((a,c,i)=>a+c*IMP1[0][1][i],0);
@@ -776,7 +798,7 @@ function renderTandas(){
   const rows1=IMP1.map(r=>[r[2]==='opt'?r[0]+' · no suma al total':r[0],i=>r[1][i],r[2]==='opt'?'':'']);
   document.getElementById('tandas-f3').innerHTML=B1
     ?`<h3 style="font-size:15px">Tu 1º impasto · ${B1.length} tandas</h3><p class="note">${fmtN(tot1)} g en total: no cabe de una vez en tu amasadora. Amasa las tandas seguidas y júntalas en el mismo recipiente para fermentar.</p>${wtable(B1,rows1,null,'Total (sin reserva)')}`
-    :`<h3 style="font-size:15px">Tu 1º impasto · ${bdesc(all1[0])}</h3>${wtable(all1,rows1,null,'Total (sin reserva)')}<p class="note">Debajo, las cantidades por molde como referencia.</p>`;
+    :`<h3 style="font-size:15px">Tu 1º impasto · ${bdesc(all1[0])}</h3>${wtable(all1,rows1,null,'Total (sin reserva)')}<p class="note">Cantidades por molde: en el <a href="#anexo">Anexo</a>.</p>`;
   f4.innerHTML=(many?`<h3 style="font-size:15px">Tus tandas (${B2.length})</h3>${split}`:`<h3 style="font-size:15px">Tu amasado</h3>`)+w2;
 }
 capIn.addEventListener('input',()=>{store.set('pan-cap',capIn.value);render()});
@@ -909,7 +931,7 @@ document.getElementById('reset').addEventListener('click',()=>{done={};store.set
 /* pestañas de móvil */
 const TABS=[['plan','Plan','hornada'],['antes','Antes','mié–vie'],['sabado','Sábado','madre·1º'],['domingo','Domingo','2º·horno'],['control','Control','pH·lista']];
 document.querySelector('header.hero').dataset.tab='plan';
-Object.entries({hornada:'plan',calendario:'plan',ph:'control',fases:'antes sabado domingo',moldes:'control',checklist:'control',cambios:'control'})
+Object.entries({hornada:'plan',calendario:'plan',ph:'control',fases:'antes sabado domingo',moldes:'control',checklist:'control',cambios:'control',anexo:'control'})
   .forEach(([id,t])=>{document.getElementById(id).dataset.tab=t});
 const phases=[...document.querySelectorAll('.phase')], PT=['antes','antes','antes','sabado','sabado','domingo','domingo','domingo'];
 phases.forEach((p,i)=>{p.dataset.tab=PT[i];p.id='fase-'+i;p.style.scrollMarginTop=window.matchMedia('(max-width:700px)').matches?'12px':'64px'});
