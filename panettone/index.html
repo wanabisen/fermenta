@@ -179,6 +179,8 @@ tr.changed td:first-child::after{content:"corregido";margin-left:8px;font-family
 .tsum{font-size:14px}
 .tsum b{font-weight:600}
 .tag-over{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:999px;background:var(--bad-soft);color:var(--bad);margin-left:6px}
+.cacao-panel{gap:8px;background:var(--cocoa-soft);border-color:var(--cocoa)}
+body.cacao .cacao-panel,body.printall .cacao-panel{display:grid}
 .callout.mix{background:var(--almond-soft);border-color:var(--almond)}
 .callout ul{margin:2px 0 0;padding-left:18px;display:grid;gap:3px}
 
@@ -272,6 +274,8 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   .scroll,.tbl{overflow:visible}
   a{color:inherit;text-decoration:none}
   .tog,.step{display:none}
+  #anexo .grid2{display:block}
+  #anexo .grid2>div{margin-bottom:14px}
   .date-in,.print-row{display:none!important}
   .when-panel{border-color:var(--line)}
   .scroll>div,.gantt{min-width:0!important}
@@ -369,6 +373,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="legend">
     <span><i class="c-madre"></i>Masa madre</span><span><i class="c-masa"></i>Masa / fermentación</span><span><i class="c-cold"></i>Frío</span><span><i class="c-horno"></i>Horno</span><span><i class="c-freno"></i>Freno nocturno (si aplica)</span>
   </div>
+  <p class="note"><b>Temperaturas:</b> madre 28 °C · 1º impasto: masa y fermentación a 26 °C · 2º impasto: masa a 24–26 °C (máx. 27) · reposo en bloque 28 °C · fermentación final en el molde 30 °C · freno 18–19 °C.</p>
 </section>
 
 <!-- PH -->
@@ -411,7 +416,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
         <ol class="steps"><li>Mezcla con tenedor sin montar. Debe quedar una pasta densa.</li><li>Nevera. Sácala 30 min antes de usar.</li></ol>
         <p class="note" id="glassa-note"></p>
       </div>
-      <div class="panel only-cacao" style="display:grid;gap:8px;background:var(--cocoa-soft);border-color:var(--cocoa)"><span class="eyebrow" style="color:var(--cocoa)"><span class="dn" data-o="-1" data-cap="1" data-fmt="w">·</span> noche</span><h3>Pasta de cacao hidratada</h3>
+      <div class="panel only-cacao cacao-panel"><span class="eyebrow" style="color:var(--cocoa)"><span class="dn" data-o="-1" data-cap="1" data-fmt="w">·</span> noche</span><h3>Pasta de cacao hidratada</h3>
         <div id="cacao-mine"></div>
         <ol class="steps"><li>Mezcla el cacao con el agua hirviendo hasta tener una pasta densa y brillante.</li><li>Enfría por completo en nevera.</li></ol>
         <p class="note">Pre-hidratar evita que el cacao robe agua a la red de gluten. Indica en tu hoja si usas cacao natural o alcalinizado.</p>
@@ -820,14 +825,14 @@ function gantt(){
    ['1º impasto',[[13,26,'c-masa',n1>1?`1º impasto · ${n1} tandas`:'1º impasto','26 °C · 12–14 h'],[26,26.75,'c-cold','','']]]
   ];
   for(let k=0;k<nb;k++){const t=tl(k);
-    lanes.push([nb>1?`Tanda ${LET[k]}${B2[k]?' · '+bdesc(B2[k]):''}`:'2º y horno',[[t.s,t.mix,'c-masa','2º imp.','24–26 °C'],[t.mix,t.mold,'c-masa','Bloque',''],[t.mold,t.oven,'c-masa','Fermentación final','30 °C'],[t.oven,t.out,'c-horno','Horno',''],[t.out,Math.min(H,t.out+12),'c-cold','Boca abajo','8–12 h']]]);}
+    lanes.push([nb>1?`Tanda ${LET[k]}${B2[k]?' · '+bdesc(B2[k]):''}`:'2º y horno',[[t.s,t.mix,'c-masa','2º','masa 24–26 °C'],[t.mix,t.mold,'c-masa','Bloque',''],[t.mold,t.oven,'c-masa','Fermentación final','30 °C'],[t.oven,t.out,'c-horno','Horno',''],[t.out,Math.min(H,t.out+12),'c-cold','Boca abajo','8–12 h']]]);}
   lanes.push(['Con freno',[[MIX+T2+1.25,37,'c-masa','Fermentación','30 °C'],[37,47,'c-freno','Freno nocturno','18–19 °C'],[47,50.5,'c-masa','Reactivar','30 °C'],[50.5,51.8,'c-horno','',''] ]]);
   const ticks=[];for(let h=0;h<=H;h+=4){const clock=(8+h)%24;ticks.push(`<span class="g-tick" style="left:${P(h)}">${String(clock).padStart(2,'0')}h</span>`)}
   const days=[[0,dayW(-1,1)],[16,dayW(0,1)],[40,dayW(1,1)]].map(d=>`<span class="g-day" style="left:${P(d[0])}">${d[1]}</span>`).join('');
   const seps=[16,40].map(h=>`<span class="g-sep" style="left:${P(h)}"></span>`).join('');
   let html=`<div class="g-axis">${days}${ticks.join('')}</div>`;
   lanes.forEach(l=>{html+=`<div class="g-row"><div class="g-label">${l[0]}</div><div class="g-track">${seps}${l[1].map(b=>
-    `<div class="g-bar ${b[2]}" style="left:${P(b[0])};width:${W(b[0],b[1])}" title="${b[3]} ${b[4]}">${b[3]}${b[4]?`<small>${b[4]}</small>`:''}</div>`).join('')}</div></div>`});
+    `<div class="g-bar ${b[2]}" style="left:${P(b[0])};width:${W(b[0],b[1])}" title="${b[3]} ${b[4]}">${b[1]-b[0]<1.5?'':b[3]}${b[4]&&b[1]-b[0]>=3?`<small>${b[4]}</small>`:''}</div>`).join('')}</div></div>`});
   document.getElementById('gantt').innerHTML=html;
 }
 
