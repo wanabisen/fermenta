@@ -185,6 +185,12 @@ tr.changed td:first-child::after{content:"corregido";margin-left:8px;font-family
 .cam-bar i.full{background:var(--warn)}
 .cam-msg{font-size:13px;color:var(--bad);margin:0}
 .cam-msg:empty{display:none}
+.ciclos{display:grid;gap:10px}
+.cyc-btns{display:flex;flex-wrap:wrap;gap:6px}
+.cyc-btns button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.cyc-btns button[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+#ciclo-note:empty{display:none}
+body.cyc-later .c0-only{display:none!important}
 .tag-freno{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:999px;background:var(--cold-soft);color:var(--cold)}
 .tag-over{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:999px;background:var(--bad-soft);color:var(--bad);margin-left:6px}
 .cacao-panel{gap:8px;background:var(--cocoa-soft);border-color:var(--cocoa)}
@@ -374,6 +380,12 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
       <p class="note" style="margin-top:10px">De cada pieza toma solo la madre indicada; el resto, descártalo o guárdalo para mantenimiento. El 3º deja un 20 % de margen y una pieza de 50 g para seguir.</p>
     </div>
   </div>
+  <div class="panel ciclos" id="ciclos-panel" hidden>
+    <h3>Tu hornada en ciclos</h3>
+    <p class="note">Lo que no cabe a la vez en la cámara pasa a un ciclo que empieza un día más tarde. Elige un ciclo para ver sus fases, cantidades y horarios.</p>
+    <div class="cyc-btns" id="cyc-btns" role="tablist" aria-label="Ciclos"></div>
+    <div id="cyc-list"></div>
+  </div>
   <div class="panel tandas" id="tandas-panel">
     <div class="tandas-head"><h3>Tandas de amasado</h3>
       <label class="capl" for="cap">Capacidad de tu amasadora <input type="number" id="cap" min="0.3" max="5" step="0.05" value="2.5" inputmode="decimal"> kg</label></div>
@@ -456,6 +468,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 
   <!-- 2 -->
   <div class="phase" style="--ph:var(--almond)">
+    <div class="callout info" id="ciclo-note"></div>
     <div class="phase-head"><h3>2 · Día de la masa madre</h3><span class="when"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span> · 08:00 – 20:30</span></div>
     <div class="chips"><span class="chip t">28 °C</span><span class="chip">3,5–4 h por refresco</span><span class="chip ph">pH 4,0–4,2 · objetivo 4,1</span></div>
     <ol class="steps">
@@ -665,6 +678,7 @@ const OVEN=[['300 g alto',0,'160 °C','28–35 min'],['500 g alto',1,'160 °C','
 const RACK={'300 g alto':['2ª o 3ª',2.5],'500 g alto':['2ª',2],'500 g bajo':['3ª (centro)',3],'750 g alto':['2ª',2],'900 g alto':['1ª o 2ª',1.5],'900 g bajo':['3ª (centro)',3]};
 const MOLDS=[['300 g alto',0,9,8.5],['500 g alto',1,13,9.5],['500 g bajo',1,15.5,5.5],['750 g alto',2,15.5,11],['900 g alto',3,17,12.5],['900 g bajo',3,21,7]];
 const counts=[0,1,0,0];
+let CYC=[counts.slice()], ACT=0, CN=counts.slice();  /* ciclos de producción (un día más tarde cada uno) y ciclo que se muestra */
 const TIPO={1:'alto',3:'alto'};
 const sizeName=i=>TIPO[i]?`${S[i]} ${TIPO[i]}`:S[i];
 const body=document.body, tC=document.getElementById('t-cacao'), tL=document.getElementById('t-liq');
@@ -679,6 +693,9 @@ function totals(i){
 }
 function row(name,vals,cls){return `<tr class="${cls||''}"><td>${name}</td>${vals.map(v=>`<td class="n">${fmt(v)}</td>`).join('')}</tr>`}
 function render(){
+  const pl=planCycles(counts); CYC=pl.cycles; CYC_N=CYC.length; ACT=Math.min(ACT,CYC_N-1); CN=CYC[ACT];
+  body.classList.toggle('cyc-later',ACT>0);
+  renderCycles(pl);
   body.classList.toggle('cacao',cacao()); body.classList.toggle('liq',tL.checked);
   updateDays();
   // imp1
@@ -700,17 +717,17 @@ function render(){
     return `<tr><td>${S[i]}${tag}</td><td class="n">${fmtN(t)} g</td><td class="n"><b>${fmtN(LOAD[i])} g</b></td><td class="n">~${fmtN(s)} g</td></tr>`}).join('');
   // horno
   document.getElementById('horno').innerHTML=OVEN.map(o=>`<tr><td>${o[0]}</td><td class="n">${GLASSA[o[1]]} g</td><td class="n">${o[2]}</td><td class="n">${o[3]}</td><td class="n">${RACK[o[0]][0]}</td></tr>`).join('');
-  const mine=IDX.filter(i=>counts[i]>0), none='<tr><td colspan="4" class="note">Elige tus panettones en Mi hornada.</td></tr>';
-  const glT=counts.reduce((a,c,i)=>a+c*GLASSA[i],0);
-  document.getElementById('glassa-note').innerHTML=mine.length?`Para tu hornada: <b>${fmtN(glT)} g</b> (${mine.map(i=>`${counts[i]}×${S[i].replace(' g','')} → ${GLASSA[i]} g cada uno`).join(' · ')}). El lote da ~220 g${glT>220?`: haz <b>${Math.ceil(glT/220)} lotes</b>`:''}.`:'Elige tus panettones en Mi hornada.';
-  document.getElementById('cacao-mine').innerHTML=mine.length?`<div class="tbl" style="background:transparent;border:0"><table><thead><tr><th>Para tu hornada</th><th class="n">Total</th></tr></thead><tbody>${CAC.map(c=>`<tr><td>${c[0]}</td><td class="n">${fmt(counts.reduce((a,n,i)=>a+n*c[1][i],0))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Elige tus panettones en Mi hornada.</p>';
-  document.getElementById('carga-mine').innerHTML=mine.length?mine.map(i=>{const t=totals(i);return `<tr><td>${counts[i]} × ${sizeName(i)}</td><td class="n">${fmtN(t)} g</td><td class="n"><b>${fmtN(LOAD[i])} g</b></td><td class="n">~${fmtN(t*0.97-LOAD[i])} g</td></tr>`}).join(''):none;
-  const myOven=OVEN.filter(o=>counts[o[1]]>0&&(!TIPO[o[1]]||o[0].endsWith(TIPO[o[1]])));
+  const mine=IDX.filter(i=>CN[i]>0), none='<tr><td colspan="4" class="note">Elige tus panettones en Mi hornada.</td></tr>';
+  const glT=CN.reduce((a,c,i)=>a+c*GLASSA[i],0);
+  document.getElementById('glassa-note').innerHTML=mine.length?`Para tu hornada: <b>${fmtN(glT)} g</b> (${mine.map(i=>`${CN[i]}×${S[i].replace(' g','')} → ${GLASSA[i]} g cada uno`).join(' · ')}). El lote da ~220 g${glT>220?`: haz <b>${Math.ceil(glT/220)} lotes</b>`:''}.`:'Elige tus panettones en Mi hornada.';
+  document.getElementById('cacao-mine').innerHTML=mine.length?`<div class="tbl" style="background:transparent;border:0"><table><thead><tr><th>Para tu hornada</th><th class="n">Total</th></tr></thead><tbody>${CAC.map(c=>`<tr><td>${c[0]}</td><td class="n">${fmt(CN.reduce((a,n,i)=>a+n*c[1][i],0))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Elige tus panettones en Mi hornada.</p>';
+  document.getElementById('carga-mine').innerHTML=mine.length?mine.map(i=>{const t=totals(i);return `<tr><td>${CN[i]} × ${sizeName(i)}</td><td class="n">${fmtN(t)} g</td><td class="n"><b>${fmtN(LOAD[i])} g</b></td><td class="n">~${fmtN(t*0.97-LOAD[i])} g</td></tr>`}).join(''):none;
+  const myOven=OVEN.filter(o=>CN[o[1]]>0&&(!TIPO[o[1]]||o[0].endsWith(TIPO[o[1]])));
   const low=myOven.slice().sort((a,b)=>RACK[a[0]][1]-RACK[b[0]][1])[0];
   document.getElementById('rejilla-mine').innerHTML=`<b>Altura de la rejilla</b><span>${myOven.length?(myOven.length===1
       ?`${myOven[0][0]}: <b>rejilla ${RACK[myOven[0][0]][0]}</b> contando desde abajo, en un horno de 5 alturas.`
       :(new Set(myOven.map(o=>RACK[o[0]][0])).size===1?`Todos tus moldes: <b>rejilla ${RACK[low[0]][0]}</b> contando desde abajo, en un horno de 5 alturas.`:`${myOven.map(o=>`${o[0]} → ${RACK[o[0]][0]}`).join(' · ')}. Si van juntos, usa la del más alto: <b>rejilla ${RACK[low[0]][0]}</b>, y empieza a pinchar antes con la sonda los pequeños.`))+' ':''}Regla: entre la parte de arriba del molde y la resistencia superior deben quedar al menos 10–12 cm, porque el panettone crece 3–5 cm en el horno; mídelo en tu horno. Hornea sobre rejilla, no sobre bandeja, con los moldes a la misma altura y separados 3–4 cm. Si la base se dora demasiado, pon una bandeja vacía en el nivel de debajo.</span>`;
-  document.getElementById('horno-mine').innerHTML=mine.length?OVEN.filter(o=>counts[o[1]]>0&&(!TIPO[o[1]]||o[0].endsWith(TIPO[o[1]]))).map(o=>`<tr><td>${o[0]}</td><td class="n">${GLASSA[o[1]]} g</td><td class="n">${o[2]}</td><td class="n">${o[3]}</td></tr>`).join(''):none;
+  document.getElementById('horno-mine').innerHTML=mine.length?OVEN.filter(o=>CN[o[1]]>0&&(!TIPO[o[1]]||o[0].endsWith(TIPO[o[1]]))).map(o=>`<tr><td>${o[0]}</td><td class="n">${GLASSA[o[1]]} g</td><td class="n">${o[2]}</td><td class="n">${o[3]}</td></tr>`).join(''):none;
   // needs
   const n=counts, any=n.some(x=>x>0);
   const madre=n.reduce((a,c,i)=>a+c*IMP1[0][1][i],0);
@@ -721,22 +738,30 @@ function render(){
   const har=n.reduce((a,c,i)=>a+c*(IMP1[1][1][i]+IMP2[0][1][i]),0);
   const gl=n.reduce((a,c,i)=>a+c*GLASSA[i],0);
   const pn=n.reduce((a,c,i)=>a+c*IMP2[2][1][i],0), cr=n.reduce((a,c,i)=>a+c*IMP2[3][1][i],0);
-  const need=madre*1.2+50, up=(x,h)=>Math.max(50,Math.ceil(x/(2+h)/5)*5);
-  const inp=up(need,.45), in2=up(inp*1.1,.45), in1=up(in2*1.1,.45), inF=up(in1*1.15,.44);
-  const RF=[[inF,.44],[in1,.45],[in2,.45],[inp,.45]];
+  const up=(x,h)=>Math.max(50,Math.ceil(x/(2+h)/5)*5);
+  /* cadena de refrescos por ciclo, de atrás adelante: cada ciclo guarda una pieza del 3º para el siguiente */
+  const MC=CYC.map(cn=>cn.reduce((a,c,i)=>a+c*IMP1[0][1][i],0)), CH=[];
+  for(let c=CYC_N-1;c>=0;c--){const keep=c<CYC_N-1?Math.max(50,Math.ceil(CH[c+1].in1*1.15/5)*5):50;
+    const inp=up(MC[c]*1.2+keep,.45), in2=up(inp*1.1,.45), in1=up(in2*1.1,.45);CH[c]={inp,in2,in1,keep};}
+  const inF=up(CH[0].in1*1.15,.44), ch=CH[ACT], piece=ACT>0?CH[ACT-1].keep:0;
+  const RF=[[inF,.44],[ch.in1,.45],[ch.in2,.45],[ch.inp,.45]];
   const inTh=up(inF*1.1,.44), inW=Math.max(20,Math.ceil(inTh*1.5/3.75/5)*5);
-  const liqOn=tL.checked, flourRef=RF.reduce((a,r)=>a+r[0],0)+(liqOn?inTh+inW*2:0);
+  const liqOn=tL.checked, flourRef=inF+CH.reduce((a,x)=>a+x.in1+x.in2+x.inp,0)+(liqOn?inTh+inW*2:0);
   document.querySelectorAll('.rfw').forEach(el=>el.textContent=`${inW} g madre líquida + ${inW*2} g harina + ${Math.round(inW*0.75)} g agua tibia`);
   document.querySelectorAll('.rft-m').forEach(el=>el.textContent=`${inTh} g`);
   document.querySelectorAll('.rft').forEach(el=>el.textContent=`${inTh} g madre + ${inTh} g harina + ${Math.round(inTh*0.44)} g agua`);
-  const lit=Math.max(1,Math.ceil(inF*2.44/250));
+  const lit=Math.max(1,Math.ceil((ACT>0?piece:inF*2.44)/250));
   document.getElementById('bano').textContent=`${lit} L de agua tibia + ${lit*2} g de azúcar`;
   document.querySelectorAll('.rf').forEach(el=>{const [m,h]=RF[+el.dataset.k];el.textContent=`${m} g madre + ${m} g harina + ${Math.round(m*h)} g agua`});
   const rfName=[`${dayW(-2,1)} 20:00`,`${dayW(-1,1)} 08:30 · 1º`,`12:30 · 2º`,`16:30 · 3º`];
-  document.getElementById('refrescos').innerHTML=(liqOn?`<tr class="only-liq"><td>${dayW(-4,1)} · conversión</td><td class="n">${inW} g líq.</td><td class="n">${inW*2} g</td><td class="n">${Math.round(inW*0.75)} g</td><td class="n">${fmtN(inW*3.75)} g</td></tr><tr class="only-liq"><td>${dayW(-3,1)} · refuerzo</td><td class="n">${inTh} g</td><td class="n">${inTh} g</td><td class="n">${Math.round(inTh*0.44)} g</td><td class="n">${fmtN(inTh*2.44)} g</td></tr>`:'')+RF.map(([m,h],k)=>`<tr><td>${rfName[k]}</td><td class="n">${m} g</td><td class="n">${m} g</td><td class="n">${Math.round(m*h)} g</td><td class="n">${fmtN(m*(2+h))} g</td></tr>`).join('');
+  const rrow=(n,m,h,label)=>`<tr><td>${n}</td><td class="n">${m} g${label||''}</td><td class="n">${m} g</td><td class="n">${Math.round(m*h)} g</td><td class="n">${fmtN(m*(2+h))} g</td></tr>`;
+  document.getElementById('refrescos').innerHTML=(ACT===0?(liqOn?`<tr class="only-liq"><td>${dayW(-4,1)} · conversión</td><td class="n">${inW} g líq.</td><td class="n">${inW*2} g</td><td class="n">${Math.round(inW*0.75)} g</td><td class="n">${fmtN(inW*3.75)} g</td></tr><tr class="only-liq"><td>${dayW(-3,1)} · refuerzo</td><td class="n">${inTh} g</td><td class="n">${inTh} g</td><td class="n">${Math.round(inTh*0.44)} g</td><td class="n">${fmtN(inTh*2.44)} g</td></tr>`:'')+rrow(rfName[0],inF,.44)
+      :`<tr><td>Pieza guardada del ciclo ${ACT}</td><td class="n">${piece} g</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>`)
+    +RF.slice(1).map(([m,h],k)=>rrow(rfName[k+1],m,h)).join('');
+  document.getElementById('ciclo-note').innerHTML=ACT>0&&!CN.some(x=>x)?`<b>Ciclo ${ACT+1} de ${CYC_N} · descanso</b><span>Este día no se hace panettone: la cámara no tiene sitio. Haz igualmente el baño y los 3 refrescos para mantener la madre, y guarda <b>${CH[ACT].keep} g</b> del 3º para el ciclo ${ACT+2}.</span>`:ACT>0?`<b>Ciclo ${ACT+1} de ${CYC_N}</b><span>La madre de este ciclo sale de la pieza de <b>${piece} g</b> que guardaste del 3º refresco del ciclo ${ACT}: en nevera desde esa noche, como el refresco del viernes. La naranja, la pasta de naranja y el chocolate son los del ciclo 1. Haz crema pastelera y glassa nuevas si han pasado más de 48 h.</span>`:'';
   const nmolds=n.reduce((a,b)=>a+b,0);
   document.getElementById('needs').innerHTML= any?
-   `<dt>Moldes</dt><dd>${n.map((c,i)=>c?c+'×'+S[i].replace(' g',''):'').filter(Boolean).join(' + ')}</dd>
+   `<dt>Moldes${CYC_N>1?` · ${CYC_N} ciclos`:''}</dt><dd>${n.map((c,i)=>c?c+'×'+S[i].replace(' g',''):'').filter(Boolean).join(' + ')}</dd>
     <dt>Masa total</dt><dd class="big">${fmtN(dough)} g</dd>
     <dt>Madre lista</dt><dd>${fmtN(madre)} g</dd>
     <dt>Harina (impastos)</dt><dd>${fmtN(har)} g</dd>
@@ -751,7 +776,7 @@ function render(){
     <dt>Glassa</dt><dd>${fmtN(gl)} g${gl>220?' · ×'+Math.ceil(gl/220)+' lotes':''}</dd>`
    : `<dt>Sin moldes</dt><dd>—</dd>`;
   document.getElementById('madre3').innerHTML= any?
-   `<dt>Madre que sale del 3º</dt><dd>${fmtN(inp*2.45)} g</dd><dt>Para los impastos</dt><dd class="big">${fmtN(madre)} g</dd>${inF>50?`<dt>Ojo</dt><dd>el ${dayW(-2)} necesitas ${inF} g de madre</dd>`:''}`
+   `<dt>Madre que sale del 3º</dt><dd>${fmtN(ch.inp*2.45)} g</dd><dt>Para los impastos${CYC_N>1?' (este ciclo)':''}</dt><dd class="big">${fmtN(MC[ACT])} g</dd>${ACT<CYC_N-1?`<dt>Guarda para el ciclo ${ACT+2}</dt><dd><b>${CH[ACT].keep} g</b> en nevera</dd>`:''}${ACT===0&&inF>50?`<dt>Ojo</dt><dd>el ${dayW(-2)} necesitas ${inF} g de madre</dd>`:''}`
    : `<dt>Sin moldes</dt><dd>—</dd>`;
   renderTandas();
   const cam=renderCam();
@@ -762,8 +787,8 @@ function render(){
 document.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>{
   const i=+b.dataset.i, d=+b.dataset.d, next=counts.slice(); next[i]=Math.max(0,Math.min(9,counts[i]+d));
   const msg=document.getElementById('cam-msg'); msg.textContent='';
-  if(d>0){const c=chamber(next), cap=camCap();
-    if(c.hard.v>cap){msg.textContent=`No cabe otro molde de ${S[i]}: a las ${hhmm(c.hard.at)} coincidirían ${c.hard.who.join(' y ')} (${nf(c.hard.v)} de ${nf(cap)} plazas).`;return;}}
+  if(d>0){const pl=planCycles(next);
+    if(!pl.ok){msg.textContent=`No se puede añadir otro molde de ${S[i]}: no cabe en tu cámara ni pasándolo a otro día (${nf(UNITS[i])} plazas el molde, ${nf(BOWL)} el recipiente del 1º impasto).`;return;}}
   counts[i]=next[i]; document.getElementById('c'+i).textContent=counts[i]; render();}));
 tC.addEventListener('change',render); tL.addEventListener('change',render);
 
@@ -778,7 +803,8 @@ function defaultBake(){
   const d=today(); d.setDate(d.getDate()+4); while(d.getDay()!==wd) d.setDate(d.getDate()+1); return d;
 }
 let BAKE=(()=>{const v=store.get('pan-bake'); if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v)){const [y,m,d]=v.split('-').map(Number);const dt=new Date(y,m-1,d);if(dt>=today())return dt}return defaultBake()})();
-const dayAt=o=>{const d=new Date(BAKE);d.setDate(d.getDate()+o);return d};
+const dayAbs=o=>{const d=new Date(BAKE);d.setDate(d.getDate()+o);return d};
+const dayAt=o=>dayAbs(o+ACT);
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function dayW(o,c){const t=DN[dayAt(o).getDay()];return c?cap(t):t}
 function dayWD(o,c){const d=dayAt(o);return `${dayW(o,c)} ${d.getDate()} ${MN[d.getMonth()]}`}
@@ -790,9 +816,9 @@ function updateDays(){
   const printedOn=` Documento actualizado el ${fd(dd)} · impreso el ${fd(new Date())}.`;
   document.getElementById('print-note').textContent=body.classList.contains('printall')
     ?'Versión impresa: incluye las partes opcionales de doble chocolate y de madre líquida.'
-    :`Hoja para hornear el ${dayWD(0)} · versión ${cacao()?'doble chocolate':'base'} · ${liq?'partiendo de madre líquida':'madre sólida'}.`+printedOn;
+    :`${CYC_N>1?`Ciclo ${ACT+1} de ${CYC_N} · `:''}Hoja para hornear el ${dayWD(0)} · versión ${cacao()?'doble chocolate':'base'} · ${liq?'partiendo de madre líquida':'madre sólida'}.`+printedOn;
   const Bx=pack(totals), frN=Bx.filter((b,k)=>tl(k).freno).length;
-  document.getElementById('bake-sum').innerHTML=`Empiezas el <b>${dayWD(liq?-4:-3)}</b>${liq?' con la conversión de la madre':' con la naranja confitada'}. `+(frN&&frN===Bx.length
+  document.getElementById('bake-sum').innerHTML=(ACT>0?`Ciclo ${ACT+1} de ${CYC_N}: madre y 1º impasto el <b>${dayWD(-1)}</b>. `:`${CYC_N>1?`Ciclo 1 de ${CYC_N}: `:''}Empiezas el <b>${dayWD(liq?-4:-3)}</b>${liq?' con la conversión de la madre':' con la naranja confitada'}. `)+(frN&&frN===Bx.length
     ?`Con tu hornada no llegas al horno antes de las 21:00: horneas el <b>${dayWD(1)}</b> por la mañana, tras el freno nocturno.`
     :frN?`Horneas el <b>${dayWD(0)}</b> por la noche (hasta las 21:00) y ${frN===1?'la última tanda':'las '+frN+' últimas tandas'} el <b>${dayWD(1)}</b> por la mañana, tras el freno nocturno.`
     :`Horneas el <b>${dayWD(0)}</b> por la noche, o el <b>${dayWD(1)}</b> por la mañana si aplicas el freno.`);
@@ -811,7 +837,7 @@ const capKg=()=>{const v=parseFloat(String(capIn.value).replace(',','.'));return
 const imp1T=i=>sum(IMP1,i,true);
 const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 function pack(mass,cn){
-  const items=[];(cn||counts).forEach((c,i)=>{for(let k=0;k<c;k++)items.push(i)});
+  const items=[];(cn||CN).forEach((c,i)=>{for(let k=0;k<c;k++)items.push(i)});
   items.sort((a,b)=>mass(b)-mass(a));
   const capG=capKg()*1000, B=[];
   items.forEach(i=>{const m=mass(i);let b=B.find(x=>x.m+m<=capG);if(!b){b={items:[],m:0};B.push(b)}b.items.push(i);b.m+=m});
@@ -823,6 +849,8 @@ const MIX=1+50/60, T2=26.75, STEP=MIX+1/6;  /* 2º impasto de la tanda A: día D
 const CUT=37;  /* día D 21:00: no se hornea más tarde; esas tandas pasan la noche con freno */
 const tl=k=>{const s=T2+k*STEP, mix=s+MIX, oven=mix+7.75;
   return oven>CUT?{s,mix,mold:mix+1.25,oven:50.5,out:51.8,freno:true}:{s,mix,mold:mix+1.25,oven,out:mix+9.05,freno:false}};
+function hhmmAbs(h){const t=8+h, day=Math.floor(t/24)-1, d=dayAbs(day);let H=Math.floor(t)%24,M=Math.round((t-Math.floor(t))*60);if(M===60){M=0;H=(H+1)%24}
+  return `${DS[d.getDay()]} ${d.getDate()} ${String(H).padStart(2,'0')}:${String(M).padStart(2,'0')}`}
 function hhmm(h){const t=8+h, day=Math.floor(t/24)-1;let H=Math.floor(t)%24,M=Math.round((t-Math.floor(t))*60);if(M===60){M=0;H=(H+1)%24}
   const c=`${String(H).padStart(2,'0')}:${String(M).padStart(2,'0')}`;return day===0?c:`${DS[dayAt(day).getDay()]} ${c}`}
 function wtable(B,rows,first,totLabel){
@@ -840,7 +868,7 @@ function renderTandas(){
   const B2=pack(totals);
   if(!B2.length){box.innerHTML='<p class="note">Añade panettones arriba para calcular las tandas.</p>';f4.innerHTML='';document.getElementById('tandas-f3').innerHTML='';return}
   const capG=capKg()*1000, many=B2.length>1;
-  const tot1=counts.reduce((a,c,i)=>a+c*imp1T(i),0), B1=tot1>capG?pack(imp1T):null;
+  const tot1=CN.reduce((a,c,i)=>a+c*imp1T(i),0), B1=tot1>capG?pack(imp1T):null;
   B1&&B1.forEach(b=>b.m=bsum(b,imp1T));
   const over=B2.some(b=>b.m>capG);
   const sumTxt=many
@@ -880,14 +908,17 @@ const UNITS=[0.5,1,2,2.5], BOWL=2.5;
 const camIn=document.getElementById('cam');
 {const v=store.get('pan-cam'); if(v) camIn.value=v;}
 const camCap=()=>{const v=parseFloat(String(camIn.value).replace(',','.'));return isFinite(v)&&v>=1?v:5};
-function chamber(cn){
-  cn=cn||counts; const B=pack(totals,cn), capG=capKg()*1000;
-  const tot1=cn.reduce((a,c,i)=>a+c*imp1T(i),0), n1=!tot1?0:(tot1>capG?pack(imp1T,cn).length:1);
-  const iv=[]; if(n1) iv.push([13,26,n1*BOWL,'1º impasto',false]);
-  B.forEach((b,k)=>{const t=tl(k),u=b.items.reduce((a,i)=>a+UNITS[i],0),L=LET[k];
-    iv.push([t.mix,t.mold,BOWL,'reposo en bloque de la tanda '+L,true]);
-    if(t.freno){iv.push([t.mold,CUT,u,'moldes de la tanda '+L,false]);iv.push([47,t.oven,u,'moldes de la tanda '+L+' (reactivación)',false]);}
-    else iv.push([t.mold,t.oven,u,'moldes de la tanda '+L,false]);});
+function chamberIv(cn,c){
+  const B=pack(totals,cn), capG=capKg()*1000, off=24*c, tag=CYC_N>1||c>0?` del ciclo ${c+1}`:'';
+  const tot1=cn.reduce((a,x,i)=>a+x*imp1T(i),0), n1=!tot1?0:(tot1>capG?pack(imp1T,cn).length:1);
+  const iv=[]; if(n1) iv.push([13+off,26+off,n1*BOWL,'1º impasto'+tag,false]);
+  B.forEach((b,k)=>{const t=tl(k),u=b.items.reduce((a,i)=>a+UNITS[i],0),L='tanda '+LET[k]+tag;
+    iv.push([t.mix+off,t.mold+off,BOWL,'reposo en bloque de la '+L,true]);
+    if(t.freno){iv.push([t.mold+off,CUT+off,u,'moldes de la '+L,false]);iv.push([47+off,t.oven+off,u,'moldes de la '+L+' (reactivación)',false]);}
+    else iv.push([t.mold+off,t.oven+off,u,'moldes de la '+L,false]);});
+  return iv;
+}
+function peakOf(iv){
   const pts=[...new Set(iv.flatMap(x=>[x[0],x[1]]))];
   let hard={v:0,at:0,who:[]}, soft={v:0,at:0,who:[]};
   pts.forEach(h=>{const act=iv.filter(x=>x[0]<=h&&h<x[1]);
@@ -896,13 +927,41 @@ function chamber(cn){
     if(sv>soft.v)soft={v:sv,at:h,who:act.map(x=>x[3])};});
   return {hard,soft};
 }
+let CYC_N=1;
+/* reparte la hornada en ciclos: cada panettone va al primer ciclo donde la cámara no se pasa en ningún momento */
+function planCycles(cn){
+  const items=[];cn.forEach((c,i)=>{for(let k=0;k<c;k++)items.push(i)});
+  items.sort((a,b)=>UNITS[b]-UNITS[a]||b-a);
+  const cyc=[], cap=camCap(), ivAll=cs=>cs.flatMap((x,c)=>chamberIv(x,c));
+  for(const it of items){let placed=false;
+    for(let c=0;c<=cyc.length+2&&c<12;c++){const t=cyc.map(x=>x.slice());while(t.length<=c)t.push([0,0,0,0]);t[c][it]++;
+      if(peakOf(ivAll(t)).hard.v<=cap){cyc.length=0;t.forEach(x=>cyc.push(x));placed=true;break;}}
+    if(!placed) return {ok:false,item:it,cycles:cyc};}
+  return {ok:true,cycles:cyc.length?cyc:[[0,0,0,0]]};
+}
+function chamber(){return peakOf(CYC.flatMap((x,c)=>chamberIv(x,c)))}
 const nf=v=>String(Math.round(v*10)/10).replace('.',',');
+function renderCycles(pl){
+  const panel=document.getElementById('ciclos-panel'); panel.hidden=CYC_N<2;
+  panel.dataset.cycles=JSON.stringify(CYC);
+  const desc=cn=>[3,2,1,0].map(i=>cn[i]?`${cn[i]}×${S[i].replace(' g','')}`:'').filter(Boolean).join(' + ')||'Descanso: solo refrescar la madre';
+  document.getElementById('cyc-btns').innerHTML=CYC.map((cn,c)=>`<button type="button" role="tab" data-c="${c}" aria-selected="${c===ACT}">Ciclo ${c+1}${cn.some(x=>x)?'':' · descanso'}</button>`).join('');
+  document.getElementById('cyc-list').innerHTML=`<div class="tbl"><table><thead><tr><th>Ciclo</th><th>Moldes</th><th class="n">1º impasto</th><th class="n">Horno</th></tr></thead><tbody>${CYC.map((cn,c)=>{
+      const d0=dayAbs(c-1), d1=dayAbs(c), d2=dayAbs(c+1), on=cn.some(x=>x), fr=on&&pack(totals,cn).some((b,k)=>tl(k).freno);
+      return `<tr><td>${c+1}</td><td>${desc(cn)}</td><td class="n">${on?`${DS[d0.getDay()]} ${d0.getDate()} noche`:'—'}</td><td class="n">${on?`${DS[d1.getDay()]} ${d1.getDate()}${fr?`<br><span class="note">y ${DS[d2.getDay()]} ${d2.getDate()} mañana</span>`:''}`:'—'}</td></tr>`}).join('')}</tbody></table></div>`;
+  document.querySelectorAll('#cyc-btns button').forEach(b=>b.addEventListener('click',()=>{ACT=+b.dataset.c;render()}));
+  if(!pl.ok) document.getElementById('cam-msg').textContent=`Hay panettones que no caben en tu cámara ni pasándolos a otro día: amplía la cámara o quítalos.`;
+  /* fases de los días previos: solo en el primer ciclo */
+  document.querySelectorAll('.phase').forEach((ph,i)=>ph.classList.toggle('c0-only',i<=2));
+  document.querySelectorAll('.day').forEach(d=>{const o=d.querySelector('.dn');d.classList.toggle('c0-only',!!o&&+o.dataset.o<-1)});
+  const tb=document.querySelector('.tabbar [data-t="antes"]'); if(tb){tb.hidden=ACT>0; if(ACT>0&&body.dataset.view==='antes'){body.dataset.view='plan'}}
+}
 function renderCam(){
   const c=chamber(), cap=camCap(), f=document.getElementById('cam-fill');
   f.style.width=Math.min(100,c.hard.v/cap*100)+'%'; f.classList.toggle('full',c.hard.v>=cap);
-  document.getElementById('cam-txt').textContent=c.hard.v?`Ocupación máxima: ${nf(c.hard.v)} de ${nf(cap)} plazas (${hhmm(c.hard.at)}).`:'Cámara libre.';
+  document.getElementById('cam-txt').textContent=c.hard.v?`Ocupación máxima: ${nf(c.hard.v)} de ${nf(cap)} plazas (${hhmmAbs(c.hard.at)}).`:'Cámara libre.';
   const over=c.hard.v>cap;
-  if(over) document.getElementById('cam-msg').textContent=`No cabe en tu cámara: a las ${hhmm(c.hard.at)} coinciden ${c.hard.who.join(' y ')} (${nf(c.hard.v)} plazas). Quita panettones o amplía la cámara.`;
+  if(over) document.getElementById('cam-msg').textContent=`No cabe en tu cámara: el ${hhmmAbs(c.hard.at)} coinciden ${c.hard.who.join(' y ')} (${nf(c.hard.v)} plazas). Quita panettones o amplía la cámara.`;
   return {c,cap,over};
 }
 camIn.addEventListener('input',()=>{store.set('pan-cam',camIn.value);document.getElementById('cam-msg').textContent='';render()});
@@ -911,7 +970,7 @@ camIn.addEventListener('input',()=>{store.set('pan-cam',camIn.value);document.ge
 function gantt(){
   const H=52, P=h=>(h/H*100)+'%', W=(a,b)=>((b-a)/H*100)+'%';
   const B2=pack(totals), nb=Math.max(1,B2.length), capG=capKg()*1000;
-  const tot1=counts.reduce((a,c,i)=>a+c*imp1T(i),0), n1=tot1>capG?pack(imp1T).length:1;
+  const tot1=CN.reduce((a,c,i)=>a+c*imp1T(i),0), n1=tot1>capG?pack(imp1T).length:1;
   const lanes=[
    ['Masa madre',[[0,.4,'c-madre','Baño',''],[.5,12.5,'c-madre','3 refrescos','28 °C']]],
    ['1º impasto',[[13,26,'c-masa',n1>1?`1º impasto · ${n1} tandas`:'1º impasto','26 °C · 12–14 h'],[26,26.75,'c-cold','','']]]
