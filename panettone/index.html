@@ -123,6 +123,7 @@ section{padding-block:34px 4px;display:grid;gap:16px;scroll-margin-top:70px}
 .c-masa{background:var(--orange-soft);color:var(--ink);border-color:var(--orange)}
 .c-cold{background:var(--cold-soft);color:var(--ink);border-color:var(--cold)}
 .c-horno{background:var(--cocoa);color:var(--surface)}
+.c-temp{background:var(--warn-soft);color:var(--ink);border-color:var(--warn)}
 .c-freno{background:repeating-linear-gradient(135deg,var(--cold-soft) 0 6px,var(--surface) 6px 12px);color:var(--ink);border-color:var(--cold)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -404,14 +405,14 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="days">
     <div class="day only-liq"><span class="eyebrow"><span class="dn" data-o="-4" data-cap="1" data-fmt="wd">·</span></span><h3>Conversión líquida → sólida</h3><ul><li><span class="rfw">20 g madre líquida + 40 g harina + 15 g agua tibia</span></li><li>Bola dura, 28 °C hasta doblar, nevera</li></ul></div>
     <div class="day"><span class="eyebrow"><span class="dn" data-o="-3" data-cap="1" data-fmt="wd">·</span></span><h3>Naranja y frío</h3><ul><li>Naranja confitada y pasta de naranja</li><li>Chocolate (Callebaut 811) al congelador</li><li class="only-liq">Refuerzo de la madre convertida</li></ul></div>
-    <div class="day"><span class="eyebrow"><span class="dn" data-o="-2" data-cap="1" data-fmt="wd">·</span> · 20:00</span><h3>Despertar de la madre</h3><ul><li>Refresco <span class="rf" data-k="0">50 g madre + 50 g harina + 22 g agua</span></li><li>Hasta duro (1–1,5 h) y a nevera</li></ul></div>
+    <div class="day"><span class="eyebrow"><span class="dn" data-o="-2" data-cap="1" data-fmt="wd">·</span> · 20:00</span><h3>Despertar de la madre</h3><ul><li>Atemperar desde las 18:30</li><li>Refresco <span class="rf" data-k="0">50 g madre + 50 g harina + 22 g agua</span></li><li>Hasta duro (1–1,5 h) y a nevera</li></ul></div>
     <div class="day"><span class="eyebrow"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span></span><h3>Madre, crema y glassa</h3><ul><li>Baño, 3 refrescos y 1º impasto</li><li>Crema pastelera y glassa</li><li class="only-cacao">Pasta de cacao, a enfriar en nevera</li></ul></div>
   </div>
   <div class="panel scroll" style="padding:14px 14px 10px">
     <div class="gantt" id="gantt"></div>
   </div>
   <div class="legend">
-    <span><i class="c-madre"></i>Masa madre</span><span><i class="c-masa"></i>Masa / fermentación</span><span><i class="c-cold"></i>Frío</span><span><i class="c-horno"></i>Horno</span><span><i class="c-freno"></i>Freno nocturno (si aplica)</span>
+    <span><i class="c-madre"></i>Masa madre</span><span><i class="c-masa"></i>Masa / fermentación</span><span><i class="c-temp"></i>Atemperar</span><span><i class="c-cold"></i>Frío</span><span><i class="c-horno"></i>Horno</span><span><i class="c-freno"></i>Freno nocturno (si aplica)</span>
   </div>
   <p class="note"><b>Temperaturas:</b> madre 28 °C · 1º impasto: masa y fermentación a 26 °C · 2º impasto: masa a 24–26 °C (máx. 27) · reposo en bloque 28 °C · fermentación final en el molde 30 °C · freno 18–19 °C.</p>
 </section>
@@ -433,8 +434,8 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
     <div class="phase-head"><h3>0-bis · Conversión de madre líquida</h3><span class="when"><span class="dn" data-o="-4" data-cap="1" data-fmt="wd">·</span> y <span class="dn" data-o="-3" data-cap="0" data-fmt="wd">·</span></span></div>
     <p class="note">Solo si partes de madre líquida al 100 %.</p>
     <div class="grid2">
-      <div class="panel"><span class="eyebrow"><span class="dn" data-o="-4" data-cap="1" data-fmt="w">·</span></span><ol class="steps"><li><span class="rfw">20 g madre líquida + 40 g harina + 15 g agua tibia</span> (sale al ~50 %).</li><li>Amasa fuerte hasta una bola dura.</li><li>28 °C hasta doblar, luego nevera.</li></ol></div>
-      <div class="panel"><span class="eyebrow"><span class="dn" data-o="-3" data-cap="1" data-fmt="w">·</span></span><ol class="steps"><li>Coge el centro de la bola: <span class="rft-m">50 g</span>.</li><li>Refresca <span class="rft">50 g madre + 50 g harina + 22 g agua</span>.</li><li>Rulo apretado, temperatura ambiente hasta que esté duro.</li><li>Nevera hasta el <span class="dn" data-o="-2" data-cap="0" data-fmt="w">·</span>.</li></ol></div>
+      <div class="panel"><span class="eyebrow"><span class="dn" data-o="-4" data-cap="1" data-fmt="w">·</span></span><ol class="steps"><li><b>08:00 · Atemperar.</b> Saca la madre líquida de la nevera 1–2 h antes: debe estar a 20–22 °C y con burbujas.</li><li><b>10:00.</b> <span class="rfw">20 g madre líquida + 40 g harina + 15 g agua tibia</span> (sale al ~50 %).</li><li>Amasa fuerte hasta una bola dura.</li><li>28 °C hasta doblar, luego nevera.</li></ol></div>
+      <div class="panel"><span class="eyebrow"><span class="dn" data-o="-3" data-cap="1" data-fmt="w">·</span></span><ol class="steps"><li><b>08:00 · Atemperar.</b> Saca la bola de la nevera 1–2 h antes, hasta 20–22 °C.</li><li><b>10:00.</b> Coge el centro de la bola: <span class="rft-m">50 g</span>.</li><li>Refresca <span class="rft">50 g madre + 50 g harina + 22 g agua</span>, con el agua a ~30 °C.</li><li>Rulo apretado, temperatura ambiente hasta que esté duro.</li><li>Nevera hasta el <span class="dn" data-o="-2" data-cap="0" data-fmt="w">·</span>.</li></ol></div>
     </div>
   </div>
 
@@ -466,18 +467,19 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 
   <!-- 1 -->
   <div class="phase" style="--ph:var(--almond)">
-    <div class="phase-head"><h3>1 · El despertar</h3><span class="when"><span class="dn" data-o="-2" data-cap="1" data-fmt="wd">·</span> · 20:00</span></div>
-    <ol class="steps"><li>Refresco <span class="rf" data-k="0">50 g madre + 50 g harina + 22 g agua</span>.</li><li>Rulo muy apretado envuelto en film, o atado en tela.</li><li>Fuera de nevera hasta que se hinche y esté duro al tacto (1–1,5 h).</li><li>Directo a la nevera hasta el <span class="dn" data-o="-1" data-cap="0" data-fmt="w">·</span>.</li></ol>
+    <div class="phase-head"><h3>1 · El despertar</h3><span class="when"><span class="dn" data-o="-2" data-cap="1" data-fmt="wd">·</span> · 18:30 → 21:30</span></div>
+    <ol class="steps"><li><b>18:30 · Atemperar.</b> Saca la madre de la nevera y déjala 1–2 h, hasta 20–22 °C. Fría no despierta bien.</li><li><b>20:00 · Refresco</b> <span class="rf" data-k="0">50 g madre + 50 g harina + 22 g agua</span>, con el agua a ~30 °C. La madre refrescada debe quedar a 26–28 °C: mídela.</li><li>Rulo muy apretado envuelto en film, o atado en tela.</li><li>Fuera de nevera hasta que se hinche y esté duro al tacto (1–1,5 h).</li><li>Directo a la nevera hasta el <span class="dn" data-o="-1" data-cap="0" data-fmt="w">·</span>.</li></ol>
   </div>
 
   <!-- 2 -->
   <div class="phase" style="--ph:var(--almond)">
     <div class="callout info" id="ciclo-note"></div>
     <div class="phase-head"><h3>2 · Día de la masa madre</h3><span class="when"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span> · 08:00 – 20:30</span></div>
-    <div class="chips"><span class="chip t">28 °C</span><span class="chip">3,5–4 h por refresco</span><span class="chip ph">pH 4,0–4,2 · objetivo 4,1</span></div>
+    <div class="chips"><span class="chip t">28 °C</span><span class="chip t">Madre refrescada 26–28 °C</span><span class="chip">3,5–4 h por refresco</span><span class="chip ph">pH 4,0–4,2 · objetivo 4,1</span></div>
     <ol class="steps">
-      <li><b>08:00 · Baño.</b> Rodajas de 1 cm en <span id="bano">1 L de agua tibia + 2 g de azúcar</span>, 20 min. Escurre bien.</li>
+      <li><b>08:00 · Baño.</b> Rodajas de 1 cm en <span id="bano">1 L de agua tibia + 2 g de azúcar</span> (agua a ~35 °C), 20 min. Escurre bien. El baño también atempera la madre que sale de la nevera.</li>
       <li><b>08:30 · Refresco 1.</b> <span class="rf" data-k="1">50 g madre + 50 g harina + 23 g agua</span> (1 : 1 : 0,45), a 28 °C.</li>
+      <li class="ctrl"><b>En cada refresco:</b> agua a ~30 °C (hasta 32–35 °C si la cocina está fría, más fresca si hace calor). La madre recién refrescada debe quedar a 26–28 °C; mídela antes de llevarla a 28 °C.</li>
       <li><b>12:30 · Refresco 2.</b> <span class="rf" data-k="2">50 g madre + 50 g harina + 23 g agua</span>. Si la madre salió muy húmeda del baño, baja el agua al 38 % (100 : 100 : 38).</li>
       <li><b>16:30 · Refresco 3.</b> <span class="rf" data-k="3">50 g madre + 50 g harina + 23 g agua</span>. Vuelve al 42–45 %. Las cantidades salen de <a href="#hornada">Mi hornada</a>.</li>
       <li class="ctrl"><b>~20:30 · Control.</b> Debe haber triplicado con pH 4,0–4,2. Un 4,3 también vale, pero disuelve muy bien la madre y no pases de 26 °C por la noche.</li>
@@ -602,6 +604,23 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
     </div>
     <div class="callout info" id="rejilla-mine"></div>
   </div>
+</section>
+
+<!-- MANTENIMIENTO -->
+<section id="mantenimiento">
+  <div><span class="eyebrow">Después de la hornada</span><h2>Mantenimiento de la masa madre</h2></div>
+  <p class="lead">Madre sólida al 45 %, refrescada 1 : 1 : 0,45. Atempera siempre antes de refrescar: 1–2 h fuera de la nevera, hasta 20–22 °C, y agua a ~30 °C.</p>
+  <div class="grid2">
+    <div class="panel" style="display:grid;gap:8px"><span class="eyebrow">Al terminar la hornada</span><h3>Guarda una pieza</h3>
+      <ol class="steps"><li>Del 3º refresco del último ciclo guarda 50 g.</li><li>Refresca 50 g madre + 50 g harina + 23 g agua y forma un rulo apretado, en film o atado en tela.</li><li>1–2 h a temperatura ambiente, hasta que empiece a hincharse.</li><li>A la nevera (4 °C).</li></ol></div>
+    <div class="panel" style="display:grid;gap:8px"><span class="eyebrow">Cada 5–7 días</span><h3>Refresco de mantenimiento</h3>
+      <ol class="steps"><li>Atempera 1–2 h.</li><li>Si huele a vinagre o hace más de una semana del último refresco, haz antes el baño: rodajas 20 min en agua a ~35 °C con 2 g de azúcar por litro.</li><li>Toma 50 g de madre y refresca 50 + 50 + 23 g; descarta o aprovecha el resto.</li><li>Rulo apretado, 1–2 h a temperatura ambiente y a la nevera.</li></ol></div>
+    <div class="panel" style="display:grid;gap:8px"><span class="eyebrow">2–3 semanas sin refrescar</span><h3>Más firme y atada</h3>
+      <ol class="steps"><li>Refresca más seca: 50 g madre + 50 g harina + 20 g agua (40 %).</li><li>Átala bien apretada en un paño de algodón y a la nevera.</li><li>Al volver, haz baño y 2–3 refrescos seguidos a 28 °C antes de usarla: debe volver a triplicar en 3,5–4 h.</li></ol></div>
+    <div class="panel" style="display:grid;gap:8px"><span class="eyebrow">Antes del próximo panettone</span><h3>Despertarla</h3>
+      <ol class="steps"><li>Si llevas más de una semana sin refrescar, dale 1–2 refrescos de mantenimiento los días anteriores.</li><li>Luego sigue las fases de este dossier desde el refresco de activación de la víspera del día de la madre.</li></ol></div>
+  </div>
+  <div class="callout warn"><b>Señales de alarma</b><span>Huele a vinagre o a acetona: baño y refrescos más seguidos. Costra seca u oscura: quítala y usa el interior. No dobla en 4 h a 28 °C tras dos refrescos: no hagas panettone todavía; sigue refrescando hasta que triplique.</span></div>
 </section>
 
 <!-- MOLDES -->
@@ -755,7 +774,7 @@ function render(){
   const RF=[[inF,.44],[ch.in1,.45],[ch.in2,.45],[ch.inp,.45]];
   const inTh=up(inF*1.1,.44), inW=Math.max(20,Math.ceil(inTh*1.5/3.75/5)*5);
   const liqOn=tL.checked, flourRef=inF+CH.reduce((a,x)=>a+x.in1+x.in2+x.inp,0)+(liqOn?inTh+inW*2:0);
-  document.querySelectorAll('.rfw').forEach(el=>el.textContent=`${inW} g madre líquida + ${inW*2} g harina + ${Math.round(inW*0.75)} g agua tibia`);
+  document.querySelectorAll('.rfw').forEach(el=>el.textContent=`${inW} g madre líquida + ${inW*2} g harina + ${Math.round(inW*0.75)} g agua a ~30 °C`);
   document.querySelectorAll('.rft-m').forEach(el=>el.textContent=`${inTh} g`);
   document.querySelectorAll('.rft').forEach(el=>el.textContent=`${inTh} g madre + ${inTh} g harina + ${Math.round(inTh*0.44)} g agua`);
   const lit=Math.max(1,Math.ceil((ACT>0?piece:inF*2.44)/250));
@@ -995,8 +1014,8 @@ function gantt(){
   }
   const madre=[];
   if(ACT===0){
-    if(liq) madre.push([-70,-66,'c-madre','Conversión','28 °C'],[-66,-46,'c-cold','Nevera',''],[-46,-44,'c-madre','Refuerzo',''],[-44,-12,'c-cold','Nevera','']);
-    madre.push([-12,-10.5,'c-madre','Refresco','20:00'],[-10.5,0,'c-cold','Nevera','']);
+    if(liq) madre.push([-72,-70,'c-temp','Atemperar',''],[-70,-66,'c-madre','Conversión','28 °C'],[-66,-48,'c-cold','Nevera',''],[-48,-46,'c-temp','Atemperar',''],[-46,-44,'c-madre','Refuerzo',''],[-44,-13.5,'c-cold','Nevera','']);
+    madre.push([-13.5,-12,'c-temp','Atemperar','1–2 h'],[-12,-10.5,'c-madre','Refresco','20:00'],[-10.5,0,'c-cold','Nevera','']);
   } else madre.push([-11.5,0,'c-cold','Pieza en nevera','del ciclo '+ACT]);
   madre.push([0,.4,'c-madre','Baño',''],[.5,12.5,'c-madre','3 refrescos','28 °C']);
   if(ACT<CYC_N-1) madre.push([12.5,24,'c-cold','Pieza','para el ciclo '+(ACT+2)]);
@@ -1091,9 +1110,11 @@ const CHECK=[
    ['liq','Conversión de madre líquida a sólida completada'],
    ['','Naranja confitada y pasta de naranja en nevera'],
    ['','Chocolate (Callebaut 811 en callets) en el congelador'],
-   ['','Medidor de pH calibrado con soluciones de pH 4 y 7']]],
+   ['','Medidor de pH calibrado con soluciones de pH 4 y 7'],
+   ['','Madre atemperada (20–22 °C) antes del refresco de activación']]],
  [()=>dayW(-1,1),[
    ['','Madre a pH 4,0–4,2 tras 3 refrescos (al 38 % si salió húmeda del baño)'],
+   ['','Madre refrescada a 26–28 °C en cada refresco (agua a ~30 °C)'],
    ['','Crema pastelera y glassa hechas, frías'],
    ['cacao','Pasta de cacao hecha y fría (cacao natural o alcalinizado anotado)'],
    ['','1º impasto con la masa a 26 °C y recipiente marcado a ×3']]],
@@ -1130,7 +1151,7 @@ document.getElementById('reset').addEventListener('click',()=>{done={};store.set
 /* pestañas de móvil */
 const TABS=[['plan','Plan','hornada'],['antes','Antes','mié–vie'],['sabado','Sábado','madre·1º'],['domingo','Domingo','2º·horno'],['control','Control','pH·lista']];
 document.querySelector('header.hero').dataset.tab='plan';
-Object.entries({hornada:'plan',calendario:'plan',ph:'control',fases:'antes sabado domingo',moldes:'control',checklist:'control',cambios:'control',anexo:'control'})
+Object.entries({hornada:'plan',calendario:'plan',ph:'control',fases:'antes sabado domingo',mantenimiento:'control',moldes:'control',checklist:'control',cambios:'control',anexo:'control'})
   .forEach(([id,t])=>{document.getElementById(id).dataset.tab=t});
 const phases=[...document.querySelectorAll('.phase')], PT=['antes','antes','antes','sabado','sabado','domingo','domingo','domingo'];
 phases.forEach((p,i)=>{p.dataset.tab=PT[i];p.id='fase-'+i;p.style.scrollMarginTop=window.matchMedia('(max-width:700px)').matches?'12px':'64px'});
