@@ -178,6 +178,13 @@ tr.changed td:first-child::after{content:"corregido";margin-left:8px;font-family
 .tcol{background:var(--orange-soft)}
 .tsum{font-size:14px}
 .tsum b{font-weight:600}
+.cam{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+#cam{width:72px;font:inherit;font-family:var(--f-mono);font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.cam-bar{height:8px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.cam-bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
+.cam-bar i.full{background:var(--warn)}
+.cam-msg{font-size:13px;color:var(--bad);margin:0}
+.cam-msg:empty{display:none}
 .tag-freno{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:999px;background:var(--cold-soft);color:var(--cold)}
 .tag-over{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:999px;background:var(--bad-soft);color:var(--bad);margin-left:6px}
 .cacao-panel{gap:8px;background:var(--cocoa-soft);border-color:var(--cocoa)}
@@ -348,7 +355,13 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
       <div class="count"><span class="cname">Molde 500 g <select id="tipo1" class="tipo" aria-label="Tipo de molde de 500 g"><option value="alto">alto</option><option value="bajo">bajo</option></select></span><span class="step"><button type="button" data-d="-1" data-i="1" aria-label="Quitar uno de 500 g">−</button><output id="c1">1</output><button type="button" data-d="1" data-i="1" aria-label="Añadir uno de 500 g">+</button></span></div>
       <div class="count"><span>Molde 750 g</span><span class="step"><button type="button" data-d="-1" data-i="2" aria-label="Quitar uno de 750 g">−</button><output id="c2">0</output><button type="button" data-d="1" data-i="2" aria-label="Añadir uno de 750 g">+</button></span></div>
       <div class="count"><span class="cname">Molde 900 g <select id="tipo3" class="tipo" aria-label="Tipo de molde de 900 g"><option value="alto">alto</option><option value="bajo">bajo</option></select></span><span class="step"><button type="button" data-d="-1" data-i="3" aria-label="Quitar uno de 900 g">−</button><output id="c3">0</output><button type="button" data-d="1" data-i="3" aria-label="Añadir uno de 900 g">+</button></span></div>
-      <p class="note">Las tandas de amasado se calculan más abajo según la capacidad de tu amasadora.</p>
+      <div class="cam">
+        <label class="capl" for="cam">Cámara de fermentación <input type="number" id="cam" min="1" max="30" step="0.5" value="5" inputmode="decimal"> plazas</label>
+        <div class="cam-bar" aria-hidden="true"><i id="cam-fill"></i></div>
+        <p class="note" id="cam-txt"></p>
+        <p class="cam-msg" id="cam-msg" role="status"></p>
+        <p class="note">1 plaza = un molde de 500 g. Molde de 300 g = 0,5 · 750 g = 2 · 900 g = 2,5 · recipiente de 1º impasto = 2,5. Las tandas de amasado se calculan más abajo según la capacidad de tu amasadora.</p>
+      </div>
     </div>
     <div class="panel">
       <h3 style="margin-bottom:10px">Lo que necesitas</h3>
@@ -634,7 +647,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 <script>
 (function(){
 const S=['300 g','500 g','750 g','900 g'], IDX=[0,1,2,3];
-const DOC_DATE='2026-11-30'; /* fecha de la última revisión del dossier: actualizar en cada cambio */
+const DOC_DATE='2026-12-01'; /* fecha de la última revisión del dossier: actualizar en cada cambio */
 const fmt=n=>{if(typeof n==='string')return n;const r=Math.round(n*10)/10;return (Number.isInteger(r)?String(r):r.toFixed(1).replace('.',','))+' g'};
 const fmtN=n=>{const r=Math.round(n);return r.toLocaleString('es-ES')};
 /* columnas: molde 300 · 500 · 750 · 900 g (750 = 500 × 1,5, cuadrado con 900 ÷ 1,2) */
@@ -741,11 +754,17 @@ function render(){
    `<dt>Madre que sale del 3º</dt><dd>${fmtN(inp*2.45)} g</dd><dt>Para los impastos</dt><dd class="big">${fmtN(madre)} g</dd>${inF>50?`<dt>Ojo</dt><dd>el ${dayW(-2)} necesitas ${inF} g de madre</dd>`:''}`
    : `<dt>Sin moldes</dt><dd>—</dd>`;
   renderTandas();
+  const cam=renderCam();
+  const cb=document.getElementById('cam-bloque'); if(cb) cb.innerHTML=(!cam.over&&cam.c.soft.v>cam.cap)?`<div class="callout info"><b>Reposo en bloque fuera de la cámara</b><span>A las ${hhmm(cam.c.soft.at)} no cabe el recipiente del reposo en bloque junto a los moldes. Hazlo fuera, en un sitio a unos 28 °C (por ejemplo, el horno apagado con la luz encendida), tapado.</span></div>`:'';
   store.set('pan-cacao',cacao()?'1':'0'); store.set('pan-liq',tL.checked?'1':'0'); store.set('pan-counts',counts.join(',')); store.set('pan-tipo',JSON.stringify(TIPO));
   renderCheck();
 }
 document.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>{
-  const i=+b.dataset.i; counts[i]=Math.max(0,Math.min(9,counts[i]+ +b.dataset.d)); document.getElementById('c'+i).textContent=counts[i]; render();}));
+  const i=+b.dataset.i, d=+b.dataset.d, next=counts.slice(); next[i]=Math.max(0,Math.min(9,counts[i]+d));
+  const msg=document.getElementById('cam-msg'); msg.textContent='';
+  if(d>0){const c=chamber(next), cap=camCap();
+    if(c.hard.v>cap){msg.textContent=`No cabe otro molde de ${S[i]}: a las ${hhmm(c.hard.at)} coincidirían ${c.hard.who.join(' y ')} (${nf(c.hard.v)} de ${nf(cap)} plazas).`;return;}}
+  counts[i]=next[i]; document.getElementById('c'+i).textContent=counts[i]; render();}));
 tC.addEventListener('change',render); tL.addEventListener('change',render);
 
 /* fecha de horneado: D = día del 2º impasto y del horno */
@@ -791,8 +810,8 @@ const capIn=document.getElementById('cap');
 const capKg=()=>{const v=parseFloat(String(capIn.value).replace(',','.'));return isFinite(v)&&v>=0.3?v:2.5};
 const imp1T=i=>sum(IMP1,i,true);
 const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-function pack(mass){
-  const items=[];counts.forEach((c,i)=>{for(let k=0;k<c;k++)items.push(i)});
+function pack(mass,cn){
+  const items=[];(cn||counts).forEach((c,i)=>{for(let k=0;k<c;k++)items.push(i)});
   items.sort((a,b)=>mass(b)-mass(a));
   const capG=capKg()*1000, B=[];
   items.forEach(i=>{const m=mass(i);let b=B.find(x=>x.m+m<=capG);if(!b){b={items:[],m:0};B.push(b)}b.items.push(i);b.m+=m});
@@ -846,7 +865,7 @@ function renderTandas(){
   const w1=B1?`<h3 style="font-size:15px">1º impasto por tandas</h3>${wtable(B1,IMP1.filter(r=>r[2]!=='opt').map(r=>[r[0],i=>r[1][i]]))}`:'';
   const overTxt=over?'<div class="callout warn"><b>Un solo panettone supera la capacidad</b><span>Esa tanda se pasa del límite que has puesto. Amásala con pausas frecuentes o reduce el tamaño.</span></div>':'';
   document.getElementById('freno-mine').innerHTML=frTxt;
-  box.innerHTML=`<p class="tsum">${sumTxt}${t1}</p>${overTxt}${sched}<p class="note">Horas orientativas: 1 h 50 de amasado por tanda con la espiral y 10 min para lavar el bol. El horno depende de que cada molde llegue a 1 dedo del borde; a las 21:00 decide el freno molde a molde.</p>${frTxt}<p class="note">Los pesos de cada ingrediente están en la <a href="#fase-5">Fase 4</a> (2º impasto, por tandas) y en la <a href="#fase-4">Fase 3</a> (1º impasto).</p>`;
+  box.innerHTML=`<p class="tsum">${sumTxt}${t1}</p>${overTxt}${sched}<p class="note">Horas orientativas: 1 h 50 de amasado por tanda con la espiral y 10 min para lavar el bol. El horno depende de que cada molde llegue a 1 dedo del borde; a las 21:00 decide el freno molde a molde.</p>${frTxt}<div id="cam-bloque"></div><p class="note">Los pesos de cada ingrediente están en la <a href="#fase-5">Fase 4</a> (2º impasto, por tandas) y en la <a href="#fase-4">Fase 3</a> (1º impasto).</p>`;
   const all1=[{items:B2.flatMap(b=>b.items),m:tot1}];
   const rows1=IMP1.map(r=>[r[2]==='opt'?r[0]+' · no suma al total':r[0],i=>r[1][i],r[2]==='opt'?'':'']);
   document.getElementById('tandas-f3').innerHTML=B1
@@ -855,6 +874,38 @@ function renderTandas(){
   f4.innerHTML=(many?`<h3 style="font-size:15px">Tus tandas (${B2.length})</h3>${split}`:`<h3 style="font-size:15px">Tu amasado</h3>`)+w2;
 }
 capIn.addEventListener('input',()=>{store.set('pan-cap',capIn.value);render()});
+
+/* cámara de fermentación: plazas en equivalentes de molde de 500 g */
+const UNITS=[0.5,1,2,2.5], BOWL=2.5;
+const camIn=document.getElementById('cam');
+{const v=store.get('pan-cam'); if(v) camIn.value=v;}
+const camCap=()=>{const v=parseFloat(String(camIn.value).replace(',','.'));return isFinite(v)&&v>=1?v:5};
+function chamber(cn){
+  cn=cn||counts; const B=pack(totals,cn), capG=capKg()*1000;
+  const tot1=cn.reduce((a,c,i)=>a+c*imp1T(i),0), n1=!tot1?0:(tot1>capG?pack(imp1T,cn).length:1);
+  const iv=[]; if(n1) iv.push([13,26,n1*BOWL,'1º impasto',false]);
+  B.forEach((b,k)=>{const t=tl(k),u=b.items.reduce((a,i)=>a+UNITS[i],0),L=LET[k];
+    iv.push([t.mix,t.mold,BOWL,'reposo en bloque de la tanda '+L,true]);
+    if(t.freno){iv.push([t.mold,CUT,u,'moldes de la tanda '+L,false]);iv.push([47,t.oven,u,'moldes de la tanda '+L+' (reactivación)',false]);}
+    else iv.push([t.mold,t.oven,u,'moldes de la tanda '+L,false]);});
+  const pts=[...new Set(iv.flatMap(x=>[x[0],x[1]]))];
+  let hard={v:0,at:0,who:[]}, soft={v:0,at:0,who:[]};
+  pts.forEach(h=>{const act=iv.filter(x=>x[0]<=h&&h<x[1]);
+    const hv=act.filter(x=>!x[4]).reduce((a,x)=>a+x[2],0), sv=act.reduce((a,x)=>a+x[2],0);
+    if(hv>hard.v)hard={v:hv,at:h,who:act.filter(x=>!x[4]).map(x=>x[3])};
+    if(sv>soft.v)soft={v:sv,at:h,who:act.map(x=>x[3])};});
+  return {hard,soft};
+}
+const nf=v=>String(Math.round(v*10)/10).replace('.',',');
+function renderCam(){
+  const c=chamber(), cap=camCap(), f=document.getElementById('cam-fill');
+  f.style.width=Math.min(100,c.hard.v/cap*100)+'%'; f.classList.toggle('full',c.hard.v>=cap);
+  document.getElementById('cam-txt').textContent=c.hard.v?`Ocupación máxima: ${nf(c.hard.v)} de ${nf(cap)} plazas (${hhmm(c.hard.at)}).`:'Cámara libre.';
+  const over=c.hard.v>cap;
+  if(over) document.getElementById('cam-msg').textContent=`No cabe en tu cámara: a las ${hhmm(c.hard.at)} coinciden ${c.hard.who.join(' y ')} (${nf(c.hard.v)} plazas). Quita panettones o amplía la cámara.`;
+  return {c,cap,over};
+}
+camIn.addEventListener('input',()=>{store.set('pan-cam',camIn.value);document.getElementById('cam-msg').textContent='';render()});
 
 /* gantt: Sábado 08:00 = h0; eje hasta lunes 12:00 = 52 */
 function gantt(){
