@@ -186,11 +186,12 @@ tr.changed td:first-child::after{content:"corregido";margin-left:8px;font-family
 .cam-msg{font-size:13px;color:var(--bad);margin:0}
 .cam-msg:empty{display:none}
 .ciclos{display:grid;gap:10px}
+.ciclos>*{min-width:0}
 .cyc-btns{display:flex;flex-wrap:wrap;gap:6px}
 .cyc-btns button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
 .cyc-btns button[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 #ciclo-note:empty{display:none}
-body.cyc-later .c0-only{display:none!important}
+body.cyc-later .c0-only,body.cyc-later[data-view] .c0-only,body.cyc-rest .rest-hide,body.cyc-rest[data-view] .rest-hide{display:none!important}
 .tag-freno{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:999px;background:var(--cold-soft);color:var(--cold)}
 .tag-over{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:999px;background:var(--bad-soft);color:var(--bad);margin-left:6px}
 .cacao-panel{gap:8px;background:var(--cocoa-soft);border-color:var(--cocoa)}
@@ -276,7 +277,10 @@ li.only-cacao{display:none} body.cacao li.only-cacao{display:block}
 body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:table-row} body.printall li.only-cacao{display:block}
 .print-only{display:none}
 @media print{
-  .bar,#hornada,#reset,.progress,#progtxt{display:none!important}
+  .bar,#reset,.progress,#progtxt,#hornada .counts,#cyc-btns,.step,#print-btn{display:none!important}
+  #hornada .calc{display:block}
+  #hornada .calc>*+*{margin-top:10px}
+  .tandas-body .callout{break-after:avoid}
   .print-only{display:block}
   body{font-size:12.5px;padding-block:0}
   header.hero{padding-block:0 6px}
@@ -362,7 +366,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
       <div class="count"><span>Molde 750 g</span><span class="step"><button type="button" data-d="-1" data-i="2" aria-label="Quitar uno de 750 g">−</button><output id="c2">0</output><button type="button" data-d="1" data-i="2" aria-label="Añadir uno de 750 g">+</button></span></div>
       <div class="count"><span class="cname">Molde 900 g <select id="tipo3" class="tipo" aria-label="Tipo de molde de 900 g"><option value="alto">alto</option><option value="bajo">bajo</option></select></span><span class="step"><button type="button" data-d="-1" data-i="3" aria-label="Quitar uno de 900 g">−</button><output id="c3">0</output><button type="button" data-d="1" data-i="3" aria-label="Añadir uno de 900 g">+</button></span></div>
       <div class="cam">
-        <label class="capl" for="cam">Cámara de fermentación <input type="number" id="cam" min="1" max="30" step="0.5" value="5" inputmode="decimal"> plazas</label>
+        <label class="capl" for="cam">Cámara de fermentación <input type="number" id="cam" min="2.5" max="30" step="0.5" value="5" inputmode="decimal"> plazas</label>
         <div class="cam-bar" aria-hidden="true"><i id="cam-fill"></i></div>
         <p class="note" id="cam-txt"></p>
         <p class="cam-msg" id="cam-msg" role="status"></p>
@@ -400,8 +404,8 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="days">
     <div class="day only-liq"><span class="eyebrow"><span class="dn" data-o="-4" data-cap="1" data-fmt="wd">·</span></span><h3>Conversión líquida → sólida</h3><ul><li><span class="rfw">20 g madre líquida + 40 g harina + 15 g agua tibia</span></li><li>Bola dura, 28 °C hasta doblar, nevera</li></ul></div>
     <div class="day"><span class="eyebrow"><span class="dn" data-o="-3" data-cap="1" data-fmt="wd">·</span></span><h3>Naranja y frío</h3><ul><li>Naranja confitada y pasta de naranja</li><li>Chocolate (Callebaut 811) al congelador</li><li class="only-liq">Refuerzo de la madre convertida</li></ul></div>
-    <div class="day"><span class="eyebrow"><span class="dn" data-o="-2" data-cap="1" data-fmt="wd">·</span> · 20:00</span><h3>Despertar de la madre</h3><ul><li>Refresco 50 + 50 + 22 g</li><li>Hasta duro (1–1,5 h) y a nevera</li></ul></div>
-    <div class="day"><span class="eyebrow"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span></span><h3>Madre, crema y glassa</h3><ul><li>Baño, 3 refrescos y 1º impasto</li><li>Crema pastelera y glassa (movidas desde el <span class="dn" data-o="-3" data-cap="0" data-fmt="w">·</span>)</li><li class="only-cacao">Pasta de cacao, a enfriar en nevera</li></ul></div>
+    <div class="day"><span class="eyebrow"><span class="dn" data-o="-2" data-cap="1" data-fmt="wd">·</span> · 20:00</span><h3>Despertar de la madre</h3><ul><li>Refresco <span class="rf" data-k="0">50 g madre + 50 g harina + 22 g agua</span></li><li>Hasta duro (1–1,5 h) y a nevera</li></ul></div>
+    <div class="day"><span class="eyebrow"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span></span><h3>Madre, crema y glassa</h3><ul><li>Baño, 3 refrescos y 1º impasto</li><li>Crema pastelera y glassa</li><li class="only-cacao">Pasta de cacao, a enfriar en nevera</li></ul></div>
   </div>
   <div class="panel scroll" style="padding:14px 14px 10px">
     <div class="gantt" id="gantt"></div>
@@ -545,7 +549,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
             <li>El batidor K desgarra la masa enriquecida: úsalo solo para arrancar el 1º impasto cuando hay poca masa.</li>
           </ul>
         </div>
-        <div class="callout choc only-cacao"><b>Agua en la versión cacao</b>La pasta ya aporta 20 / 35 / 65 g de agua, así que la tabla baja el bassinage un 40 %. Ajusta según la masa.</div>
+        <div class="callout choc only-cacao"><b>Agua en la versión cacao</b>La pasta ya aporta su agua hirviendo (la fila «Agua hirviendo (pasta)» de la tabla), así que el bassinage baja un 40 %. Ajusta según la masa.</div>
       </div>
     </div>
   </div>
@@ -680,7 +684,7 @@ const MOLDS=[['300 g alto',0,9,8.5],['500 g alto',1,13,9.5],['500 g bajo',1,15.5
 const counts=[0,1,0,0];
 let CYC=[counts.slice()], ACT=0, CN=counts.slice();  /* ciclos de producción (un día más tarde cada uno) y ciclo que se muestra */
 const TIPO={1:'alto',3:'alto'};
-const sizeName=i=>TIPO[i]?`${S[i]} ${TIPO[i]}`:S[i];
+const sizeName=i=>`${S[i]} ${TIPO[i]||'alto'}`;
 const body=document.body, tC=document.getElementById('t-cacao'), tL=document.getElementById('t-liq');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const cacao=()=>tC.checked;
@@ -695,6 +699,7 @@ function row(name,vals,cls){return `<tr class="${cls||''}"><td>${name}</td>${val
 function render(){
   const pl=planCycles(counts); CYC=pl.cycles; CYC_N=CYC.length; ACT=Math.min(ACT,CYC_N-1); CN=CYC[ACT];
   body.classList.toggle('cyc-later',ACT>0);
+  body.classList.toggle('cyc-rest',ACT>0&&!CN.some(x=>x));
   renderCycles(pl);
   body.classList.toggle('cacao',cacao()); body.classList.toggle('liq',tL.checked);
   updateDays();
@@ -737,6 +742,9 @@ function render(){
   const mant=n.reduce((a,c,i)=>a+c*(IMP1[4][1][i]+IMP2[9][1][i]),0);
   const har=n.reduce((a,c,i)=>a+c*(IMP1[1][1][i]+IMP2[0][1][i]),0);
   const gl=n.reduce((a,c,i)=>a+c*GLASSA[i],0);
+  /* glassa y crema se hacen frescas en cada ciclo: los lotes se cuentan por ciclo */
+  const glLots=CYC.reduce((a,cn)=>{const g=cn.reduce((x,c,i)=>x+c*GLASSA[i],0);return a+(g?Math.ceil(g/220):0)},0);
+  const crLots=CYC.reduce((a,cn)=>{const r=cn.reduce((x,c,i)=>x+c*IMP2[3][1][i],0);return a+(r?Math.ceil(r/205):0)},0);
   const pn=n.reduce((a,c,i)=>a+c*IMP2[2][1][i],0), cr=n.reduce((a,c,i)=>a+c*IMP2[3][1][i],0);
   const up=(x,h)=>Math.max(50,Math.ceil(x/(2+h)/5)*5);
   /* cadena de refrescos por ciclo, de atrás adelante: cada ciclo guarda una pieza del 3º para el siguiente */
@@ -758,7 +766,8 @@ function render(){
   document.getElementById('refrescos').innerHTML=(ACT===0?(liqOn?`<tr class="only-liq"><td>${dayW(-4,1)} · conversión</td><td class="n">${inW} g líq.</td><td class="n">${inW*2} g</td><td class="n">${Math.round(inW*0.75)} g</td><td class="n">${fmtN(inW*3.75)} g</td></tr><tr class="only-liq"><td>${dayW(-3,1)} · refuerzo</td><td class="n">${inTh} g</td><td class="n">${inTh} g</td><td class="n">${Math.round(inTh*0.44)} g</td><td class="n">${fmtN(inTh*2.44)} g</td></tr>`:'')+rrow(rfName[0],inF,.44)
       :`<tr><td>Pieza guardada del ciclo ${ACT}</td><td class="n">${piece} g</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>`)
     +RF.slice(1).map(([m,h],k)=>rrow(rfName[k+1],m,h)).join('');
-  document.getElementById('ciclo-note').innerHTML=ACT>0&&!CN.some(x=>x)?`<b>Ciclo ${ACT+1} de ${CYC_N} · descanso</b><span>Este día no se hace panettone: la cámara no tiene sitio. Haz igualmente el baño y los 3 refrescos para mantener la madre, y guarda <b>${CH[ACT].keep} g</b> del 3º para el ciclo ${ACT+2}.</span>`:ACT>0?`<b>Ciclo ${ACT+1} de ${CYC_N}</b><span>La madre de este ciclo sale de la pieza de <b>${piece} g</b> que guardaste del 3º refresco del ciclo ${ACT}: en nevera desde esa noche, como el refresco del viernes. La naranja, la pasta de naranja y el chocolate son los del ciclo 1. Haz crema pastelera y glassa nuevas si han pasado más de 48 h.</span>`:'';
+  const cnSum=r=>CN.reduce((a,c,i)=>a+c*r[1][i],0), glC=CN.reduce((a,c,i)=>a+c*GLASSA[i],0);
+  document.getElementById('ciclo-note').innerHTML=ACT>0&&!CN.some(x=>x)?`<b>Ciclo ${ACT+1} de ${CYC_N} · descanso</b><span>Este día no se hace panettone: la cámara no tiene sitio. Haz igualmente el baño y los 3 refrescos para mantener la madre, y guarda <b>${CH[ACT].keep} g</b> del 3º para el ciclo ${ACT+2}.</span>`:ACT>0?`<b>Ciclo ${ACT+1} de ${CYC_N}</b><span>La madre de este ciclo sale de la pieza de <b>${piece} g</b> que guardaste del 3º refresco del ciclo ${ACT}: en nevera desde esa noche, igual que el refresco de activación del ciclo 1. La naranja, la pasta de naranja y el chocolate son los del ciclo 1.</span><span><b>Prepara para este ciclo</b> (el ${dayW(-1)} por la mañana): crema pastelera nueva (un lote de ~205 g), glassa ${fmtN(glC)} g${glC>220?` (${Math.ceil(glC/220)} lotes)`:''}${cacao()?` y, por la noche, pasta de cacao con ${fmt(cnSum(CAC[0]))} de cacao, ${fmt(cnSum(CAC[1]))} de agua hirviendo y ${fmt(cnSum(CAC[2]))} de azúcar`:''}.</span>`:'';
   const nmolds=n.reduce((a,b)=>a+b,0);
   document.getElementById('needs').innerHTML= any?
    `<dt>Moldes${CYC_N>1?` · ${CYC_N} ciclos`:''}</dt><dd>${n.map((c,i)=>c?c+'×'+S[i].replace(' g',''):'').filter(Boolean).join(' + ')}</dd>
@@ -767,13 +776,13 @@ function render(){
     <dt>Harina (impastos)</dt><dd>${fmtN(har)} g</dd>
     <dt>Harina total con refrescos</dt><dd>${fmtN(har+flourRef)} g</dd>
     <dt>Pasta de naranja</dt><dd>${fmtN(pn)} g${pn>120?` · <b>${Math.ceil(pn/120)} lotes</b>`:' · 1 lote'}</dd>
-    <dt>Crema pastelera</dt><dd>${fmtN(cr)} g${cr>205?` · <b>${Math.ceil(cr/205)} lotes</b>`:' · 1 lote'}</dd>
-    <dt>Yemas</dt><dd>${fmtN(yemas)} g · ~${Math.ceil(yemas/17)} uds</dd>
+    <dt>Crema pastelera</dt><dd>${fmtN(cr)} g · ${crLots>1?`<b>${crLots} lotes</b>${CYC_N>1?' (uno fresco por ciclo)':''}`:'1 lote'}</dd>
+    <dt>Yemas</dt><dd>${fmtN(yemas+crLots*35)} g · ~${Math.ceil((yemas+crLots*35)/17)} uds<br><span class="note">masas ${fmtN(yemas)} g + crema ${crLots*35} g</span></dd>
     <dt>Mantequilla</dt><dd>${fmtN(mant)} g</dd>
     <dt>Chocolate en trozos</dt><dd>${fmtN(choc)} g</dd>${cacao()?`
     <dt>Cacao puro en polvo</dt><dd>${fmt(n.reduce((a,c,i)=>a+c*CAC[0][1][i],0))}</dd>
     <dt>Azúcar extra (pasta)</dt><dd>${fmt(n.reduce((a,c,i)=>a+c*CAC[2][1][i],0))}</dd>`:''}
-    <dt>Glassa</dt><dd>${fmtN(gl)} g${gl>220?' · ×'+Math.ceil(gl/220)+' lotes':''}</dd>`
+    <dt>Glassa</dt><dd>${fmtN(gl)} g${glLots>1?` · ${glLots} lotes${CYC_N>1?' (por ciclo)':''}`:''}</dd>`
    : `<dt>Sin moldes</dt><dd>—</dd>`;
   document.getElementById('madre3').innerHTML= any?
    `<dt>Madre que sale del 3º</dt><dd>${fmtN(ch.inp*2.45)} g</dd><dt>Para los impastos${CYC_N>1?' (este ciclo)':''}</dt><dd class="big">${fmtN(MC[ACT])} g</dd>${ACT<CYC_N-1?`<dt>Guarda para el ciclo ${ACT+2}</dt><dd><b>${CH[ACT].keep} g</b> en nevera</dd>`:''}${ACT===0&&inF>50?`<dt>Ojo</dt><dd>el ${dayW(-2)} necesitas ${inF} g de madre</dd>`:''}`
@@ -788,8 +797,8 @@ document.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',
   const i=+b.dataset.i, d=+b.dataset.d, next=counts.slice(); next[i]=Math.max(0,Math.min(9,counts[i]+d));
   const msg=document.getElementById('cam-msg'); msg.textContent='';
   if(d>0){const pl=planCycles(next);
-    if(!pl.ok){msg.textContent=`No se puede añadir otro molde de ${S[i]}: no cabe en tu cámara ni pasándolo a otro día (${nf(UNITS[i])} plazas el molde, ${nf(BOWL)} el recipiente del 1º impasto).`;return;}}
-  counts[i]=next[i]; document.getElementById('c'+i).textContent=counts[i]; render();}));
+    if(!pl.ok){msg.textContent=`No se puede añadir otro molde de ${S[i]}: no cabe en tu cámara ni solo, en un día aparte (${nf(UNITS[i])} plazas el molde, ${nf(BOWL)} el recipiente del 1º impasto).`;return;}}
+  counts[i]=next[i]; document.getElementById('c'+i).textContent=counts[i]; ACT=0; render();}));
 tC.addEventListener('change',render); tL.addEventListener('change',render);
 
 /* fecha de horneado: D = día del 2º impasto y del horno */
@@ -816,9 +825,10 @@ function updateDays(){
   const printedOn=` Documento actualizado el ${fd(dd)} · impreso el ${fd(new Date())}.`;
   document.getElementById('print-note').textContent=body.classList.contains('printall')
     ?'Versión impresa: incluye las partes opcionales de doble chocolate y de madre líquida.'
-    :`${CYC_N>1?`Ciclo ${ACT+1} de ${CYC_N} · `:''}Hoja para hornear el ${dayWD(0)} · versión ${cacao()?'doble chocolate':'base'} · ${liq?'partiendo de madre líquida':'madre sólida'}.`+printedOn;
+    :(ACT>0&&!CN.some(x=>x))?`Ciclo ${ACT+1} de ${CYC_N} · día de descanso (${dayWD(-1)}): solo refrescar la madre.`+printedOn:`${CYC_N>1?`Ciclo ${ACT+1} de ${CYC_N} · `:''}Hoja para hornear el ${dayWD(0)} · versión ${cacao()?'doble chocolate':'base'} · ${liq?'partiendo de madre líquida':'madre sólida'}.`+printedOn;
   const Bx=pack(totals), frN=Bx.filter((b,k)=>tl(k).freno).length;
-  document.getElementById('bake-sum').innerHTML=(ACT>0?`Ciclo ${ACT+1} de ${CYC_N}: madre y 1º impasto el <b>${dayWD(-1)}</b>. `:`${CYC_N>1?`Ciclo 1 de ${CYC_N}: `:''}Empiezas el <b>${dayWD(liq?-4:-3)}</b>${liq?' con la conversión de la madre':' con la naranja confitada'}. `)+(frN&&frN===Bx.length
+  const rest=ACT>0&&!CN.some(x=>x);
+  document.getElementById('bake-sum').innerHTML=rest?`Ciclo ${ACT+1} de ${CYC_N} · <b>día de descanso</b> (${dayWD(-1)}): solo baño y refrescos de la madre; guarda la pieza para el ciclo ${ACT+2}.`:(ACT>0?`Ciclo ${ACT+1} de ${CYC_N}: madre y 1º impasto el <b>${dayWD(-1)}</b>. `:`${CYC_N>1?`Ciclo 1 de ${CYC_N}: `:''}Empiezas el <b>${dayWD(liq?-4:-3)}</b>${liq?' con la conversión de la madre':' con la naranja confitada'}. `)+(frN&&frN===Bx.length
     ?`Con tu hornada no llegas al horno antes de las 21:00: horneas el <b>${dayWD(1)}</b> por la mañana, tras el freno nocturno.`
     :frN?`Horneas el <b>${dayWD(0)}</b> por la noche (hasta las 21:00) y ${frN===1?'la última tanda':'las '+frN+' últimas tandas'} el <b>${dayWD(1)}</b> por la mañana, tras el freno nocturno.`
     :`Horneas el <b>${dayWD(0)}</b> por la noche, o el <b>${dayWD(1)}</b> por la mañana si aplicas el freno.`);
@@ -827,6 +837,7 @@ function updateDays(){
   gantt();
 }
 document.getElementById('print-btn').addEventListener('click',()=>window.print());
+window.addEventListener('beforeprint',()=>{try{updateDays()}catch(e){}});
 bakeIn.min=iso(today()); bakeIn.value=iso(BAKE);
 bakeIn.addEventListener('change',()=>{if(!bakeIn.value)return;const [y,m,d]=bakeIn.value.split('-').map(Number);BAKE=new Date(y,m-1,d);store.set('pan-bake',bakeIn.value);render()});
 
@@ -847,6 +858,8 @@ const bdesc=b=>[3,2,1,0].map(i=>{const c=b.items.filter(x=>x===i).length;return 
 const bsum=(b,f)=>b.items.reduce((a,i)=>a+f(i),0);
 const MIX=1+50/60, T2=26.75, STEP=MIX+1/6;  /* 2º impasto de la tanda A: día D 10:45; cada tanda, 1 h 50 de amasado con espiral + 10 min para lavar el bol */
 const CUT=37;  /* día D 21:00: no se hornea más tarde; esas tandas pasan la noche con freno */
+/* tandas que caben en un día: las que pasan al molde como tarde a las 21:00 */
+const maxBatches=()=>{let k=0;while(T2+k*STEP+MIX+1.25<=CUT)k++;return Math.max(1,k)};
 const tl=k=>{const s=T2+k*STEP, mix=s+MIX, oven=mix+7.75;
   return oven>CUT?{s,mix,mold:mix+1.25,oven:50.5,out:51.8,freno:true}:{s,mix,mold:mix+1.25,oven,out:mix+9.05,freno:false}};
 function hhmmAbs(h){const t=8+h, day=Math.floor(t/24)-1, d=dayAbs(day);let H=Math.floor(t)%24,M=Math.round((t-Math.floor(t))*60);if(M===60){M=0;H=(H+1)%24}
@@ -866,7 +879,7 @@ function wtable(B,rows,first,totLabel){
 function renderTandas(){
   const box=document.getElementById('tandas'), f4=document.getElementById('tandas-f4');
   const B2=pack(totals);
-  if(!B2.length){box.innerHTML='<p class="note">Añade panettones arriba para calcular las tandas.</p>';f4.innerHTML='';document.getElementById('tandas-f3').innerHTML='';return}
+  if(!B2.length){box.innerHTML=counts.some(x=>x)?'<p class="note">Día de descanso: en este ciclo no se amasa. Solo se refresca la madre.</p>':'<p class="note">Añade panettones arriba para calcular las tandas.</p>';f4.innerHTML='';document.getElementById('tandas-f3').innerHTML='';return}
   const capG=capKg()*1000, many=B2.length>1;
   const tot1=CN.reduce((a,c,i)=>a+c*imp1T(i),0), B1=tot1>capG?pack(imp1T):null;
   B1&&B1.forEach(b=>b.m=bsum(b,imp1T));
@@ -897,17 +910,19 @@ function renderTandas(){
   const all1=[{items:B2.flatMap(b=>b.items),m:tot1}];
   const rows1=IMP1.map(r=>[r[2]==='opt'?r[0]+' · no suma al total':r[0],i=>r[1][i],r[2]==='opt'?'':'']);
   document.getElementById('tandas-f3').innerHTML=B1
-    ?`<h3 style="font-size:15px">Tu 1º impasto · ${B1.length} tandas</h3><p class="note">${fmtN(tot1)} g en total: no cabe de una vez en tu amasadora. Amasa las tandas seguidas y júntalas en el mismo recipiente para fermentar.</p>${wtable(B1,rows1,null,'Total (sin reserva)')}`
+    ?`<h3 style="font-size:15px">Tu 1º impasto · ${B1.length} tandas</h3><p class="note">${fmtN(tot1)} g en total: no cabe de una vez en tu amasadora. Amasa las tandas seguidas y fermenta cada una en su recipiente (la cámara cuenta un recipiente por tanda).</p>${wtable(B1,rows1,null,'Total (sin reserva)')}`
     :`<h3 style="font-size:15px">Tu 1º impasto · ${bdesc(all1[0])}</h3>${wtable(all1,rows1,null,'Total (sin reserva)')}<p class="note">Cantidades por molde: en el <a href="#anexo">Anexo</a>.</p>`;
   f4.innerHTML=(many?`<h3 style="font-size:15px">Tus tandas (${B2.length})</h3>${split}`:`<h3 style="font-size:15px">Tu amasado</h3>`)+w2;
 }
-capIn.addEventListener('input',()=>{store.set('pan-cap',capIn.value);render()});
+capIn.addEventListener('input',()=>{store.set('pan-cap',capIn.value);ACT=0;render()});
 
 /* cámara de fermentación: plazas en equivalentes de molde de 500 g */
 const UNITS=[0.5,1,2,2.5], BOWL=2.5;
 const camIn=document.getElementById('cam');
 {const v=store.get('pan-cam'); if(v) camIn.value=v;}
-const camCap=()=>{const v=parseFloat(String(camIn.value).replace(',','.'));return isFinite(v)&&v>=1?v:5};
+const fixCam=()=>{const v=parseFloat(String(camIn.value).replace(',','.'));if(isFinite(v)&&v<2.5){camIn.value=2.5;store.set('pan-cam','2.5')}};fixCam();
+camIn.addEventListener('change',()=>{fixCam();render()});
+const camCap=()=>{const v=parseFloat(String(camIn.value).replace(',','.'));return isFinite(v)&&v>=2.5?v:(isFinite(v)&&v>0?2.5:5)};
 function chamberIv(cn,c){
   const B=pack(totals,cn), capG=capKg()*1000, off=24*c, tag=CYC_N>1||c>0?` del ciclo ${c+1}`:'';
   const tot1=cn.reduce((a,x,i)=>a+x*imp1T(i),0), n1=!tot1?0:(tot1>capG?pack(imp1T,cn).length:1);
@@ -932,11 +947,14 @@ let CYC_N=1;
 function planCycles(cn){
   const items=[];cn.forEach((c,i)=>{for(let k=0;k<c;k++)items.push(i)});
   items.sort((a,b)=>UNITS[b]-UNITS[a]||b-a);
-  const cyc=[], cap=camCap(), ivAll=cs=>cs.flatMap((x,c)=>chamberIv(x,c));
+  const cyc=[], cap=camCap();
+  /* un ciclo solo se solapa con el anterior y el siguiente: basta comprobar esos tres */
+  const fits=(t,c)=>{if(pack(totals,t[c]).length>maxBatches())return false;
+    const iv=[];for(let j=Math.max(0,c-1);j<=Math.min(t.length-1,c+1);j++)iv.push(...chamberIv(t[j],j));return peakOf(iv).hard.v<=cap};
   for(const it of items){let placed=false;
-    for(let c=0;c<=cyc.length+2&&c<12;c++){const t=cyc.map(x=>x.slice());while(t.length<=c)t.push([0,0,0,0]);t[c][it]++;
-      if(peakOf(ivAll(t)).hard.v<=cap){cyc.length=0;t.forEach(x=>cyc.push(x));placed=true;break;}}
-    if(!placed) return {ok:false,item:it,cycles:cyc};}
+    for(let c=0;c<=cyc.length+2&&c<200;c++){const t=cyc.map(x=>x.slice());while(t.length<=c)t.push([0,0,0,0]);t[c][it]++;
+      if(fits(t,c)){cyc.length=0;t.forEach(x=>cyc.push(x));placed=true;break;}}
+    if(!placed) return {ok:false,item:it,cycles:cyc.length?cyc:[[0,0,0,0]]};}
   return {ok:true,cycles:cyc.length?cyc:[[0,0,0,0]]};
 }
 function chamber(){return peakOf(CYC.flatMap((x,c)=>chamberIv(x,c)))}
@@ -952,9 +970,9 @@ function renderCycles(pl){
   document.querySelectorAll('#cyc-btns button').forEach(b=>b.addEventListener('click',()=>{ACT=+b.dataset.c;render()}));
   if(!pl.ok) document.getElementById('cam-msg').textContent=`Hay panettones que no caben en tu cámara ni pasándolos a otro día: amplía la cámara o quítalos.`;
   /* fases de los días previos: solo en el primer ciclo */
-  document.querySelectorAll('.phase').forEach((ph,i)=>ph.classList.toggle('c0-only',i<=2));
+  document.querySelectorAll('.phase').forEach((ph,i)=>{ph.classList.toggle('c0-only',i<=2);ph.classList.toggle('rest-hide',i>=4)});
   document.querySelectorAll('.day').forEach(d=>{const o=d.querySelector('.dn');d.classList.toggle('c0-only',!!o&&+o.dataset.o<-1)});
-  const tb=document.querySelector('.tabbar [data-t="antes"]'); if(tb){tb.hidden=ACT>0; if(ACT>0&&body.dataset.view==='antes'){body.dataset.view='plan'}}
+  const tb=document.querySelector('.tabbar [data-t="antes"]'); if(tb){tb.hidden=ACT>0; if(ACT>0&&body.dataset.view==='antes'&&typeof setTab==='function'){setTab('plan')}}
 }
 function renderCam(){
   const c=chamber(), cap=camCap(), f=document.getElementById('cam-fill');
@@ -964,35 +982,34 @@ function renderCam(){
   if(over) document.getElementById('cam-msg').textContent=`No cabe en tu cámara: el ${hhmmAbs(c.hard.at)} coinciden ${c.hard.who.join(' y ')} (${nf(c.hard.v)} plazas). Quita panettones o amplía la cámara.`;
   return {c,cap,over};
 }
-camIn.addEventListener('input',()=>{store.set('pan-cam',camIn.value);document.getElementById('cam-msg').textContent='';render()});
+camIn.addEventListener('input',()=>{store.set('pan-cam',camIn.value);document.getElementById('cam-msg').textContent='';ACT=0;render()});
 
 /* gantt: h0 = víspera del horno a las 08:00 (día de la madre). Abarca desde el primer paso del ciclo hasta que el último panettone se ha enfriado */
 function gantt(){
   const liq=tL.checked, B2=pack(totals), nb=Math.max(1,B2.length), capG=capKg()*1000;
   const tot1=CN.reduce((a,c,i)=>a+c*imp1T(i),0), n1=tot1>capG?pack(imp1T).length:1;
-  const lanes=[];
-  if(ACT===0){
-    const prep=[[-46,-37,'c-madre','Naranja confitada','y chocolate al congelador'],[1,5,'c-madre','Crema y glassa','durante la mañana']];
+  const lanes=[], restDay=!CN.some(x=>x);
+  if(!restDay){const prep=ACT===0?[[-46,-37,'c-madre','Naranja confitada','y chocolate al congelador'],[1,5,'c-madre','Crema y glassa','durante la mañana']]:[[1,5,'c-madre','Crema y glassa','nuevas para este ciclo']];
     if(cacao()) prep.push([10.5,13,'c-madre','Pasta de cacao','']);
     lanes.push(['Preparaciones',prep]);
   }
   const madre=[];
   if(ACT===0){
     if(liq) madre.push([-70,-66,'c-madre','Conversión','28 °C'],[-66,-46,'c-cold','Nevera',''],[-46,-44,'c-madre','Refuerzo',''],[-44,-12,'c-cold','Nevera','']);
-    madre.push([-12,-10.5,'c-madre','Refresco','viernes'],[-10.5,0,'c-cold','Nevera','']);
+    madre.push([-12,-10.5,'c-madre','Refresco','20:00'],[-10.5,0,'c-cold','Nevera','']);
   } else madre.push([-11.5,0,'c-cold','Pieza en nevera','del ciclo '+ACT]);
   madre.push([0,.4,'c-madre','Baño',''],[.5,12.5,'c-madre','3 refrescos','28 °C']);
   if(ACT<CYC_N-1) madre.push([12.5,24,'c-cold','Pieza','para el ciclo '+(ACT+2)]);
   lanes.push(['Masa madre',madre]);
-  lanes.push(['1º impasto',[[13,26,'c-masa',n1>1?`1º impasto · ${n1} tandas`:'1º impasto','26 °C · 12–14 h'],[26,26.75,'c-cold','','']]]);
+  if(!restDay) lanes.push(['1º impasto',[[13,26,'c-masa',n1>1?`1º impasto · ${n1} tandas`:'1º impasto','26 °C · 12–14 h'],[26,26.75,'c-cold','','']]]);
   let end=52;
-  for(let k=0;k<nb;k++){const t=tl(k);
+  for(let k=0;k<(restDay?0:nb);k++){const t=tl(k);
     const head=[[t.s,t.mix,'c-masa','2º','masa 24–26 °C'],[t.mix,t.mold,'c-masa','Bloque','']];
     const tail=t.freno?[[t.mold,CUT,'c-masa','Fermentación','30 °C'],[CUT,47,'c-freno','Freno nocturno','18–19 °C'],[47,t.oven,'c-masa','Reactivar','30 °C'],[t.oven,t.out,'c-horno','',''],[t.out,t.out+12,'c-cold','Boca abajo','8–12 h']]
                       :[[t.mold,t.oven,'c-masa','Fermentación final','30 °C'],[t.oven,t.out,'c-horno','Horno',''],[t.out,t.out+12,'c-cold','Boca abajo','8–12 h']];
     end=Math.max(end,t.out+12);
     lanes.push([nb>1?`Tanda ${LET[k]}${B2[k]?' · '+bdesc(B2[k]):''}`:'2º y horno',head.concat(tail)]);}
-  if(!B2.some((b,k)=>tl(k).freno)){lanes.push(['Si aplicas freno',[[MIX+T2+1.25,37,'c-masa','Fermentación','30 °C'],[37,47,'c-freno','Freno nocturno','18–19 °C'],[47,50.5,'c-masa','Reactivar','30 °C'],[50.5,51.8,'c-horno','',''],[51.8,63.8,'c-cold','Boca abajo','']]]);end=Math.max(end,63.8);}
+  if(!restDay&&!B2.some((b,k)=>tl(k).freno)){lanes.push(['Si aplicas freno',[[MIX+T2+1.25,37,'c-masa','Fermentación','30 °C'],[37,47,'c-freno','Freno nocturno','18–19 °C'],[47,50.5,'c-masa','Reactivar','30 °C'],[50.5,51.8,'c-horno','',''],[51.8,63.8,'c-cold','Boca abajo','']]]);end=Math.max(end,63.8);}
   const H0=ACT>0?-12:(liq?-72:-48), H1=Math.ceil((end+2)/2)*2, span=H1-H0, px=Math.max(720,Math.round(span*11));
   const P=h=>((h-H0)/span*100)+'%', W=(a,b)=>((b-a)/span*100)+'%';
   const clock=h=>((8+h)%24+24)%24, step=span>60?6:4;
@@ -1131,7 +1148,7 @@ tabbar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setT
 function nextBtn(label,title,go){const b=document.createElement('button');b.type='button';b.className='next';
   b.innerHTML=`<span><small>${label}</small><b>${title}</b></span><i aria-hidden="true">→</i>`;b.addEventListener('click',go);return b}
 const firstPhase=()=>phases.find(p=>!p.classList.contains('only-liq')||body.classList.contains('liq'));
-document.getElementById('calendario').appendChild(nextBtn('Empezar','Preparaciones previas',()=>{const p=firstPhase();setTab('antes',p)}));
+document.getElementById('calendario').appendChild(nextBtn('Empezar','Preparaciones previas',()=>{if(ACT>0){setTab('sabado',phases[3]);return}const p=firstPhase();setTab('antes',p)}));
 phases.forEach((p,i)=>{
   const n=phases[i+1], title=n?n.querySelector('h3').textContent:'pH, moldes y checklist';
   p.appendChild(nextBtn(n?'Siguiente':'Para terminar',title,()=>n?setTab(n.dataset.tab,n):setTab('control')));
