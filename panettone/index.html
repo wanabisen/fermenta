@@ -966,28 +966,44 @@ function renderCam(){
 }
 camIn.addEventListener('input',()=>{store.set('pan-cam',camIn.value);document.getElementById('cam-msg').textContent='';render()});
 
-/* gantt: Sábado 08:00 = h0; eje hasta lunes 12:00 = 52 */
+/* gantt: h0 = víspera del horno a las 08:00 (día de la madre). Abarca desde el primer paso del ciclo hasta que el último panettone se ha enfriado */
 function gantt(){
-  const H=52, P=h=>(h/H*100)+'%', W=(a,b)=>((b-a)/H*100)+'%';
-  const B2=pack(totals), nb=Math.max(1,B2.length), capG=capKg()*1000;
+  const liq=tL.checked, B2=pack(totals), nb=Math.max(1,B2.length), capG=capKg()*1000;
   const tot1=CN.reduce((a,c,i)=>a+c*imp1T(i),0), n1=tot1>capG?pack(imp1T).length:1;
-  const lanes=[
-   ['Masa madre',[[0,.4,'c-madre','Baño',''],[.5,12.5,'c-madre','3 refrescos','28 °C']]],
-   ['1º impasto',[[13,26,'c-masa',n1>1?`1º impasto · ${n1} tandas`:'1º impasto','26 °C · 12–14 h'],[26,26.75,'c-cold','','']]]
-  ];
+  const lanes=[];
+  if(ACT===0){
+    const prep=[[-46,-37,'c-madre','Naranja confitada','y chocolate al congelador'],[1,5,'c-madre','Crema y glassa','durante la mañana']];
+    if(cacao()) prep.push([10.5,13,'c-madre','Pasta de cacao','']);
+    lanes.push(['Preparaciones',prep]);
+  }
+  const madre=[];
+  if(ACT===0){
+    if(liq) madre.push([-70,-66,'c-madre','Conversión','28 °C'],[-66,-46,'c-cold','Nevera',''],[-46,-44,'c-madre','Refuerzo',''],[-44,-12,'c-cold','Nevera','']);
+    madre.push([-12,-10.5,'c-madre','Refresco','viernes'],[-10.5,0,'c-cold','Nevera','']);
+  } else madre.push([-11.5,0,'c-cold','Pieza en nevera','del ciclo '+ACT]);
+  madre.push([0,.4,'c-madre','Baño',''],[.5,12.5,'c-madre','3 refrescos','28 °C']);
+  if(ACT<CYC_N-1) madre.push([12.5,24,'c-cold','Pieza','para el ciclo '+(ACT+2)]);
+  lanes.push(['Masa madre',madre]);
+  lanes.push(['1º impasto',[[13,26,'c-masa',n1>1?`1º impasto · ${n1} tandas`:'1º impasto','26 °C · 12–14 h'],[26,26.75,'c-cold','','']]]);
+  let end=52;
   for(let k=0;k<nb;k++){const t=tl(k);
     const head=[[t.s,t.mix,'c-masa','2º','masa 24–26 °C'],[t.mix,t.mold,'c-masa','Bloque','']];
-    const tail=t.freno?[[t.mold,CUT,'c-masa','Fermentación','30 °C'],[CUT,47,'c-freno','Freno nocturno','18–19 °C'],[47,t.oven,'c-masa','Reactivar','30 °C'],[t.oven,t.out,'c-horno','',''],[t.out,H,'c-cold','','']]
-                      :[[t.mold,t.oven,'c-masa','Fermentación final','30 °C'],[t.oven,t.out,'c-horno','Horno',''],[t.out,Math.min(H,t.out+12),'c-cold','Boca abajo','8–12 h']];
+    const tail=t.freno?[[t.mold,CUT,'c-masa','Fermentación','30 °C'],[CUT,47,'c-freno','Freno nocturno','18–19 °C'],[47,t.oven,'c-masa','Reactivar','30 °C'],[t.oven,t.out,'c-horno','',''],[t.out,t.out+12,'c-cold','Boca abajo','8–12 h']]
+                      :[[t.mold,t.oven,'c-masa','Fermentación final','30 °C'],[t.oven,t.out,'c-horno','Horno',''],[t.out,t.out+12,'c-cold','Boca abajo','8–12 h']];
+    end=Math.max(end,t.out+12);
     lanes.push([nb>1?`Tanda ${LET[k]}${B2[k]?' · '+bdesc(B2[k]):''}`:'2º y horno',head.concat(tail)]);}
-  if(!B2.some((b,k)=>tl(k).freno)) lanes.push(['Con freno',[[MIX+T2+1.25,37,'c-masa','Fermentación','30 °C'],[37,47,'c-freno','Freno nocturno','18–19 °C'],[47,50.5,'c-masa','Reactivar','30 °C'],[50.5,51.8,'c-horno','',''] ]]);
-  const ticks=[];for(let h=0;h<=H;h+=4){const clock=(8+h)%24;ticks.push(`<span class="g-tick" style="left:${P(h)}">${String(clock).padStart(2,'0')}h</span>`)}
-  const days=[[0,dayW(-1,1)],[16,dayW(0,1)],[40,dayW(1,1)]].map(d=>`<span class="g-day" style="left:${P(d[0])}">${d[1]}</span>`).join('');
-  const seps=[16,40].map(h=>`<span class="g-sep" style="left:${P(h)}"></span>`).join('');
-  let html=`<div class="g-axis">${days}${ticks.join('')}</div>`;
-  lanes.forEach(l=>{html+=`<div class="g-row"><div class="g-label">${l[0]}</div><div class="g-track">${seps}${l[1].map(b=>
-    `<div class="g-bar ${b[2]}" style="left:${P(b[0])};width:${W(b[0],b[1])}" title="${b[3]} ${b[4]}">${b[1]-b[0]<1.5?'':b[3]}${b[4]&&b[1]-b[0]>=3?`<small>${b[4]}</small>`:''}</div>`).join('')}</div></div>`});
-  document.getElementById('gantt').innerHTML=html;
+  if(!B2.some((b,k)=>tl(k).freno)){lanes.push(['Si aplicas freno',[[MIX+T2+1.25,37,'c-masa','Fermentación','30 °C'],[37,47,'c-freno','Freno nocturno','18–19 °C'],[47,50.5,'c-masa','Reactivar','30 °C'],[50.5,51.8,'c-horno','',''],[51.8,63.8,'c-cold','Boca abajo','']]]);end=Math.max(end,63.8);}
+  const H0=ACT>0?-12:(liq?-72:-48), H1=Math.ceil((end+2)/2)*2, span=H1-H0, px=Math.max(720,Math.round(span*11));
+  const P=h=>((h-H0)/span*100)+'%', W=(a,b)=>((b-a)/span*100)+'%';
+  const clock=h=>((8+h)%24+24)%24, step=span>60?6:4;
+  const ticks=[];for(let h=Math.ceil(H0);h<=H1;h++){if(clock(h)%step===0)ticks.push(`<span class="g-tick" style="left:${P(h)}">${String(clock(h)).padStart(2,'0')}h</span>`)}
+  const mids=[];for(let h=Math.ceil(H0)+1;h<H1;h++){if(clock(h)===0)mids.push(h)}
+  const dlab=[...(mids.length&&mids[0]-H0<10?[]:[H0]),...mids.filter(h=>H1-h>=10)].map(h=>{const o=Math.floor((8+h)/24)-1,d=dayAt(o);return `<span class="g-day" style="left:${P(h)}">${dayW(o,1)} ${d.getDate()}</span>`}).join('');
+  const seps=mids.map(h=>`<span class="g-sep" style="left:${P(h)}"></span>`).join('');
+  let html=`<div class="g-axis">${dlab}${ticks.join('')}</div>`;
+  lanes.forEach(l=>{html+=`<div class="g-row"><div class="g-label">${l[0]}</div><div class="g-track">${seps}${l[1].map(b=>{const wd=(b[1]-b[0])/span*(px-110);
+    return `<div class="g-bar ${b[2]}" style="left:${P(b[0])};width:${W(b[0],b[1])}" title="${b[3]} ${b[4]}">${wd<34?'':b[3]}${b[4]&&wd>=80?`<small>${b[4]}</small>`:''}</div>`}).join('')}</div></div>`});
+  const g=document.getElementById('gantt'); g.innerHTML=html; g.style.minWidth=px+'px';
 }
 
 /* pH chart */
