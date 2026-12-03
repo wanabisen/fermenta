@@ -153,6 +153,8 @@ section{padding-block:34px 4px;display:grid;gap:16px;scroll-margin-top:70px}
 .steps li.cacao::before{background:var(--cocoa);color:var(--surface)}
 .steps li.ctrl::before{background:var(--cold);color:var(--surface)}
 .steps b{font-weight:600}
+.sthr{font-family:var(--f-mono);font-weight:600;color:var(--orange);margin-right:6px;white-space:nowrap}
+.tnote:empty{display:none}
 
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -160,7 +162,6 @@ th{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
 td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.total td{font-weight:600;border-bottom:0;border-top:2px solid var(--ink)}
 tr.cacao td{background:var(--cocoa-soft)}
-tr.changed td:first-child::after{content:"corregido";margin-left:8px;font-family:var(--f-mono);font-size:10.5px;padding:1px 6px;border-radius:999px;background:var(--orange-soft);color:var(--orange);vertical-align:1px}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 .tbl table{min-width:420px}
 
@@ -262,7 +263,6 @@ li.only-cacao{display:none} body.cacao li.only-cacao{display:block}
   .tbl th:first-child,.tbl td:first-child{padding-left:10px}
   .tbl table{font-size:13px}
   .tbl td.n,.tbl th.n{padding-left:3px;padding-right:5px}
-  tr.changed td:first-child::after{content:"";display:inline-block;width:7px;height:7px;padding:0;margin-left:5px;vertical-align:2px;background:var(--orange)}
   .next{display:flex}
   .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;
     background:var(--surface);border-top:1px solid var(--line);
@@ -313,7 +313,6 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   .tbl table{min-width:0;font-size:11px}
   .tbl th,.tbl td{padding:4px 5px}
   .tbl th:first-child,.tbl td:first-child{padding-left:7px}
-  tr.changed td:first-child::after{font-size:9px;padding:0 4px;margin-left:4px}
   .steps li{font-size:12px}
   .g-axis{margin-left:84px}
 }
@@ -331,7 +330,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 <header class="hero">
   <span class="eyebrow">Dossier maestro · versión 5.1 revisada · <span id="doc-date"></span></span>
   <h1>Panettone de alta hidratación</h1>
-  <p class="lead">Bassinage, pasta de cacao hidratada opcional y control térmico por fases. Los interruptores de doble chocolate y madre líquida recalculan las cantidades. Las filas marcadas como <span class="chip" style="background:var(--orange-soft);color:var(--orange)">corregido</span> cambian respecto a la V5.0.</p>
+  <p class="lead">Bassinage, pasta de cacao hidratada opcional y control térmico por fases. Los interruptores de doble chocolate y madre líquida recalculan las cantidades.</p>
   <p class="print-only note" id="print-note"></p>
   <div class="specs">
     <span class="spec"><b>Harina</b> Manitoba El Amasadero · W415</span>
@@ -348,7 +347,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 
 <div class="bar">
   <nav aria-label="Secciones">
-    <a href="#hornada">Hornada</a><a href="#calendario">Calendario</a><a href="#ph">pH</a><a href="#fases">Fases</a><a href="#moldes">Moldes</a><a href="#checklist">Checklist</a><a href="#cambios">Cambios</a>
+    <a href="#hornada">Hornada</a><a href="#calendario">Cronograma</a><a href="#fases">Fases</a><a href="#checklist">Checklist</a><a href="#anexo">Anexo</a>
   </nav>
   <div class="toggles">
     <label class="tog"><input type="checkbox" id="t-cacao"> Doble chocolate</label>
@@ -401,13 +400,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 
 <!-- CALENDARIO -->
 <section id="calendario">
-  <div><span class="eyebrow">Línea de tiempo</span><h2>Calendario de la semana</h2></div>
-  <div class="days">
-    <div class="day only-liq"><span class="eyebrow"><span class="dn" data-o="-4" data-cap="1" data-fmt="wd">·</span></span><h3>Conversión líquida → sólida</h3><ul><li><span class="rfw">20 g madre líquida + 40 g harina + 15 g agua tibia</span></li><li>Bola dura, 28 °C hasta doblar, nevera</li></ul></div>
-    <div class="day"><span class="eyebrow"><span class="dn" data-o="-3" data-cap="1" data-fmt="wd">·</span></span><h3>Naranja y frío</h3><ul><li>Naranja confitada y pasta de naranja</li><li>Chocolate (Callebaut 811) al congelador</li><li class="only-liq">Refuerzo de la madre convertida</li></ul></div>
-    <div class="day"><span class="eyebrow"><span class="dn" data-o="-2" data-cap="1" data-fmt="wd">·</span> · 20:00</span><h3>Despertar de la madre</h3><ul><li>Atemperar desde las 18:30</li><li>Refresco <span class="rf" data-k="0">50 g madre + 50 g harina + 22 g agua</span></li><li>Hasta duro (1–1,5 h) y a nevera</li></ul></div>
-    <div class="day"><span class="eyebrow"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span></span><h3>Madre, crema y glassa</h3><ul><li>Baño, 3 refrescos y 1º impasto</li><li>Crema pastelera y glassa</li><li class="only-cacao">Pasta de cacao, a enfriar en nevera</li></ul></div>
-  </div>
+  <div><span class="eyebrow">Línea de tiempo</span><h2>Cronograma del proceso</h2></div>
   <div class="panel scroll" style="padding:14px 14px 10px">
     <div class="gantt" id="gantt"></div>
   </div>
@@ -417,13 +410,6 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <p class="note"><b>Temperaturas:</b> madre 28 °C · 1º impasto: masa y fermentación a 26 °C · 2º impasto: masa a 24–26 °C (máx. 27) · reposo en bloque 28 °C · fermentación final en el molde 30 °C · freno 18–19 °C.</p>
 </section>
 
-<!-- PH -->
-<section id="ph">
-  <div><span class="eyebrow">Control</span><h2>Curva de pH y temperatura</h2></div>
-  <p class="lead">Las barras con borde continuo son los rangos objetivo de la receta. Las de borde discontinuo son valores orientativos: no los marca la receta y dependen de tu harina y tu madre. Mide siempre una muestra templada a 22–25 °C.</p>
-  <div class="panel ph scroll"><div style="min-width:560px" id="phchart"></div></div>
-  <div class="callout choc only-cacao"><b>Versión doble chocolate</b>El cacao desplaza el pH: el natural lo baja (pH propio ~5,5) y el alcalinizado lo sube (~7–8). Los objetivos del 1º impasto y de la madre no cambian. El pH del 2º impasto y del molde ya no se puede comparar con la versión base: guíate por el volumen.</div>
-</section>
 
 <!-- FASES -->
 <section id="fases" style="gap:30px">
@@ -441,25 +427,25 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 
   <!-- 0 -->
   <div class="phase" style="--ph:var(--orange)">
-    <div class="phase-head"><h3>0 · Preparaciones</h3><span class="when"><span class="dn" data-o="-3" data-cap="1" data-fmt="wd">·</span> (naranja) · <span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span> (crema y glassa)</span></div>
+    <div class="phase-head"><h3>0 · Preparaciones</h3><span class="when"><span class="c0-only"><span class="dn" data-o="-3" data-cap="1" data-fmt="wd">·</span> (naranja) · </span><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span> (crema y glassa)</span></div>
     <div class="grid2">
-      <div class="panel" style="display:grid;gap:8px"><span class="eyebrow"><span class="dn" data-o="-3" data-cap="1" data-fmt="w">·</span></span><h3>Naranja confitada exprés</h3>
-        <ol class="steps"><li>Pela 2 naranjas en tiras, con parte blanca. Blanquea 3 veces en agua hirviendo.</li><li>Pesa la piel escurrida. Cuece a fuego lento con su mismo peso de azúcar y su mismo peso de agua, 40–50 min.</li><li><b>Pasta de naranja:</b> tritura 100 g de naranja + 20 g de su jarabe (un lote, 120 g). Tupper y nevera. Si Mi hornada pide 2 lotes o más, confita 4 naranjas.</li></ol>
+      <div class="panel c0-only" style="display:grid;gap:8px"><span class="eyebrow"><span class="dn" data-o="-3" data-cap="1" data-fmt="w">·</span></span><h3>Naranja confitada exprés</h3>
+        <ol class="steps"><li data-at="a:-46">Pela 2 naranjas en tiras, con parte blanca. Blanquea 3 veces en agua hirviendo.</li><li data-at="a:-45.5">Pesa la piel escurrida. Cuece a fuego lento con su mismo peso de azúcar y su mismo peso de agua, 40–50 min.</li><li data-at="a:-44.5"><b>Pasta de naranja:</b> tritura 100 g de naranja + 20 g de su jarabe (un lote, 120 g). Tupper y nevera. Si Mi hornada pide 2 lotes o más, confita 4 naranjas.</li></ol>
         <div class="callout choc"><b>Chocolate: Callebaut 811 en callets</b><span>Cobertura de ~54 % de cacao: acompaña a la naranja sin taparla y es la opción segura en la versión doble chocolate. Si haces la versión base y te gusta más intenso, usa el 70-30-38 (~70 %) o mezcla 50 % de cada uno. Los callets no hace falta trocearlos: al congelador el mismo día. En el horno se funden en bolsas cremosas; para trozos que mantengan la forma harían falta pepitas aptas para horno.</span></div>
       </div>
-      <div class="panel" style="display:grid;gap:8px"><span class="eyebrow"><span class="dn" data-o="-1" data-cap="1" data-fmt="w">·</span></span><h3>Crema pastelera, mini lote</h3>
-        <p class="mono" style="font-size:13px">125 g leche · 35 g yema (2) · 35 g azúcar · 10 g maicena · vainilla</p>
-        <ol class="steps"><li>Hierve la leche, mezcla con el resto y cuece hasta espesar.</li><li>Enfría con film a piel.</li></ol>
-        <p class="note">El lote da ~205 g y cada panettone usa 4–13 g; mira en Mi hornada si necesitas más de uno. No guardes el sobrante más de 48 h.</p>
+      <div class="panel" style="display:grid;gap:8px"><span class="eyebrow"><span class="dn" data-o="-1" data-cap="1" data-fmt="w">·</span></span><h3>Crema pastelera</h3>
+        <p class="mono" style="font-size:13px" id="crema-ing"></p>
+        <ol class="steps"><li data-at="a:1">Hierve la leche, mezcla con el resto y cuece hasta espesar.</li><li data-at="a:1.5">Enfría con film a piel.</li></ol>
+        <p class="note" id="crema-note"></p>
       </div>
       <div class="panel" style="display:grid;gap:8px"><span class="eyebrow"><span class="dn" data-o="-1" data-cap="1" data-fmt="w">·</span></span><h3>Glassa</h3>
-        <p class="mono" style="font-size:13px">75 g harina de almendra · 100 g azúcar · 10 g maicena · 35–40 g clara</p>
-        <ol class="steps"><li>Mezcla con tenedor sin montar. Debe quedar una pasta densa.</li><li>Nevera. Sácala 30 min antes de usar.</li></ol>
+        <p class="mono" style="font-size:13px" id="glassa-ing"></p>
+        <ol class="steps"><li data-at="a:2">Mezcla con tenedor sin montar. Debe quedar una pasta densa.</li><li data-at="a:2.25">Nevera. Sácala 30 min antes de usar.</li></ol>
         <p class="note" id="glassa-note"></p>
       </div>
       <div class="panel only-cacao cacao-panel"><span class="eyebrow" style="color:var(--cocoa)"><span class="dn" data-o="-1" data-cap="1" data-fmt="w">·</span> noche</span><h3>Pasta de cacao hidratada</h3>
         <div id="cacao-mine"></div>
-        <ol class="steps"><li>Mezcla el cacao con el agua hirviendo hasta tener una pasta densa y brillante.</li><li>Enfría por completo en nevera.</li></ol>
+        <ol class="steps"><li data-at="a:12">Mezcla el cacao con el agua hirviendo hasta tener una pasta densa y brillante.</li><li data-at="a:12.25">Enfría por completo en nevera.</li></ol>
         <p class="note">Pre-hidratar evita que el cacao robe agua a la red de gluten. Indica en tu hoja si usas cacao natural o alcalinizado.</p>
       </div>
     </div>
@@ -494,12 +480,12 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
       <div id="tandas-f3" class="tandas-body"></div>
       <div style="display:grid;gap:12px;align-content:start">
         <ol class="steps">
-          <li>Disuelve la madre en rodajas en el agua fría.</li>
-          <li>Añade la harina y amasa hasta tener una masa lisa.</li>
-          <li>Azúcar en 2–3 tandas.</li>
-          <li>Yemas frías en 2 tandas, recuperando el velo.</li>
-          <li>Mantequilla en pomada en 2–3 tandas. Agua de reserva solo si la masa la pide.</li>
-          <li class="ctrl">Mide: la masa debe estar a 26 °C. Bolea y pásala a un recipiente con una marca a ×3 de su volumen.</li>
+          <li data-at="a:13">Disuelve la madre en rodajas en el agua fría.</li>
+          <li data-at="a:13.1">Añade la harina y amasa hasta tener una masa lisa.</li>
+          <li data-at="a:13.4">Azúcar en 2–3 tandas.</li>
+          <li data-at="a:13.6">Yemas frías en 2 tandas, recuperando el velo.</li>
+          <li data-at="a:13.85">Mantequilla en pomada en 2–3 tandas. Agua de reserva solo si la masa la pide.</li>
+          <li data-at="a:14.1" class="ctrl">Mide: la masa debe estar a 26 °C. Bolea y pásala a un recipiente con una marca a ×3 de su volumen.</li>
         </ol>
         <div class="callout mix"><b>Con tu kMix KMX750 · gancho en espiral</b>
           <ul>
@@ -520,7 +506,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
       </div>
       <div class="br stop" style="border-style:dashed"><span class="eyebrow">Límite</span>No bajes nunca de pH 5,0: el ácido degrada el gluten justo antes de meter más mantequilla.</div>
     </div>
-    <div class="callout info"><b>Enfriado antes del 2º impasto</b>30–45 min en nevera para bajar la masa de 26 °C a 18–20 °C. Si tu amasadora calienta mucho, puedes bajarla hasta 12 °C.</div>
+    <div class="callout info"><b data-at="s:-0.75">Enfriado antes del 2º impasto</b>30–45 min en nevera para bajar la masa de 26 °C a 18–20 °C. Si tu amasadora calienta mucho, puedes bajarla hasta 12 °C.</div>
     <div class="callout warn"><b>Cómo medir el pH</b>Arranca una bolita de 20 g, témplala entre las manos hasta 22–25 °C y mide. Con la muestra templada, la lectura ya es real y no hay que restar nada. En frío (11–12 °C), el medidor puede marcar hasta +1 de pH por mal contacto con la grasa. Calibra con soluciones de pH 4 y 7 a la misma temperatura a la que mides.</div>
   </div>
 
@@ -528,18 +514,19 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="phase" style="--ph:var(--orange)">
     <div class="phase-head"><h3>4 · Segundo impasto</h3><span class="when"><span class="dn" data-o="0" data-cap="1" data-fmt="wd">·</span> · ~10:45</span></div>
     <div class="chips"><span class="chip c">1º impasto a 18–20 °C</span><span class="chip t">Masa final 24–26 °C · máx. 27</span><span class="chip c">Bassinage helado</span></div>
+    <p class="note tnote"></p>
     <div class="grid2">
       <div id="tandas-f4" class="tandas-body"></div>
       <div style="display:grid;gap:12px;align-content:start">
         <ol class="steps" id="steps2">
-          <li><b>Harina + leche en polvo + 1º impasto</b> enfriado. Amasa ~15 min hasta tener nervio.</li>
-          <li><b>Azúcar y yemas</b>, alternando en 3–4 tandas. Recupera el velo tras cada una.</li>
-          <li class="cacao only-cacao"><b>Pasta de cacao fría</b> en 2 tandas, antes de la grasa. Recupera el velo.</li>
-          <li><b>Aromas:</b> sal, miel, vainilla, pasta de naranja y crema pastelera.</li>
-          <li><b>Mantequilla en pomada</b>, en 3 tandas y a velocidad suave.</li>
-          <li><b>Bassinage:</b> agua helada en hilos finos, dejando que la masa la beba. <span class="only-cacao">En la versión cacao, el resto del agua solo si la pide.</span></li>
-          <li class="ctrl"><b>Mide la temperatura.</b> Si pasa de 27 °C, 10 min de nevera antes de seguir.</li>
-          <li><b>Chocolate congelado</b> (Callebaut 811), 1 min a velocidad mínima.</li>
+          <li data-at="s:0"><b>Harina + leche en polvo + 1º impasto</b> enfriado. Amasa ~15 min hasta tener nervio.</li>
+          <li data-at="s:0.33"><b>Azúcar y yemas</b>, alternando en 3–4 tandas. Recupera el velo tras cada una.</li>
+          <li data-at="s:0.58" class="cacao only-cacao"><b>Pasta de cacao fría</b> en 2 tandas, antes de la grasa. Recupera el velo.</li>
+          <li data-at="s:0.67"><b>Aromas:</b> sal, miel, vainilla, pasta de naranja y crema pastelera.</li>
+          <li data-at="s:0.83"><b>Mantequilla en pomada</b>, en 3 tandas y a velocidad suave.</li>
+          <li data-at="s:1.08"><b>Bassinage:</b> agua helada en hilos finos, dejando que la masa la beba. <span class="only-cacao">En la versión cacao, el resto del agua solo si la pide.</span></li>
+          <li data-at="s:1.42" class="ctrl"><b>Mide la temperatura.</b> Si pasa de 27 °C, 10 min de nevera antes de seguir.</li>
+          <li data-at="s:1.67"><b>Chocolate congelado</b> (Callebaut 811), 1 min a velocidad mínima.</li>
         </ol>
         <div class="callout mix"><b>Con tu kMix KMX750 · gancho en espiral</b>
           <ul>
@@ -560,14 +547,15 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="phase" style="--ph:var(--orange)">
     <div class="phase-head"><h3>5 · Formado, carga y fermentación final</h3><span class="when"><span class="dn" data-o="0" data-cap="1" data-fmt="wd">·</span> · 12:35 →</span></div>
     <div class="chips"><span class="chip t">Bloque 45 min a 28 °C</span><span class="chip t">Molde a 30 °C, húmedo</span><span class="chip ph">pH antes de hornear 5,1–5,2</span></div>
+    <p class="note tnote"></p>
     <div class="grid2">
       <div style="display:grid;gap:12px;align-content:start">
         <ol class="steps">
-          <li>Reposo en bloque 45 min a 28 °C, tapado.</li>
-          <li><b>Divide y pesa</b> según la tabla.</li>
-          <li>Bolea suave, deja 15 min y bolea fuerte (pirlado).</li>
-          <li>Al molde. Cámara a 30 °C con un vaso de agua hirviendo, moldes tapados.</li>
-          <li class="ctrl">Fermenta hasta que la masa esté a 1 dedo (~2 cm) del borde.</li>
+          <li data-at="m:0">Reposo en bloque 45 min a 28 °C, tapado.</li>
+          <li data-at="m:0.75"><b>Divide y pesa</b> según la tabla.</li>
+          <li data-at="m:0.83">Bolea suave, deja 15 min y bolea fuerte (pirlado).</li>
+          <li data-at="d:0">Al molde. Cámara a 30 °C con un vaso de agua hirviendo, moldes tapados.</li>
+          <li data-at="r:" class="ctrl">Fermenta hasta que la masa esté a 1 dedo (~2 cm) del borde.</li>
         </ol>
       </div>
       <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Masa total</th><th class="n">Cargar</th><th class="n">Sobrante</th></tr></thead><tbody id="carga-mine"></tbody></table>
@@ -590,14 +578,15 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="phase" style="--ph:var(--cocoa)">
     <div class="phase-head"><h3>6 · Decoración y horneado</h3><span class="when"><span class="dn" data-o="0" data-cap="1" data-fmt="wd">·</span> ~20:20 o <span class="dn" data-o="1" data-cap="0" data-fmt="wd">·</span> ~10:30</span></div>
     <div class="chips"><span class="chip">Calor estático</span><span class="chip">Sin vapor</span><span class="chip t">Sonda 92 °C en el centro</span></div>
+    <p class="note tnote"></p>
     <div class="grid2">
       <ol class="steps">
-        <li>Precalienta el horno con la rejilla ya colocada a su altura (recuadro de abajo).</li>
-        <li>A 1 dedo del borde, saca los moldes y deja secar la piel 10–20 min.</li>
-        <li>Glassa según la tabla, azúcar perlado y almendras.</li>
-        <li>Sin corte: la glassa se rompe sola.</li>
-        <li>Al salir, atraviesa la base con 2 brochetas a 1–2 cm del fondo y cuélgalo boca abajo de inmediato.</li>
-        <li>Enfría boca abajo 8–12 h y luego guárdalo en bolsa.</li>
+        <li data-at="o:-0.75">Precalienta el horno con la rejilla ya colocada a su altura (recuadro de abajo).</li>
+        <li data-at="o:-0.5">A 1 dedo del borde, saca los moldes y deja secar la piel 10–20 min.</li>
+        <li data-at="o:-0.17">Glassa según la tabla, azúcar perlado y almendras.</li>
+        <li data-at="o:0">Al horno. Sin corte: la glassa se rompe sola.</li>
+        <li data-at="u:0">Al salir, atraviesa la base con 2 brochetas a 1–2 cm del fondo y cuélgalo boca abajo de inmediato.</li>
+        <li data-at="c:">Enfría boca abajo 8–12 h y luego guárdalo en bolsa.</li>
       </ol>
       <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Glassa</th><th class="n">Horno</th><th class="n">Tiempo</th></tr></thead><tbody id="horno-mine"></tbody></table>
       <p class="note" style="padding:8px 10px">750 g y 900 g altos: tapa la cúpula con aluminio a los 30–35 min si se dora demasiado. Los tiempos de los moldes bajos son orientativos: fíate de la sonda.</p></div>
@@ -623,13 +612,6 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="callout warn"><b>Señales de alarma</b><span>Huele a vinagre o a acetona: baño y refrescos más seguidos. Costra seca u oscura: quítala y usa el interior. No dobla en 4 h a 28 °C tras dos refrescos: no hagas panettone todavía; sigue refrescando hasta que triplique.</span></div>
 </section>
 
-<!-- MOLDES -->
-<section id="moldes">
-  <div><span class="eyebrow">Anexo</span><h2>Moldes a escala</h2></div>
-  <p class="lead">Mide la base de tus moldes. Cada dibujo muestra hasta dónde llega la masa cruda recién cargada y la línea de 1 dedo del borde. Lo habitual es que la masa cruda ocupe un 30–40 % del molde.</p>
-  <div class="panel molds scroll"><div style="min-width:620px" id="molds"></div></div>
-  <div class="callout warn" id="mold-warn"></div>
-</section>
 
 <!-- CHECKLIST -->
 <section id="checklist">
@@ -642,23 +624,6 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="check grid2" id="check"></div>
 </section>
 
-<!-- CAMBIOS -->
-<section id="cambios">
-  <div><span class="eyebrow">Revisión</span><h2>Cambios respecto a la V5.0</h2></div>
-  <ul class="changes">
-    <li><span class="sev hi">receta</span><span>Sal bajada de ~2 % a ~1,1 % sobre la harina total: 1,3 / 2,2 / 4 g.</span></li>
-    <li><span class="sev hi">receta</span><span>Versión cacao: bassinage −40 % y pasta de cacao antes de la mantequilla.</span></li>
-    <li><span class="sev hi">proceso</span><span>pH: con la muestra templada no se compensa nada. Se quita el "Δ +1,0" del checklist para no restarlo dos veces.</span></li>
-    <li><span class="sev hi">proceso</span><span>Temperaturas finales de masa añadidas: 26 °C (1º impasto) y 24–26 °C (2º impasto).</span></li>
-    <li><span class="sev hi">molde</span><span>Aviso en el molde de 300 g: con 345 g queda ~58 % lleno en crudo. Verifica tu molde o baja la carga.</span></li>
-    <li><span class="sev lo">receta</span><span>Miel y vainilla separadas; la miel se escala 3 / 5 / 9 g.</span></li>
-    <li><span class="sev lo">proceso</span><span>Paso a paso del 1º impasto añadido. Leche en polvo incluida en los pasos del 2º.</span></li>
-    <li><span class="sev lo">proceso</span><span>Crema pastelera y glassa pasan del jueves al sábado; la pasta de cacao, al sábado noche.</span></li>
-    <li><span class="sev lo">proceso</span><span>Dividir y pesar antes del pirlado. Volteo con brochetas explicado.</span></li>
-    <li><span class="sev lo">horno</span><span>Tabla separada para moldes altos y bajos, y glassa pesada por molde.</span></li>
-    <li><span class="sev lo">texto</span><span>Rango único de pH de la madre (4,0–4,2), baño a las 08:00 y 1º impasto "enfriado", no "templado".</span></li>
-  </ul>
-</section>
 
 <!-- ANEXO -->
 <section id="anexo">
@@ -676,14 +641,35 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
     <div style="display:grid;gap:8px;align-content:start"><h3>Glassa y horno</h3>
       <div class="tbl"><table><thead><tr><th>Molde</th><th class="n">Glassa</th><th class="n">Horno</th><th class="n">Tiempo</th><th class="n">Rejilla</th></tr></thead><tbody id="horno"></tbody></table></div>
       <p class="note">Glassa: un lote da ~220 g.</p></div>
+    <div style="display:grid;gap:8px;align-content:start"><h3>Lotes de referencia</h3>
+      <div class="tbl"><table><thead><tr><th>Preparación</th><th>Ingredientes</th><th class="n">Rinde</th></tr></thead><tbody>
+        <tr><td>Glassa</td><td>75 g harina de almendra · 100 g azúcar · 10 g maicena · 35–40 g clara</td><td class="n">~220 g</td></tr>
+        <tr><td>Crema pastelera</td><td>125 g leche · 35 g yema (2) · 35 g azúcar · 10 g maicena · vainilla</td><td class="n">~205 g</td></tr>
+      </tbody></table></div></div>
   </div>
+</section>
+
+<!-- MOLDES -->
+<section id="moldes">
+  <div><span class="eyebrow">Anexo</span><h2>Moldes a escala</h2></div>
+  <p class="lead">Mide la base de tus moldes. Cada dibujo muestra hasta dónde llega la masa cruda recién cargada y la línea de 1 dedo del borde. Lo habitual es que la masa cruda ocupe un 30–40 % del molde.</p>
+  <div class="panel molds scroll"><div style="min-width:620px" id="molds"></div></div>
+  <div class="callout warn" id="mold-warn"></div>
+</section>
+
+<!-- PH -->
+<section id="ph">
+  <div><span class="eyebrow">Anexo · control</span><h2>Curva de pH y temperatura</h2></div>
+  <p class="lead">Las barras con borde continuo son los rangos objetivo de la receta. Las de borde discontinuo son valores orientativos: no los marca la receta y dependen de tu harina y tu madre. Mide siempre una muestra templada a 22–25 °C.</p>
+  <div class="panel ph scroll"><div style="min-width:560px" id="phchart"></div></div>
+  <div class="callout choc only-cacao"><b>Versión doble chocolate</b>El cacao desplaza el pH: el natural lo baja (pH propio ~5,5) y el alcalinizado lo sube (~7–8). Los objetivos del 1º impasto y de la madre no cambian. El pH del 2º impasto y del molde ya no se puede comparar con la versión base: guíate por el volumen.</div>
 </section>
 </div>
 
 <script>
 (function(){
 const S=['300 g','500 g','750 g','900 g'], IDX=[0,1,2,3];
-const DOC_DATE='2026-12-01'; /* fecha de la última revisión del dossier: actualizar en cada cambio */
+const DOC_DATE='2026-12-03'; /* fecha de la última revisión del dossier: actualizar en cada cambio */
 const fmt=n=>{if(typeof n==='string')return n;const r=Math.round(n*10)/10;return (Number.isInteger(r)?String(r):r.toFixed(1).replace('.',','))+' g'};
 const fmtN=n=>{const r=Math.round(n);return r.toLocaleString('es-ES')};
 /* columnas: molde 300 · 500 · 750 · 900 g (750 = 500 × 1,5, cuadrado con 900 ÷ 1,2) */
@@ -743,7 +729,13 @@ function render(){
   document.getElementById('horno').innerHTML=OVEN.map(o=>`<tr><td>${o[0]}</td><td class="n">${GLASSA[o[1]]} g</td><td class="n">${o[2]}</td><td class="n">${o[3]}</td><td class="n">${RACK[o[0]][0]}</td></tr>`).join('');
   const mine=IDX.filter(i=>CN[i]>0), none='<tr><td colspan="4" class="note">Elige tus panettones en Mi hornada.</td></tr>';
   const glT=CN.reduce((a,c,i)=>a+c*GLASSA[i],0);
-  document.getElementById('glassa-note').innerHTML=mine.length?`Para tu hornada: <b>${fmtN(glT)} g</b> (${mine.map(i=>`${CN[i]}×${S[i].replace(' g','')} → ${GLASSA[i]} g cada uno`).join(' · ')}). El lote da ~220 g${glT>220?`: haz <b>${Math.ceil(glT/220)} lotes</b>`:''}.`:'Elige tus panettones en Mi hornada.';
+  /* glassa y crema escaladas a lo que pide el ciclo (+10 % de margen; la crema, como mínimo medio lote) */
+  const glNeed=CN.reduce((a,c,i)=>a+c*GLASSA[i],0), crNeed=CN.reduce((a,c,i)=>a+c*IMP2[3][1][i],0);
+  const fg=Math.ceil(glNeed*1.1/220*4)/4, fcr=crFactor(crNeed), r0=x=>Math.round(x);
+  document.getElementById('glassa-ing').textContent=glNeed?`${r0(75*fg)} g harina de almendra · ${r0(100*fg)} g azúcar · ${r0(10*fg)} g maicena · ${r0(37.5*fg)} g clara (~${Math.max(1,Math.round(37.5*fg/35))} ${Math.round(37.5*fg/35)>1?'claras':'clara'})`:'Elige tus panettones en Mi hornada.';
+  document.getElementById('crema-ing').textContent=crNeed?`${r0(125*fcr)} g leche · ${r0(35*fcr)} g yema (~${Math.max(1,Math.round(2*fcr))}) · ${r0(35*fcr)} g azúcar · ${r0(10*fcr)} g maicena · vainilla`:'Elige tus panettones en Mi hornada.';
+  document.getElementById('crema-note').textContent=crNeed?`Necesitas ${fmtN(crNeed)} g; esta cantidad da ~${r0(205*fcr)} g${fcr<=0.5?' (medio lote, lo mínimo práctico)':''}. No guardes el sobrante más de 48 h.`:'';
+  document.getElementById('glassa-note').innerHTML=mine.length?`Para tu hornada necesitas ${fmtN(glT)} g (${mine.map(i=>`${CN[i]}×${S[i].replace(' g','')} → ${GLASSA[i]} g cada uno`).join(' · ')}). La receta de arriba da ~${fmtN(220*fg)} g, con un 10 % de margen.`:'Elige tus panettones en Mi hornada.';
   document.getElementById('cacao-mine').innerHTML=mine.length?`<div class="tbl" style="background:transparent;border:0"><table><thead><tr><th>Para tu hornada</th><th class="n">Total</th></tr></thead><tbody>${CAC.map(c=>`<tr><td>${c[0]}</td><td class="n">${fmt(CN.reduce((a,n,i)=>a+n*c[1][i],0))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Elige tus panettones en Mi hornada.</p>';
   document.getElementById('carga-mine').innerHTML=mine.length?mine.map(i=>{const t=totals(i);return `<tr><td>${CN[i]} × ${sizeName(i)}</td><td class="n">${fmtN(t)} g</td><td class="n"><b>${fmtN(LOAD[i])} g</b></td><td class="n">~${fmtN(t*0.97-LOAD[i])} g</td></tr>`}).join(''):none;
   const myOven=OVEN.filter(o=>CN[o[1]]>0&&(!TIPO[o[1]]||o[0].endsWith(TIPO[o[1]])));
@@ -763,7 +755,7 @@ function render(){
   const gl=n.reduce((a,c,i)=>a+c*GLASSA[i],0);
   /* glassa y crema se hacen frescas en cada ciclo: los lotes se cuentan por ciclo */
   const glLots=CYC.reduce((a,cn)=>{const g=cn.reduce((x,c,i)=>x+c*GLASSA[i],0);return a+(g?Math.ceil(g/220):0)},0);
-  const crLots=CYC.reduce((a,cn)=>{const r=cn.reduce((x,c,i)=>x+c*IMP2[3][1][i],0);return a+(r?Math.ceil(r/205):0)},0);
+  const crF=CYC.reduce((a,cn)=>a+crFactor(cn.reduce((x,c,i)=>x+c*IMP2[3][1][i],0)),0), crYolk=Math.round(35*crF);
   const pn=n.reduce((a,c,i)=>a+c*IMP2[2][1][i],0), cr=n.reduce((a,c,i)=>a+c*IMP2[3][1][i],0);
   const up=(x,h)=>Math.max(50,Math.ceil(x/(2+h)/5)*5);
   /* cadena de refrescos por ciclo, de atrás adelante: cada ciclo guarda una pieza del 3º para el siguiente */
@@ -786,7 +778,7 @@ function render(){
       :`<tr><td>Pieza guardada del ciclo ${ACT}</td><td class="n">${piece} g</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>`)
     +RF.slice(1).map(([m,h],k)=>rrow(rfName[k+1],m,h)).join('');
   const cnSum=r=>CN.reduce((a,c,i)=>a+c*r[1][i],0), glC=CN.reduce((a,c,i)=>a+c*GLASSA[i],0);
-  document.getElementById('ciclo-note').innerHTML=ACT>0&&!CN.some(x=>x)?`<b>Ciclo ${ACT+1} de ${CYC_N} · descanso</b><span>Este día no se hace panettone: la cámara no tiene sitio. Haz igualmente el baño y los 3 refrescos para mantener la madre, y guarda <b>${CH[ACT].keep} g</b> del 3º para el ciclo ${ACT+2}.</span>`:ACT>0?`<b>Ciclo ${ACT+1} de ${CYC_N}</b><span>La madre de este ciclo sale de la pieza de <b>${piece} g</b> que guardaste del 3º refresco del ciclo ${ACT}: en nevera desde esa noche, igual que el refresco de activación del ciclo 1. La naranja, la pasta de naranja y el chocolate son los del ciclo 1.</span><span><b>Prepara para este ciclo</b> (el ${dayW(-1)} por la mañana): crema pastelera nueva (un lote de ~205 g), glassa ${fmtN(glC)} g${glC>220?` (${Math.ceil(glC/220)} lotes)`:''}${cacao()?` y, por la noche, pasta de cacao con ${fmt(cnSum(CAC[0]))} de cacao, ${fmt(cnSum(CAC[1]))} de agua hirviendo y ${fmt(cnSum(CAC[2]))} de azúcar`:''}.</span>`:'';
+  document.getElementById('ciclo-note').innerHTML=ACT>0&&!CN.some(x=>x)?`<b>Ciclo ${ACT+1} de ${CYC_N} · descanso</b><span>Este día no se hace panettone: la cámara no tiene sitio. Haz igualmente el baño y los 3 refrescos para mantener la madre, y guarda <b>${CH[ACT].keep} g</b> del 3º para el ciclo ${ACT+2}.</span>`:ACT>0?`<b>Ciclo ${ACT+1} de ${CYC_N}</b><span>La madre de este ciclo sale de la pieza de <b>${piece} g</b> que guardaste del 3º refresco del ciclo ${ACT}: en nevera desde esa noche, igual que el refresco de activación del ciclo 1. La naranja, la pasta de naranja y el chocolate son los del ciclo 1.</span><span><b>Prepara para este ciclo</b> crema pastelera y glassa nuevas${cacao()?' y la pasta de cacao':''}: cantidades en la Fase 0.</span>`:'';
   const nmolds=n.reduce((a,b)=>a+b,0);
   document.getElementById('needs').innerHTML= any?
    `<dt>Moldes${CYC_N>1?` · ${CYC_N} ciclos`:''}</dt><dd>${n.map((c,i)=>c?c+'×'+S[i].replace(' g',''):'').filter(Boolean).join(' + ')}</dd>
@@ -795,8 +787,8 @@ function render(){
     <dt>Harina (impastos)</dt><dd>${fmtN(har)} g</dd>
     <dt>Harina total con refrescos</dt><dd>${fmtN(har+flourRef)} g</dd>
     <dt>Pasta de naranja</dt><dd>${fmtN(pn)} g${pn>120?` · <b>${Math.ceil(pn/120)} lotes</b>`:' · 1 lote'}</dd>
-    <dt>Crema pastelera</dt><dd>${fmtN(cr)} g · ${crLots>1?`<b>${crLots} lotes</b>${CYC_N>1?' (uno fresco por ciclo)':''}`:'1 lote'}</dd>
-    <dt>Yemas</dt><dd>${fmtN(yemas+crLots*35)} g · ~${Math.ceil((yemas+crLots*35)/17)} uds<br><span class="note">masas ${fmtN(yemas)} g + crema ${crLots*35} g</span></dd>
+    <dt>Crema pastelera</dt><dd>${fmtN(cr)} g · se preparan ~${fmtN(205*crF)} g${CYC_N>1?' (fresca en cada ciclo)':''}</dd>
+    <dt>Yemas</dt><dd>${fmtN(yemas+crYolk)} g · ~${Math.ceil((yemas+crYolk)/17)} uds<br><span class="note">masas ${fmtN(yemas)} g + crema ${crYolk} g</span></dd>
     <dt>Mantequilla</dt><dd>${fmtN(mant)} g</dd>
     <dt>Chocolate en trozos</dt><dd>${fmtN(choc)} g</dd>${cacao()?`
     <dt>Cacao puro en polvo</dt><dd>${fmt(n.reduce((a,c,i)=>a+c*CAC[0][1][i],0))}</dd>
@@ -807,6 +799,7 @@ function render(){
    `<dt>Madre que sale del 3º</dt><dd>${fmtN(ch.inp*2.45)} g</dd><dt>Para los impastos${CYC_N>1?' (este ciclo)':''}</dt><dd class="big">${fmtN(MC[ACT])} g</dd>${ACT<CYC_N-1?`<dt>Guarda para el ciclo ${ACT+2}</dt><dd><b>${CH[ACT].keep} g</b> en nevera</dd>`:''}${ACT===0&&inF>50?`<dt>Ojo</dt><dd>el ${dayW(-2)} necesitas ${inF} g de madre</dd>`:''}`
    : `<dt>Sin moldes</dt><dd>—</dd>`;
   renderTandas();
+  stepHours();
   const cam=renderCam();
   const cb=document.getElementById('cam-bloque'); if(cb) cb.innerHTML=(!cam.over&&cam.c.soft.v>cam.cap)?`<div class="callout info"><b>Reposo en bloque fuera de la cámara</b><span>A las ${hhmm(cam.c.soft.at)} no cabe el recipiente del reposo en bloque junto a los moldes. Hazlo fuera, en un sitio a unos 28 °C (por ejemplo, el horno apagado con la luz encendida), tapado.</span></div>`:'';
   store.set('pan-cacao',cacao()?'1':'0'); store.set('pan-liq',tL.checked?'1':'0'); store.set('pan-counts',counts.join(',')); store.set('pan-tipo',JSON.stringify(TIPO));
@@ -978,6 +971,17 @@ function planCycles(cn){
 }
 function chamber(){return peakOf(CYC.flatMap((x,c)=>chamberIv(x,c)))}
 const nf=v=>String(Math.round(v*10)/10).replace('.',',');
+/* hora de cada paso: referencias a la tanda A del ciclo que se ve */
+function stepHours(){
+  const t=tl(0), hm=h=>{let m=Math.round(((h%24)+24)%24*60/5)*5+8*60;m=((m%1440)+1440)%1440;return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
+  const base={a:0,s:t.s,m:t.mix,d:t.mold,o:t.oven,u:t.out};
+  document.querySelectorAll('[data-at]').forEach(el=>{const [k,v]=el.dataset.at.split(':');
+    const txt=k==='r'?`${hm(t.mold)} → ~${hm(t.oven)}`:k==='c'?`${hm(t.out)} → ${hm(t.out+12)}`:hm(base[k]+(+v||0));
+    let sp=el.querySelector(':scope > .sthr'); if(!sp){sp=document.createElement('span');sp.className='sthr';el.prepend(sp)} sp.textContent=txt;});
+  const nb=pack(totals).length;
+  document.querySelectorAll('.tnote').forEach(n=>n.textContent=nb>1?`Horas de la tanda A. Cada tanda siguiente va 2 h más tarde (ver Tandas de amasado en Mi hornada).`:'');
+}
+const crFactor=need=>need?Math.max(0.5,Math.ceil(need*1.3/205*2)/2):0;
 function renderCycles(pl){
   const panel=document.getElementById('ciclos-panel'); panel.hidden=CYC_N<2;
   panel.dataset.cycles=JSON.stringify(CYC);
@@ -989,9 +993,9 @@ function renderCycles(pl){
   document.querySelectorAll('#cyc-btns button').forEach(b=>b.addEventListener('click',()=>{ACT=+b.dataset.c;render()}));
   if(!pl.ok) document.getElementById('cam-msg').textContent=`Hay panettones que no caben en tu cámara ni pasándolos a otro día: amplía la cámara o quítalos.`;
   /* fases de los días previos: solo en el primer ciclo */
-  document.querySelectorAll('.phase').forEach((ph,i)=>{ph.classList.toggle('c0-only',i<=2);ph.classList.toggle('rest-hide',i>=4)});
+  document.querySelectorAll('.phase').forEach((ph,i)=>{ph.classList.toggle('c0-only',i===0||i===2);ph.classList.toggle('rest-hide',i>=1&&i!==2&&i!==3)});
   document.querySelectorAll('.day').forEach(d=>{const o=d.querySelector('.dn');d.classList.toggle('c0-only',!!o&&+o.dataset.o<-1)});
-  const tb=document.querySelector('.tabbar [data-t="antes"]'); if(tb){tb.hidden=ACT>0; if(ACT>0&&body.dataset.view==='antes'&&typeof setTab==='function'){setTab('plan')}}
+  const tb=document.querySelector('.tabbar [data-t="antes"]'); if(tb){tb.hidden=false}
 }
 function renderCam(){
   const c=chamber(), cap=camCap(), f=document.getElementById('cam-fill');
@@ -1151,7 +1155,7 @@ document.getElementById('reset').addEventListener('click',()=>{done={};store.set
 /* pestañas de móvil */
 const TABS=[['plan','Plan','hornada'],['antes','Antes','mié–vie'],['sabado','Sábado','madre·1º'],['domingo','Domingo','2º·horno'],['control','Control','pH·lista']];
 document.querySelector('header.hero').dataset.tab='plan';
-Object.entries({hornada:'plan',calendario:'plan',ph:'control',fases:'antes sabado domingo',mantenimiento:'control',moldes:'control',checklist:'control',cambios:'control',anexo:'control'})
+Object.entries({hornada:'plan',calendario:'plan',ph:'control',fases:'antes sabado domingo',mantenimiento:'control',moldes:'control',checklist:'control',anexo:'control'})
   .forEach(([id,t])=>{document.getElementById(id).dataset.tab=t});
 const phases=[...document.querySelectorAll('.phase')], PT=['antes','antes','antes','sabado','sabado','domingo','domingo','domingo'];
 phases.forEach((p,i)=>{p.dataset.tab=PT[i];p.id='fase-'+i;p.style.scrollMarginTop=window.matchMedia('(max-width:700px)').matches?'12px':'64px'});
@@ -1169,7 +1173,7 @@ tabbar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setT
 function nextBtn(label,title,go){const b=document.createElement('button');b.type='button';b.className='next';
   b.innerHTML=`<span><small>${label}</small><b>${title}</b></span><i aria-hidden="true">→</i>`;b.addEventListener('click',go);return b}
 const firstPhase=()=>phases.find(p=>!p.classList.contains('only-liq')||body.classList.contains('liq'));
-document.getElementById('calendario').appendChild(nextBtn('Empezar','Preparaciones previas',()=>{if(ACT>0){setTab('sabado',phases[3]);return}const p=firstPhase();setTab('antes',p)}));
+document.getElementById('calendario').appendChild(nextBtn('Empezar','Preparaciones previas',()=>{const p=ACT>0?phases[1]:firstPhase();setTab('antes',p)}));
 phases.forEach((p,i)=>{
   const n=phases[i+1], title=n?n.querySelector('h3').textContent:'pH, moldes y checklist';
   p.appendChild(nextBtn(n?'Siguiente':'Para terminar',title,()=>n?setTab(n.dataset.tab,n):setTab('control')));
