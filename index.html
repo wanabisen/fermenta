@@ -1728,7 +1728,7 @@
 
         const PRINT_LABELS = {
             pan: 'Pan', pizza: 'Pizza napolitana', focaccia: 'Focaccia',
-            panettone: 'Panettone de chocolate', gofres: 'Gofres de Lieja',
+            panettone: 'Panettone de chocolate', gofres: 'Gofres de Lieja', focpan: 'Focaccia panettone',
         };
 
         const DOUGH_TEMP_MIN = 22, DOUGH_TEMP_MAX = 26;
@@ -2133,6 +2133,81 @@
                 pearls: GOFRES_BASE.pearls * factor,
                 factor,
             };
+        };
+
+        // ============================================================
+        // FOCACCIA PANETTONE
+        // Basada en la receta de @pizzalchemist (Manitoba W380), adaptada a
+        // harina de fuerza normal (W 250-300, 12-13 % de proteína): absorbe
+        // menos agua y aguanta menos grasa y azúcar, así que baja el agua al
+        // 54 % (+ reserva), la mantequilla al 22 % y el azúcar al 16 %.
+        // Base para 500 g de harina.
+        // ============================================================
+        const FOCPAN_BASE = { flour: 500, water: 270, reserve: 20, sugar: 80, yolks: 50, butter: 110, orange: 30, salt: 8 };
+        const FOCPAN_YEAST = { sameDay: 15, cold: 7 };                      // levadura fresca por 500 g de harina
+        const FOCPAN_GLAZE = { almond: 50, sugar: 50, white: 50, starch: 15 }; // glaseado por 500 g de harina
+        const FOCPAN_TRAYS = {
+            mercadona: { label: 'Bandeja Mercadona 2,7 L', dims: '≈32×26 cm', dough: 900 },
+            horno:     { label: 'Bandeja de horno', dims: '≈40×30 cm', dough: 1300 },
+            redondo:   { label: 'Molde redondo', dims: 'Ø 26 cm', dough: 575 },
+        };
+        const FOCPAN_MIXER_KG = 2.5; // kMix KMX750 con gancho en espiral, con margen
+
+        const scaleFocpan = (trayType, trays, cold) => {
+            const b = FOCPAN_BASE, g = FOCPAN_GLAZE;
+            const y = cold ? FOCPAN_YEAST.cold : FOCPAN_YEAST.sameDay;
+            const baseTotal = b.flour + b.water + b.sugar + b.yolks + b.butter + b.orange + b.salt + y;
+            const target = FOCPAN_TRAYS[trayType].dough * trays;
+            const f = target / baseTotal;
+            return {
+                f, target,
+                flour: b.flour * f, water: b.water * f, reserve: b.reserve * f, sugar: b.sugar * f,
+                yolks: b.yolks * f, butter: b.butter * f, orange: b.orange * f, salt: b.salt * f,
+                yeast: y * f, dryYeast: y * f / 3,
+                glaze: { almond: g.almond * f, sugar: g.sugar * f, white: g.white * f, starch: g.starch * f },
+            };
+        };
+
+        // Pasos con su duración (h). Fermentaciones en cámara o sitio templado:
+        // 1ª a 26-28 °C y 2ª a 28-30 °C (más calor funde la mantequilla).
+        // A 22 °C tardan alrededor de 1,5 veces más.
+        const focpanSteps = (cold, coldHours, r) => {
+            const s = [
+                { id: 'prep', dur: 1.5, icon: '🧈', name: 'Saca la mantequilla y las yemas', kind: 'start',
+                  desc: 'La mantequilla debe estar en pomada (blanda pero no derretida) y las yemas sin el frío de la nevera. El agua, en cambio, va fría de nevera: así la masa acaba a 24-25 °C.' },
+                { id: 'mix1', dur: 0.25, icon: '🌾', name: 'Primer amasado',
+                  desc: `Harina, ${round(r.water, 0)} g de agua fría, la levadura desmenuzada y la mitad del azúcar (${round(r.sugar / 2, 0)} g). Con el gancho en espiral a velocidad 1 hasta que la masa esté homogénea y ya algo elástica. Guarda los ${round(r.reserve, 0)} g de agua de reserva.` },
+                { id: 'mix2', dur: 0.17, icon: '🥚', name: 'Yemas, azúcar, naranja y sal',
+                  desc: `Las yemas de una en una, luego el resto del azúcar, la pasta de naranja y la sal. Espera a que la masa recupere el velo antes de cada adición. Con harina normal la masa tiene menos aguante: si se rompe o se pega, para 5 min y sigue.` },
+                { id: 'mix3', dur: 0.2, icon: '🧈', name: 'Mantequilla',
+                  desc: `La mantequilla en trozos pequeños, el siguiente solo cuando se haya absorbido el anterior. Al final, el agua de reserva en hilo solo si la masa está firme. Debe quedar brillante, suave y con velo. Mide: 24-25 °C, nunca más de 26 °C.` },
+                { id: 'rest', dur: 0.33, icon: '⏸', name: 'Reposo y pliegue',
+                  desc: '20 min tapada y un pliegue en el bol: estira un lado hacia arriba y dóblalo encima, gira y repite 4 veces. Da fuerza sin amasar más.' },
+            ];
+            if (cold) {
+                s.push({ id: 'bulk', dur: 0.75, icon: '🥣', name: 'Arranque de la fermentación',
+                         desc: '45 min a 26-28 °C, tapada, para que la levadura arranque antes del frío.' });
+                s.push({ id: 'fridge', dur: coldHours, icon: '❄️', name: 'Noche en nevera', kind: 'cold',
+                         desc: `${formatHours(coldHours)} en nevera, en el bol tapado. La masa fría se maneja mucho mejor y gana sabor.` });
+                s.push({ id: 'tray', dur: 0.25, icon: '🫓', name: 'A la bandeja',
+                         desc: 'Unta bien la bandeja con mantequilla o aceite. Vuelca la masa fría y extiéndela con los dedos hasta las esquinas; si se encoge, espera 10 min y sigue.' });
+                s.push({ id: 'proof', dur: 3, icon: '☀️', name: 'Segunda fermentación',
+                         desc: 'A 28-30 °C, tapada, hasta que duplique: unas 3 h porque sale fría de la nevera. Está lista cuando al tocarla con un dedo enharinado la marca vuelve despacio.' });
+            } else {
+                s.push({ id: 'bulk', dur: 1.25, icon: '🥣', name: 'Primera fermentación',
+                         desc: 'A 26-28 °C, tapada, hasta que duplique: alrededor de 1 h 15 min.' });
+                s.push({ id: 'tray', dur: 0.25, icon: '🫓', name: 'A la bandeja',
+                         desc: 'Unta bien la bandeja con mantequilla o aceite. Pasa la masa sin desgasificarla y extiéndela con los dedos hasta las esquinas; si se encoge, espera 10 min y sigue.' });
+                s.push({ id: 'proof', dur: 1.75, icon: '☀️', name: 'Segunda fermentación',
+                         desc: 'A 28-30 °C, tapada, hasta que duplique: alrededor de 1 h 45 min. Está lista cuando al tocarla con un dedo enharinado la marca vuelve despacio.' });
+            }
+            s.push({ id: 'top', dur: 0.17, icon: '🌰', name: 'Glaseado y cobertura',
+                     desc: `Mientras termina de subir, prepara el glaseado: mezcla la harina de almendra, el azúcar, el almidón y la sal, y añade la clara poco a poco hasta tener una crema densa pero untable. Repártelo con suavidad sobre la masa (mejor a cucharadas y luego unir), y termina con almendras enteras y azúcar perlado. Precalienta el horno a 200 °C con 30 min de antelación.` });
+            s.push({ id: 'bake', dur: 0.42, icon: '🔥', name: 'Horneado', kind: 'bake',
+                     desc: '200 °C, calor arriba y abajo sin ventilador: 10 min en la rejilla baja para que suba y se haga la base, y 12-15 min en la central hasta que esté dorada y el glaseado crujiente. Si el glaseado se oscurece antes de tiempo, tápala con aluminio. Lista con 93 °C en el centro.' });
+            s.push({ id: 'cool', dur: 0.5, icon: '⏳', name: 'Enfriar y azúcar glas',
+                     desc: 'Sácala de la bandeja a los 10 min y déjala enfriar sobre rejilla. Ya fría, una buena espolvoreada de azúcar glas.' });
+            return s;
         };
 
         // ============================================================
@@ -3551,6 +3626,253 @@
         };
 
         // ============================================================
+        // FOCACCIA PANETTONE RESULTS COMPONENT
+        // ============================================================
+        const FocPanResults = ({ trayType, trays, cold, coldHours, readyTime, setReadyTime, checks, onToggleCheck, onResetChecks, showToast, printAll }) => {
+            const [activeTab, setActiveTab] = useState('recipe');
+            const r = useMemo(() => scaleFocpan(trayType, trays, cold), [trayType, trays, cold]);
+            const tray = FOCPAN_TRAYS[trayType];
+            const steps = useMemo(() => focpanSteps(cold, coldHours, r), [cold, coldHours, r]);
+
+            // Horario hacia delante desde el inicio, calculado hacia atrás desde la hora de tenerla lista
+            const timed = useMemo(() => {
+                const [h, m] = readyTime.split(':').map(Number);
+                const ready = new Date(); ready.setHours(h, m, 0, 0);
+                const total = steps.reduce((a, s) => a + s.dur, 0);
+                let start = addHours(ready, -total);
+                if (start < new Date()) { ready.setDate(ready.getDate() + 1); start = addHours(ready, -total); }
+                let t = start;
+                const out = steps.map(s => { const ev = { ...s, time: t }; t = addHours(t, s.dur); return ev; });
+                return { list: out, ready, start, total };
+            }, [steps, readyTime]);
+
+            const mixerBatches = Math.ceil(r.target / 1000 / FOCPAN_MIXER_KG);
+            const g = (x, d = 0) => `${round(x, d)}g`;
+
+            const buildText = () => {
+                const L = [];
+                L.push(`FOCACCIA PANETTONE — ${trays} × ${tray.label} (${tray.dims}) · ~${Math.round(r.target)}g de masa`);
+                L.push('Basada en la receta de @pizzalchemist, adaptada a harina de fuerza normal');
+                L.push('═══════════════════════════════════════');
+                L.push('\nMASA:');
+                L.push(`  Harina de fuerza (W 250-300): ${g(r.flour)}`);
+                L.push(`  Agua fría: ${g(r.water)} (+ ${g(r.reserve)} de reserva)`);
+                L.push(`  Azúcar: ${g(r.sugar)}`);
+                L.push(`  Yemas: ${g(r.yolks)} (~${Math.max(1, Math.round(r.yolks / 17))})`);
+                L.push(`  Mantequilla en pomada: ${g(r.butter)}`);
+                L.push(`  Pasta de naranja: ${g(r.orange)}`);
+                L.push(`  Levadura fresca: ${g(r.yeast, 1)} (o ${g(r.dryYeast, 1)} de seca)`);
+                L.push(`  Sal: ${g(r.salt, 1)}`);
+                L.push('\nGLASEADO:');
+                L.push(`  Harina de almendra ${g(r.glaze.almond)} · azúcar ${g(r.glaze.sugar)} · clara ${g(r.glaze.white)} · almidón de maíz ${g(r.glaze.starch)} · 1 pizca de sal`);
+                L.push('\nCOBERTURA: almendras enteras, azúcar perlado y azúcar glas al final.');
+                L.push('\nPROCESO:');
+                timed.list.forEach((s, i) => L.push(`  ${formatClock(s.time)} · ${i + 1}. ${s.name} (${formatHours(s.dur)}): ${s.desc}`));
+                L.push(`  ${formatClock(timed.ready)} · Lista.`);
+                return L.join('\n');
+            };
+            const copyAll = () => { navigator.clipboard?.writeText(buildText()).then(() => showToast('Receta copiada ✓')); };
+            const downloadAll = () => {
+                const blob = new Blob([buildText()], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = `focaccia-panettone-${trays}x${trayType}.txt`;
+                document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+                showToast('Receta descargada ✓');
+            };
+            const small = (t) => <span style={{fontSize: '0.7rem', color: 'var(--text-muted)'}}>{t}</span>;
+
+            return (
+                <div>
+                    <div className="tabs">
+                        <button className={`tab ${activeTab === 'recipe' ? 'active' : ''}`} onClick={() => setActiveTab('recipe')}>📋 Receta</button>
+                        <button className={`tab ${activeTab === 'process' ? 'active' : ''}`} onClick={() => setActiveTab('process')}>📜 Proceso</button>
+                        <button className={`tab ${activeTab === 'schedule' ? 'active' : ''}`} onClick={() => setActiveTab('schedule')}>⏱ Cronograma</button>
+                        <button className={`tab ${activeTab === 'baking' ? 'active' : ''}`} onClick={() => setActiveTab('baking')}>🔥 Horneado</button>
+                        <button className={`tab ${activeTab === 'checklist' ? 'active' : ''}`} onClick={() => setActiveTab('checklist')}>✓ Checklist</button>
+                    </div>
+
+                    {/* RECIPE TAB */}
+                    {printAll && <h2 className="print-h">📋 Receta</h2>}
+                    {(printAll || activeTab === 'recipe') && (
+                        <div className="animate-in">
+                            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem'}}>
+                                <div style={{fontSize: '0.83rem', color: 'var(--text-soft)'}}>
+                                    <strong style={{color: 'var(--text)'}}>{trays} × {tray.label}</strong> ({tray.dims}) · ~{Math.round(r.target)}g de masa
+                                </div>
+                                <div style={{display: 'flex', gap: '0.4rem'}}>
+                                    <button className="icon-btn" onClick={copyAll}><Icon name="copy" size={14}/> Copiar</button>
+                                    <button className="icon-btn" onClick={downloadAll}><Icon name="download" size={14}/></button>
+                                </div>
+                            </div>
+
+                            <table className="recipe-table">
+                                <thead><tr><th>Masa</th><th style={{textAlign: 'right'}}>Cantidad</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Harina de fuerza {small('(W 250-300, 12-13 % proteína)')}</td><td className="qty">{g(r.flour)}</td></tr>
+                                    <tr><td>Agua fría de nevera</td><td className="qty">{g(r.water)}</td></tr>
+                                    <tr><td>Agua de reserva {small('(solo si la masa la pide)')}</td><td className="qty">+{g(r.reserve)}</td></tr>
+                                    <tr><td>Azúcar {small('(mitad al principio, mitad con las yemas)')}</td><td className="qty">{g(r.sugar)}</td></tr>
+                                    <tr><td>Yemas {small(`(~${Math.max(1, Math.round(r.yolks / 17))})`)}</td><td className="qty">{g(r.yolks)}</td></tr>
+                                    <tr><td>Mantequilla en pomada</td><td className="qty">{g(r.butter)}</td></tr>
+                                    <tr><td>Pasta de naranja</td><td className="qty">{g(r.orange)}</td></tr>
+                                    <tr><td>Levadura fresca {small(`(o ${round(r.dryYeast, 1)} g de seca)`)}</td><td className="qty">{g(r.yeast, 1)}</td></tr>
+                                    <tr><td>Sal</td><td className="qty">{g(r.salt, 1)}</td></tr>
+                                    <tr className="subtotal"><td>Total</td><td className="qty">{g(r.target)}</td></tr>
+                                </tbody>
+                            </table>
+
+                            <table className="recipe-table" style={{marginTop: '1rem'}}>
+                                <thead><tr><th>Glaseado de almendra</th><th style={{textAlign: 'right'}}>Cantidad</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Harina de almendra</td><td className="qty">{g(r.glaze.almond)}</td></tr>
+                                    <tr><td>Azúcar</td><td className="qty">{g(r.glaze.sugar)}</td></tr>
+                                    <tr><td>Clara {small(`(~${Math.max(1, Math.round(r.glaze.white / 35 * 2) / 2)} claras)`)}</td><td className="qty">{g(r.glaze.white)}</td></tr>
+                                    <tr><td>Almidón de maíz o fécula</td><td className="qty">{g(r.glaze.starch)}</td></tr>
+                                    <tr><td>Sal</td><td className="qty">1 pizca</td></tr>
+                                </tbody>
+                            </table>
+                            <div className="info-note" style={{marginTop: '0.75rem'}}>
+                                <strong>Cobertura:</strong> almendras enteras y azúcar perlado al gusto antes del horno, y azúcar glas al final.
+                                <br/><strong>Pasta de naranja:</strong> la misma del panettone (100 g de naranja confitada triturada con 20 g de su almíbar) o naranja confitada comprada, triturada con una cucharada de agua.
+                            </div>
+
+                            {mixerBatches > 1 && (
+                                <div className="warn-box">
+                                    <Icon name="alert" />
+                                    <span><strong>{Math.round(r.target)} g de masa:</strong> pasa de los {String(FOCPAN_MIXER_KG).replace('.', ',')} kg de tu kMix. Amasa en {mixerBatches} tandas iguales, una detrás de otra.</span>
+                                </div>
+                            )}
+
+                            <div className="info-note">
+                                <strong>Adaptación a harina de fuerza normal.</strong> La receta original usa Manitoba W380. Una harina de fuerza normal absorbe menos agua y aguanta menos grasa y azúcar, así que aquí el agua baja del 60 % al 54 % (con reserva), la mantequilla del 24 % al 22 % y el azúcar del 18 % al 16 %, y el horno de 220 °C a 200 °C. Basada en la receta de <strong>@pizzalchemist</strong>.
+                            </div>
+                        </div>
+                    )}
+
+                    {/* PROCESS TAB */}
+                    {printAll && <h2 className="print-h">📜 Proceso</h2>}
+                    {(printAll || activeTab === 'process') && (
+                        <div className="animate-in">
+                            <div style={{display: 'flex', flexDirection: 'column', gap: '0.5rem'}}>
+                                {timed.list.map((s, i) => (
+                                    <div key={s.id} style={{display: 'grid', gridTemplateColumns: '32px 1fr', gap: '0.6rem', padding: '0.7rem 0.85rem', background: 'var(--surface-2)', borderRadius: 'var(--radius-sm)', alignItems: 'flex-start'}}>
+                                        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', background: 'var(--surface)', fontFamily: 'var(--font-label)', fontWeight: 600, color: 'var(--accent)', fontSize: '0.85rem'}}>{i + 1}</div>
+                                        <div>
+                                            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.2rem', flexWrap: 'wrap'}}>
+                                                <div style={{fontWeight: 600, fontSize: '0.9rem', color: 'var(--text)'}}>{s.icon} {s.name}</div>
+                                                <span style={{fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600, fontFamily: 'var(--font-label)'}}>
+                                                    {formatClock(s.time)} · {formatHours(s.dur)}
+                                                </span>
+                                            </div>
+                                            <div style={{fontSize: '0.82rem', color: 'var(--text-soft)', lineHeight: 1.5}}>{s.desc}</div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="info-note" style={{marginTop: '1rem'}}>
+                                <strong>Temperaturas:</strong> masa al terminar 24-25 °C · 1ª fermentación 26-28 °C · 2ª fermentación 28-30 °C. Sin cámara, a 22 °C cada fermentación tarda alrededor de 1,5 veces más: fíate de que duplique, no del reloj.
+                            </div>
+                        </div>
+                    )}
+
+                    {/* SCHEDULE TAB */}
+                    {printAll && <h2 className="print-h">⏱ Cronograma</h2>}
+                    {(printAll || activeTab === 'schedule') && (
+                        <div className="animate-in">
+                            <div className="schedule-input">
+                                <label>🫓 ¿A qué hora la quieres lista?</label>
+                                <input type="time" value={readyTime} onChange={e => setReadyTime(e.target.value)} />
+                            </div>
+                            <div className="schedule">
+                                {timed.list.map(ev => (
+                                    <div key={ev.id} className={`schedule-row ${ev.kind || 'normal'}`}>
+                                        <div className="schedule-time">
+                                            {formatClock(ev.time)}
+                                            <div style={{fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 400, fontFamily: 'var(--font-ui)'}}>
+                                                {formatDay(ev.time, timed.start)}
+                                            </div>
+                                        </div>
+                                        <div className="schedule-step">
+                                            <div className="name"><span className="ic">{ev.icon}</span>{ev.name}</div>
+                                        </div>
+                                        <div className="schedule-duration">{formatHours(ev.dur)}</div>
+                                    </div>
+                                ))}
+                                <div className="schedule-row normal">
+                                    <div className="schedule-time">{formatClock(timed.ready)}
+                                        <div style={{fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 400, fontFamily: 'var(--font-ui)'}}>{formatDay(timed.ready, timed.start)}</div>
+                                    </div>
+                                    <div className="schedule-step"><div className="name"><span className="ic">🫓</span>Lista para servir</div></div>
+                                    <div className="schedule-duration"></div>
+                                </div>
+                            </div>
+                            {(() => { const k = timed.list.find(x => x.id === 'mix1').time, hh = k.getHours();
+                                return (hh >= 22 || hh < 7) ? (
+                                    <div className="warn-box">
+                                        <Icon name="alert" />
+                                        <span><strong>El amasado cae a las {formatClock(k)}.</strong> {cold ? 'Alarga o acorta las horas de nevera, o cambia la hora de servir, para amasar a una hora cómoda.' : 'Cambia la hora de servir o activa la noche en nevera para amasar a una hora cómoda.'}</span>
+                                    </div>) : null; })()}
+                            <div className="info-note">
+                                <strong>Calculado hacia atrás</strong> desde tu hora: en total {formatHours(timed.total)}{cold ? `, con ${formatHours(coldHours)} de nevera: empiezas el día anterior` : ''}.
+                            </div>
+                        </div>
+                    )}
+
+                    {/* BAKING TAB */}
+                    {printAll && <h2 className="print-h">🔥 Horneado</h2>}
+                    {(printAll || activeTab === 'baking') && (
+                        <div className="animate-in">
+                            <div className="bake-card">
+                                <div className="bake-header">🔥 Horneado · {tray.label}</div>
+                                <div className="bake-preheat">
+                                    <span>Precalentamiento</span>
+                                    <span><span className="pt">200°C</span> · 30 min antes · sin ventilador (180 °C con él)</span>
+                                </div>
+                                <div className="bake-phase">
+                                    <div className="bake-phase-title">Dos alturas</div>
+                                    <div className="bake-stats">
+                                        <div className="bake-stat"><div className="v">10 min</div><div className="l">Rejilla baja</div></div>
+                                        <div className="bake-stat"><div className="v">12-15 min</div><div className="l">Rejilla central</div></div>
+                                        <div className="bake-stat"><div className="v">93°C</div><div className="l">Sonda</div></div>
+                                    </div>
+                                    <div className="bake-action">
+                                        Abajo primero para que suba y se haga la base; luego al centro hasta que esté dorada y el glaseado crujiente. {trayType === 'horno' ? 'La bandeja grande puede necesitar 3-5 min más.' : trayType === 'redondo' ? 'El molde redondo, más pequeño, puede estar 3-5 min antes.' : ''}
+                                    </div>
+                                </div>
+                                <div className="bake-note">⚠️ Con tanta yema, azúcar y mantequilla el glaseado y las almendras se doran rápido: si se oscurecen antes de tiempo, tápala con papel de aluminio. La receta original pide 220 °C; en un horno doméstico 200 °C es más seguro.</div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* CHECKLIST TAB */}
+                    {printAll && <h2 className="print-h">✓ Checklist</h2>}
+                    {(printAll || activeTab === 'checklist') && (
+                        <Checklist
+                            items={[
+                                { id: 'fp_prep',   text: 'Mantequilla en pomada y yemas atemperadas · agua fría de nevera' },
+                                { id: 'fp_mix1',   text: 'Primer amasado: masa homogénea y algo elástica' },
+                                { id: 'fp_mix2',   text: 'Yemas, azúcar, naranja y sal incorporados recuperando el velo' },
+                                { id: 'fp_mix3',   text: 'Mantequilla absorbida · masa brillante con velo · 24-25 °C' },
+                                { id: 'fp_fold',   text: 'Reposo de 20 min y pliegue' },
+                                ...(cold ? [{ id: 'fp_cold', text: `45 min a 26-28 °C y ${formatHours(coldHours)} en nevera` }] : [{ id: 'fp_bulk', text: 'Primera fermentación: ha duplicado' }]),
+                                { id: 'fp_tray',   text: `Masa extendida en ${trays} × ${tray.label.toLowerCase()} bien untada` },
+                                { id: 'fp_proof',  text: 'Segunda fermentación a 28-30 °C: ha duplicado' },
+                                { id: 'fp_top',    text: 'Glaseado repartido · almendras y azúcar perlado · horno a 200 °C' },
+                                { id: 'fp_bake',   text: '10 min abajo y 12-15 min en el centro · 93 °C en el centro' },
+                                { id: 'fp_cool',   text: 'Fría sobre rejilla · azúcar glas' },
+                            ]}
+                            checks={checks}
+                            onToggle={onToggleCheck}
+                            onReset={onResetChecks}
+                            note="El progreso se guarda solo. Útil si haces la noche en nevera y sigues al día siguiente."
+                        />
+                    )}
+                </div>
+            );
+        };
+
+        // ============================================================
         // FOCACCIA RESULTS COMPONENT
         // ============================================================
         const FocacciaResults = ({ starterType, trays, ambientTemp, coldHours, bakeTime, setBakeTime, checks, onToggleCheck, onResetChecks, toppings, setToppings, showToast, printAll }) => {
@@ -4502,6 +4824,16 @@
             });
             const toggleGofCheck = (id) => setGofChecks(prev => ({ ...prev, [id]: !prev[id] }));
 
+            // Focaccia panettone state
+            const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch(e) { return d; } };
+            const [fpTrayType, setFpTrayType] = useState(() => { const v = lsGet('fpTrayType', 'mercadona'); return FOCPAN_TRAYS[v] ? v : 'mercadona'; });
+            const [fpTrays, setFpTrays]       = useState(() => parseInt(lsGet('fpTrays', '1')) || 1);
+            const [fpCold, setFpCold]         = useState(() => lsGet('fpCold', 'false') === 'true');
+            const [fpColdHours, setFpColdHours] = useState(() => parseInt(lsGet('fpColdHours', '12')) || 12);
+            const [fpReadyTime, setFpReadyTime] = useState(() => lsGet('fpReadyTime', '17:00'));
+            const [fpChecks, setFpChecks]     = useState(() => { try { return JSON.parse(lsGet('fpChecks', '{}')); } catch(e) { return {}; } });
+            const toggleFpCheck = (id) => setFpChecks(prev => ({ ...prev, [id]: !prev[id] }));
+
             // Pizza topping counts (per variant)
             const [pizzaToppingCounts, setPizzaToppingCounts] = useState(() => {
                 try {
@@ -4546,8 +4878,14 @@
                     localStorage.setItem('focChecks', JSON.stringify(focChecks));
                     localStorage.setItem('focToppings', JSON.stringify(focToppings));
                     localStorage.setItem('gofChecks', JSON.stringify(gofChecks));
+                    localStorage.setItem('fpTrayType', fpTrayType);
+                    localStorage.setItem('fpTrays', String(fpTrays));
+                    localStorage.setItem('fpCold', String(fpCold));
+                    localStorage.setItem('fpColdHours', String(fpColdHours));
+                    localStorage.setItem('fpReadyTime', fpReadyTime);
+                    localStorage.setItem('fpChecks', JSON.stringify(fpChecks));
                 } catch(e) {}
-            }, [panMold, panUnits, panLiquidStarter, panChecks, panBakeDay, focStarter, focTrays, focAmbient, focColdHours, focBakeTime, gofUnits, gofColdHours, gofReadyTime, pizzaToppingCounts, pizzaOven, focChecks, gofChecks, focToppings, pizzaFreeze, pizzaThawRoute, pizzaFlour, pizzaHyd, pizzaStyle, mixerType, flourAtRoom, flourTemp, customFriction]);
+            }, [panMold, panUnits, panLiquidStarter, panChecks, panBakeDay, focStarter, focTrays, focAmbient, focColdHours, focBakeTime, gofUnits, gofColdHours, gofReadyTime, pizzaToppingCounts, pizzaOven, focChecks, gofChecks, focToppings, pizzaFreeze, pizzaThawRoute, pizzaFlour, pizzaHyd, pizzaStyle, mixerType, flourAtRoom, flourTemp, customFriction, fpTrayType, fpTrays, fpCold, fpColdHours, fpReadyTime, fpChecks]);
 
             const togglePanCheck = (id) => {
                 setPanChecks(prev => ({ ...prev, [id]: !prev[id] }));
@@ -5268,7 +5606,7 @@
                                 title={theme === 'light' ? 'Modo oscuro' : 'Modo claro'}>
                                 <Icon name={theme === 'light' ? 'moon' : 'sun'} />
                             </button>
-                            {doughType !== 'panettone' && doughType !== 'focaccia' && doughType !== 'gofres' && (
+                            {doughType !== 'panettone' && doughType !== 'focaccia' && doughType !== 'gofres' && doughType !== 'focpan' && (
                                 <>
                                     <button className="icon-btn" onClick={copyRecipe} title="Copiar receta">
                                         <Icon name="copy" /> <span>Copiar</span>
@@ -5425,6 +5763,47 @@
                                     </span>
                                 </div>
                             </>
+                        ) : doughType === 'focpan' ? (
+                            <>
+                                {/* HERO STRIP — focaccia panettone */}
+                                <div className="hero-strip">
+                                    <div className="hero-stat">
+                                        <div className="label">Bandejas</div>
+                                        <div className="value">{fpTrays}</div>
+                                    </div>
+                                    <div className="hero-stat">
+                                        <div className="label">Masa total</div>
+                                        <div className="value">{Math.round(FOCPAN_TRAYS[fpTrayType].dough * fpTrays)}<span className="unit">g</span></div>
+                                    </div>
+                                    <div className="hero-stat">
+                                        <div className="label">Harina</div>
+                                        <div className="value">{Math.round(scaleFocpan(fpTrayType, fpTrays, fpCold).flour)}<span className="unit">g</span></div>
+                                    </div>
+                                    <div className="hero-stat">
+                                        <div className="label">Levado</div>
+                                        <div className="value" style={{fontSize: '1.3rem'}}>{fpCold ? `Nevera ${fpColdHours}h` : 'Mismo día'}</div>
+                                    </div>
+                                    <div className="hero-stat">
+                                        <div className="label">Tiempo total</div>
+                                        <div className="value" style={{fontSize: '1.3rem'}}>~{formatHours(focpanSteps(fpCold, fpColdHours, scaleFocpan(fpTrayType, fpTrays, fpCold)).reduce((a, x) => a + x.dur, 0))}</div>
+                                    </div>
+                                </div>
+
+                                <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem'}}>
+                                    <div className="difficulty">
+                                        <span>Dificultad:</span>
+                                        <div className="difficulty-bars">
+                                            {[1,2,3,4,5].map(n => (
+                                                <span key={n} className={`db ${n <= 3 ? 'on' : ''}`}></span>
+                                            ))}
+                                        </div>
+                                        <span style={{color: 'var(--text-soft)', fontWeight: 600}}>Media</span>
+                                    </div>
+                                    <span style={{fontSize: '0.78rem', color: 'var(--text-soft)', fontStyle: 'italic'}}>
+                                        Masa enriquecida · glaseado de almendra · basada en @pizzalchemist
+                                    </span>
+                                </div>
+                            </>
                         ) : (
                             <>
                                 {/* HERO STRIP */}
@@ -5517,6 +5896,11 @@
                                             onClick={() => setDoughType('gofres')}>
                                             <span className="top"><span className="emoji">🧇</span> Gofres</span>
                                             <span className="sub">Lieja · perlas azúcar</span>
+                                        </button>
+                                        <button className={`dough-btn ${doughType === 'focpan' ? 'active' : ''}`}
+                                            onClick={() => setDoughType('focpan')}>
+                                            <span className="top"><span className="emoji">🍊</span> Focaccia panettone</span>
+                                            <span className="sub">Dulce · naranja y almendra</span>
                                         </button>
                                         <button className={`dough-btn ${doughType === 'panettone' ? 'active' : ''}`}
                                             onClick={() => setDoughType('panettone')}>
@@ -5711,8 +6095,56 @@
                                     </>
                                 )}
 
+                                {/* ═══ FOCACCIA PANETTONE BRANCH ═══ */}
+                                {doughType === 'focpan' && (
+                                    <>
+                                        <div className="section">
+                                            <div className="section-label"><span className="step-num">2</span> Bandeja</div>
+                                            <div className="pan-grid">
+                                                {Object.entries(FOCPAN_TRAYS).map(([k, t]) => (
+                                                    <button key={k} className={`pan-mold-btn ${fpTrayType === k ? 'active' : ''}`} onClick={() => setFpTrayType(k)}>
+                                                        <span style={{fontWeight: 600}}>{t.label}</span>
+                                                        <span className="ms">{t.dims} · {t.dough} g</span>
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                        <div className="section">
+                                            <div className="section-label"><span className="step-num">3</span> Cantidad</div>
+                                            <ChoiceRow label="Número de bandejas" icon="🫓" value={fpTrays} onChange={setFpTrays}
+                                                min={1} max={6} unit={fpTrays === 1 ? 'bandeja' : 'bandejas'}
+                                                hint={`Total: ${Math.round(FOCPAN_TRAYS[fpTrayType].dough * fpTrays)} g de masa${FOCPAN_TRAYS[fpTrayType].dough * fpTrays > FOCPAN_MIXER_KG * 1000 ? ' · amasa en 2 tandas' : ''}`} />
+                                        </div>
+                                        <div className="section">
+                                            <div className="section-label"><span className="step-num">4</span> Fermentación</div>
+                                            <div className="toggle-row">
+                                                <span className="toggle-label">❄️ Noche en nevera (más sabor y masa más fácil)</span>
+                                                <label className="toggle-switch">
+                                                    <input type="checkbox" checked={fpCold} onChange={e => setFpCold(e.target.checked)} />
+                                                    <span className="toggle-slider"></span>
+                                                </label>
+                                            </div>
+                                            {fpCold && (
+                                                <Slider label="Tiempo en nevera" icon="❄️" value={fpColdHours}
+                                                    onChange={setFpColdHours} min="8" max="18" step="1" unit="hrs"
+                                                    hint="Con frío la levadura baja a menos de la mitad. Entre 10 y 14 h es lo más cómodo." />
+                                            )}
+                                        </div>
+                                        <div className="section">
+                                            <div className="section-label"><span className="step-num">5</span> Hora</div>
+                                            <div className="schedule-input">
+                                                <label>🫓 ¿A qué hora la quieres lista?</label>
+                                                <input type="time" value={fpReadyTime} onChange={e => setFpReadyTime(e.target.value)} />
+                                            </div>
+                                            <div style={{fontSize: '0.78rem', color: 'var(--text-soft)', fontStyle: 'italic', marginTop: '0.5rem'}}>
+                                                El cronograma se calcula hacia atrás desde esta hora{fpCold ? ': con la noche en nevera, empiezas el día anterior.' : '.'}
+                                            </div>
+                                        </div>
+                                    </>
+                                )}
+
                                 {/* ═══ PAN/PIZZA BRANCH ═══ */}
-                                {doughType !== 'panettone' && doughType !== 'focaccia' && doughType !== 'gofres' && (<>
+                                {doughType !== 'panettone' && doughType !== 'focaccia' && doughType !== 'gofres' && doughType !== 'focpan' && (<>
 
                                 {/* Línea de tiempo proporcional: el ancho es la duración real */}
                                 {(() => {
@@ -6198,6 +6630,20 @@
                                         checks={gofChecks}
                                         onToggleCheck={toggleGofCheck}
                                         onResetChecks={() => { setGofChecks({}); showToast('Checklist reiniciado'); }}
+                                        showToast={showToast}
+                                        printAll={printAll}
+                                    />
+                                ) : doughType === 'focpan' ? (
+                                    <FocPanResults
+                                        trayType={fpTrayType}
+                                        trays={fpTrays}
+                                        cold={fpCold}
+                                        coldHours={fpColdHours}
+                                        readyTime={fpReadyTime}
+                                        setReadyTime={setFpReadyTime}
+                                        checks={fpChecks}
+                                        onToggleCheck={toggleFpCheck}
+                                        onResetChecks={() => { setFpChecks({}); showToast('Checklist reiniciado'); }}
                                         showToast={showToast}
                                         printAll={printAll}
                                     />
