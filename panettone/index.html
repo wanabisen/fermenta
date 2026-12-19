@@ -194,6 +194,7 @@ tr.cacao td{background:var(--cocoa-soft)}
 .cyc-btns button[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 #ciclo-note:empty{display:none}
 body.cyc-later .c0-only,body.cyc-later[data-view] .c0-only,body.cyc-rest .rest-hide,body.cyc-rest[data-view] .rest-hide{display:none!important}
+.cyc-banner:empty{display:none}
 .tag-freno{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:999px;background:var(--cold-soft);color:var(--cold)}
 .tag-over{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:999px;background:var(--bad-soft);color:var(--bad);margin-left:6px}
 .cacao-panel{gap:8px;background:var(--cocoa-soft);border-color:var(--cocoa)}
@@ -459,6 +460,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 
   <!-- 2 -->
   <div class="phase" style="--ph:var(--almond)">
+    <div class="callout warn cyc-banner"></div>
     <div class="callout info" id="ciclo-note"></div>
     <div class="phase-head"><h3>2 · Día de la masa madre</h3><span class="when"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span> · 08:00 – 20:30</span></div>
     <div class="chips"><span class="chip t">28 °C</span><span class="chip t">Madre refrescada 26–28 °C</span><span class="chip">3,5–4 h por refresco</span><span class="chip ph">pH 4,0–4,2 · objetivo 4,1</span></div>
@@ -476,6 +478,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="phase" style="--ph:var(--orange)">
     <div class="phase-head"><h3>3 · Primer impasto</h3><span class="when"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span> · ~21:00</span></div>
     <div class="chips"><span class="chip t">Masa final 26 °C</span><span class="chip t">Fermenta 26 °C (25,5–26,5)</span><span class="chip">12–14 h</span><span class="chip ph">Fin pH 5,2–5,4</span></div>
+    <div class="callout warn cyc-banner"></div>
     <div class="grid2">
       <div id="tandas-f3" class="tandas-body"></div>
       <div style="display:grid;gap:12px;align-content:start">
@@ -514,6 +517,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="phase" style="--ph:var(--orange)">
     <div class="phase-head"><h3>4 · Segundo impasto</h3><span class="when"><span class="dn" data-o="0" data-cap="1" data-fmt="wd">·</span> · ~10:45</span></div>
     <div class="chips"><span class="chip c">1º impasto a 18–20 °C</span><span class="chip t">Masa final 24–26 °C · máx. 27</span><span class="chip c">Bassinage helado</span></div>
+    <div class="callout warn cyc-banner"></div>
     <p class="note tnote"></p>
     <div class="grid2">
       <div id="tandas-f4" class="tandas-body"></div>
@@ -538,7 +542,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
             <li>El batidor K desgarra la masa enriquecida: úsalo solo para arrancar el 1º impasto cuando hay poca masa.</li>
           </ul>
         </div>
-        <div class="callout choc only-cacao"><b>Agua en la versión cacao</b>La pasta ya aporta su agua hirviendo (la fila «Agua hirviendo (pasta)» de la tabla), así que el bassinage baja un 40 %. Ajusta según la masa.</div>
+        <div class="callout choc only-cacao"><b>Agua en la versión cacao</b><span>La pasta ya aporta su agua hirviendo (la fila «Agua hirviendo (pasta)» de la tabla), así que el bassinage baja un 40 %. Ajusta según la masa.</span></div>
       </div>
     </div>
   </div>
@@ -800,6 +804,10 @@ function render(){
    : `<dt>Sin moldes</dt><dd>—</dd>`;
   renderTandas();
   stepHours();
+  {const ds=cn=>[3,2,1,0].map(i=>cn[i]?`${cn[i]} × ${S[i]}`:'').filter(Boolean).join(' + ');
+   const others=CYC.map((cn,c)=>({cn,c})).filter(x=>x.c!==ACT&&x.cn.some(Boolean)).map(x=>{const d=dayAbs(x.c);return `ciclo ${x.c+1} (${ds(x.cn)}, horno el ${DN[d.getDay()]} ${d.getDate()})`});
+   const html=CYC_N>1&&CN.some(Boolean)?`<b>Ciclo ${ACT+1} de ${CYC_N}: estas cantidades son solo para ${ds(CN)} de tus ${ds(counts)}.</b><span>El resto va en otro día: ${others.join('; ')}, cada uno con su propio 1º impasto. No repartas el 1º impasto de un ciclo entre ciclos ni hagas dos ciclos el mismo día. Para ver otro ciclo, cámbialo en Mi hornada.</span>`:'';
+   document.querySelectorAll('.cyc-banner').forEach(el=>el.innerHTML=html);}
   const cam=renderCam();
   const cb=document.getElementById('cam-bloque'); if(cb) cb.innerHTML=(!cam.over&&cam.c.soft.v>cam.cap)?`<div class="callout info"><b>Reposo en bloque fuera de la cámara</b><span>A las ${hhmm(cam.c.soft.at)} no cabe el recipiente del reposo en bloque junto a los moldes. Hazlo fuera, en un sitio a unos 28 °C (por ejemplo, el horno apagado con la luz encendida), tapado.</span></div>`:'';
   store.set('pan-cacao',cacao()?'1':'0'); store.set('pan-liq',tL.checked?'1':'0'); store.set('pan-counts',counts.join(',')); store.set('pan-tipo',JSON.stringify(TIPO));
@@ -881,7 +889,7 @@ function hhmm(h){const t=8+h, day=Math.floor(t/24)-1;let H=Math.floor(t)%24,M=Ma
 function wtable(B,rows,first,totLabel){
   const many=B.length>1, all={items:B.flatMap(b=>b.items),m:B.reduce((t,b)=>t+b.m,0)};
   const tc=(v,bold)=>many?`<td class="n tcol">${bold?'<b>':''}${v}${bold?'</b>':''}</td>`:'';
-  const head=`<tr><th>Ingrediente</th>${B.map((b,k)=>`<th class="n">${many?'Tanda '+LET[k]:'Todo'}<br><span style="text-transform:none;letter-spacing:0">${bdesc(b)}</span></th>`).join('')}${many?`<th class="n tcol">Total<br><span style="text-transform:none;letter-spacing:0">a preparar</span></th>`:''}</tr>`;
+  const head=`<tr><th>Ingrediente</th>${B.map((b,k)=>`<th class="n">${many?'Tanda '+LET[k]:(CYC_N>1?`Ciclo ${ACT+1}`:'Todo')}<br><span style="text-transform:none;letter-spacing:0">${bdesc(b)}</span></th>`).join('')}${many?`<th class="n tcol">Total<br><span style="text-transform:none;letter-spacing:0">a preparar</span></th>`:''}</tr>`;
   let body='';
   if(first) body+=`<tr><td><b>${first[0]}</b></td>${B.map(b=>`<td class="n"><b>${fmt(bsum(b,first[1]))}</b></td>`).join('')}${tc(fmt(bsum(all,first[1])),true)}</tr>`;
   rows.forEach(r=>{body+=`<tr class="${r[2]||''}"><td>${r[0]}</td>${B.map(b=>`<td class="n">${r[1]?fmt(bsum(b,r[1])):'—'}</td>`).join('')}${tc(r[1]?fmt(bsum(all,r[1])):'—',true)}</tr>`});
@@ -914,7 +922,7 @@ function renderTandas(){
   const split=many?`<div class="callout info"><b>Al sacar el 1º impasto de la nevera</b><span>Pésalo y divídelo: ${B2.map((b,k)=>`tanda ${LET[k]} <b>${fmtN(bsum(b,imp1T))} g</b> (${pct[k]} %)`).join(' · ')}. Si el peso real no coincide (agua de reserva, masa pegada al bol), reparte por porcentaje. La parte que espera vuelve a la nevera. Lava el bol con agua fría entre tandas y comprueba que cada masa acaba a 24–26 °C.${waitTxt}</span></div>`:'';
   const rows2=IMP2.map(r=>r[2]==='bas'?[cacao()?'Agua bassinage helada (−40 %)':r[0],bas]:[r[0],typeof r[1][0]==='number'?(i=>r[1][i]):null]);
   if(cacao()) rows2.splice(10,0,...CAC.map(c=>[c[0]+' (pasta)',i=>c[1][i],'cacao']));
-  const w2=wtable(B2,rows2,['1º impasto fermentado',imp1T]);
+  const w2=wtable(B2,rows2,[many?'1º impasto fermentado (la parte de cada tanda)':(CYC_N>1?'1º impasto fermentado · todo el de este ciclo':'1º impasto fermentado · todo'),imp1T]);
   const w1=B1?`<h3 style="font-size:15px">1º impasto por tandas</h3>${wtable(B1,IMP1.filter(r=>r[2]!=='opt').map(r=>[r[0],i=>r[1][i]]))}`:'';
   const overTxt=over?'<div class="callout warn"><b>Un solo panettone supera la capacidad</b><span>Esa tanda se pasa del límite que has puesto. Amásala con pausas frecuentes o reduce el tamaño.</span></div>':'';
   document.getElementById('freno-mine').innerHTML=frTxt;
@@ -922,9 +930,9 @@ function renderTandas(){
   const all1=[{items:B2.flatMap(b=>b.items),m:tot1}];
   const rows1=IMP1.map(r=>[r[2]==='opt'?r[0]+' · no suma al total':r[0],i=>r[1][i],r[2]==='opt'?'':'']);
   document.getElementById('tandas-f3').innerHTML=B1
-    ?`<h3 style="font-size:15px">Tu 1º impasto · ${B1.length} tandas</h3><p class="note">${fmtN(tot1)} g en total: no cabe de una vez en tu amasadora. Amasa las tandas seguidas y fermenta cada una en su recipiente (la cámara cuenta un recipiente por tanda).</p>${wtable(B1,rows1,null,'Total (sin reserva)')}`
-    :`<h3 style="font-size:15px">Tu 1º impasto · ${bdesc(all1[0])}</h3>${wtable(all1,rows1,null,'Total (sin reserva)')}<p class="note">Cantidades por molde: en el <a href="#anexo">Anexo</a>.</p>`;
-  f4.innerHTML=(many?`<h3 style="font-size:15px">Tus tandas (${B2.length})</h3>${split}`:`<h3 style="font-size:15px">Tu amasado</h3>`)+w2;
+    ?`<h3 style="font-size:15px">Tu 1º impasto${CYC_N>1?` · ciclo ${ACT+1} de ${CYC_N}`:''} · ${B1.length} tandas</h3><p class="note">${fmtN(tot1)} g en total: no cabe de una vez en tu amasadora. Amasa las tandas seguidas y fermenta cada una en su recipiente (la cámara cuenta un recipiente por tanda).</p>${wtable(B1,rows1,null,'Total (sin reserva)')}`
+    :`<h3 style="font-size:15px">Tu 1º impasto${CYC_N>1?` · ciclo ${ACT+1} de ${CYC_N}`:''} · ${bdesc(all1[0])}</h3>${wtable(all1,rows1,null,'Total (sin reserva)')}<p class="note">Cantidades por molde: en el <a href="#anexo">Anexo</a>.</p>`;
+  f4.innerHTML=(many?`<h3 style="font-size:15px">Tus tandas (${B2.length})${CYC_N>1?` · ciclo ${ACT+1} de ${CYC_N}`:''}</h3>${split}`:`<h3 style="font-size:15px">Tu amasado${CYC_N>1?` · ciclo ${ACT+1} de ${CYC_N}`:''}</h3><p class="note">Una sola tanda: usa <b>todo</b> el 1º impasto de este ciclo.</p>`)+w2;
 }
 capIn.addEventListener('input',()=>{store.set('pan-cap',capIn.value);ACT=0;render()});
 
