@@ -669,7 +669,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 <script>
 (function(){
 const S=['300 g','500 g','750 g','900 g'], IDX=[0,1,2,3];
-const DOC_DATE='2026-12-03'; /* fecha de la última revisión del dossier: actualizar en cada cambio */
+const DOC_DATE='2026-12-19'; /* fecha de la última revisión del dossier: actualizar en cada cambio */
 const fmt=n=>{if(typeof n==='string')return n;const r=Math.round(n*10)/10;return (Number.isInteger(r)?String(r):r.toFixed(1).replace('.',','))+' g'};
 const fmtN=n=>{const r=Math.round(n);return r.toLocaleString('es-ES')};
 /* columnas: molde 300 · 500 · 750 · 900 g (750 = 500 × 1,5, cuadrado con 900 ÷ 1,2) */
@@ -967,7 +967,19 @@ function planCycles(cn){
     for(let c=0;c<=cyc.length+2&&c<200;c++){const t=cyc.map(x=>x.slice());while(t.length<=c)t.push([0,0,0,0]);t[c][it]++;
       if(fits(t,c)){cyc.length=0;t.forEach(x=>cyc.push(x));placed=true;break;}}
     if(!placed) return {ok:false,item:it,cycles:cyc.length?cyc:[[0,0,0,0]]};}
-  return {ok:true,cycles:cyc.length?cyc:[[0,0,0,0]]};
+  if(!cyc.length) return {ok:true,cycles:[[0,0,0,0]]};
+  /* el reparto anterior llena el primer día todo lo posible; probar también ciclos equilibrados
+     y quedarse con el que tenga menos días, menos tandas con freno y menos tandas */
+  const allFit=t=>t.every((_,c)=>fits(t,c));
+  const score=t=>{let fr=0,nb=0;t.forEach(x=>{const B=pack(totals,x);nb+=B.length;B.forEach((b,k)=>{if(tl(k).freno)fr++})});
+    const L=t.map(x=>x.reduce((a,n,i)=>a+n*UNITS[i],0));return [t.length,fr,nb,Math.max(...L)-Math.min(...L)]};
+  const better=(A,B)=>{for(let i=0;i<A.length;i++){if(A[i]!==B[i])return A[i]<B[i]}return false};
+  const lpt=N=>{const t=Array.from({length:N},()=>[0,0,0,0]),L=new Array(N).fill(0);
+    for(const it of items){let c=0;for(let j=1;j<N;j++)if(L[j]<L[c])c=j;t[c][it]++;L[c]+=UNITS[it];}return t};
+  let best=cyc.map(x=>x.slice()), bs=score(best);
+  const nonEmpty=cyc.filter(x=>x.some(Boolean)).length;
+  for(const N of [...new Set([nonEmpty,cyc.length])]){const t=lpt(N);if(allFit(t)){const sc=score(t);if(better(sc,bs)){best=t;bs=sc;}}}
+  return {ok:true,cycles:best};
 }
 function chamber(){return peakOf(CYC.flatMap((x,c)=>chamberIv(x,c)))}
 const nf=v=>String(Math.round(v*10)/10).replace('.',',');
