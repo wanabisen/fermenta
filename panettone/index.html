@@ -371,6 +371,8 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
         <div class="cam-bar" aria-hidden="true"><i id="cam-fill"></i></div>
         <p class="note" id="cam-txt"></p>
         <p class="cam-msg" id="cam-msg" role="status"></p>
+        <label class="capl" for="ff">Mi fermentación final tarda <select id="ff" class="tipo"><option value="6">6 h</option><option value="7">7 h</option><option value="8">8 h</option><option value="9">9 h</option><option value="10">10 h</option></select> a 30 °C</label>
+        <p class="note" id="ff-note"></p>
         <p class="note">1 plaza = un molde de 500 g. Molde de 300 g = 0,5 · 750 g = 2 · 900 g = 2,5 · recipiente de 1º impasto = 2,5. Las tandas de amasado se calculan más abajo según la capacidad de tu amasadora.</p>
       </div>
     </div>
@@ -462,21 +464,21 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
   <div class="phase" style="--ph:var(--almond)">
     <div class="callout warn cyc-banner"></div>
     <div class="callout info" id="ciclo-note"></div>
-    <div class="phase-head"><h3>2 · Día de la masa madre</h3><span class="when"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span> · 08:00 – 20:30</span></div>
+    <div class="phase-head"><h3>2 · Día de la masa madre</h3><span class="when"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span> · <span id="w2"></span></span></div>
     <div class="chips"><span class="chip t">28 °C</span><span class="chip t">Madre refrescada 26–28 °C</span><span class="chip">3,5–4 h por refresco</span><span class="chip ph">pH 4,0–4,2 · objetivo 4,1</span></div>
     <ol class="steps">
-      <li><b>08:00 · Baño.</b> Rodajas de 1 cm en <span id="bano">1 L de agua tibia + 2 g de azúcar</span> (agua a ~35 °C), 20 min. Escurre bien. El baño también atempera la madre que sale de la nevera.</li>
-      <li><b>08:30 · Refresco 1.</b> <span class="rf" data-k="1">50 g madre + 50 g harina + 23 g agua</span> (1 : 1 : 0,45), a 28 °C.</li>
+      <li data-at="a:0"><b>Baño.</b> Rodajas de 1 cm en <span id="bano">1 L de agua tibia + 2 g de azúcar</span> (agua a ~35 °C), 20 min. Escurre bien. El baño también atempera la madre que sale de la nevera.</li>
+      <li data-at="a:0.5"><b>Refresco 1.</b> <span class="rf" data-k="1">50 g madre + 50 g harina + 23 g agua</span> (1 : 1 : 0,45), a 28 °C.</li>
       <li class="ctrl"><b>En cada refresco:</b> agua a ~30 °C (hasta 32–35 °C si la cocina está fría, más fresca si hace calor). La madre recién refrescada debe quedar a 26–28 °C; mídela antes de llevarla a 28 °C.</li>
-      <li><b>12:30 · Refresco 2.</b> <span class="rf" data-k="2">50 g madre + 50 g harina + 23 g agua</span>. Si la madre salió muy húmeda del baño, baja el agua al 38 % (100 : 100 : 38).</li>
-      <li><b>16:30 · Refresco 3.</b> <span class="rf" data-k="3">50 g madre + 50 g harina + 23 g agua</span>. Vuelve al 42–45 %. Las cantidades salen de <a href="#hornada">Mi hornada</a>.</li>
-      <li class="ctrl"><b>~20:30 · Control.</b> Debe haber triplicado con pH 4,0–4,2. Un 4,3 también vale, pero disuelve muy bien la madre y no pases de 26 °C por la noche.</li>
+      <li data-at="a:4.5"><b>Refresco 2.</b> <span class="rf" data-k="2">50 g madre + 50 g harina + 23 g agua</span>. Si la madre salió muy húmeda del baño, baja el agua al 38 % (100 : 100 : 38).</li>
+      <li data-at="a:8.5"><b>Refresco 3.</b> <span class="rf" data-k="3">50 g madre + 50 g harina + 23 g agua</span>. Vuelve al 42–45 %. Las cantidades salen de <a href="#hornada">Mi hornada</a>.</li>
+      <li class="ctrl" data-at="a:12.5"><b>Control.</b> Debe haber triplicado con pH 4,0–4,2. Un 4,3 también vale, pero disuelve muy bien la madre y no pases de 26 °C por la noche.</li>
     </ol>
   </div>
 
   <!-- 3 -->
   <div class="phase" style="--ph:var(--orange)">
-    <div class="phase-head"><h3>3 · Primer impasto</h3><span class="when"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span> · ~21:00</span></div>
+    <div class="phase-head"><h3>3 · Primer impasto</h3><span class="when"><span class="dn" data-o="-1" data-cap="1" data-fmt="wd">·</span> · ~<span id="w3"></span></span></div>
     <div class="chips"><span class="chip t">Masa final 26 °C</span><span class="chip t">Fermenta 26 °C (25,5–26,5)</span><span class="chip">12–14 h</span><span class="chip ph">Fin pH 5,2–5,4</span></div>
     <div class="callout warn cyc-banner"></div>
     <div class="grid2">
@@ -515,7 +517,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 
   <!-- 4 -->
   <div class="phase" style="--ph:var(--orange)">
-    <div class="phase-head"><h3>4 · Segundo impasto</h3><span class="when"><span class="dn" data-o="0" data-cap="1" data-fmt="wd">·</span> · ~10:45</span></div>
+    <div class="phase-head"><h3>4 · Segundo impasto</h3><span class="when"><span class="dn" data-o="0" data-cap="1" data-fmt="wd">·</span> · ~<span id="w4"></span></span></div>
     <div class="chips"><span class="chip c">1º impasto a 18–20 °C</span><span class="chip t">Masa final 24–26 °C · máx. 27</span><span class="chip c">Bassinage helado</span></div>
     <div class="callout warn cyc-banner"></div>
     <p class="note tnote"></p>
@@ -549,7 +551,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 
   <!-- 5 -->
   <div class="phase" style="--ph:var(--orange)">
-    <div class="phase-head"><h3>5 · Formado, carga y fermentación final</h3><span class="when"><span class="dn" data-o="0" data-cap="1" data-fmt="wd">·</span> · 12:35 →</span></div>
+    <div class="phase-head"><h3>5 · Formado, carga y fermentación final</h3><span class="when"><span class="dn" data-o="0" data-cap="1" data-fmt="wd">·</span> · <span id="w5"></span> →</span></div>
     <div class="chips"><span class="chip t">Bloque 45 min a 28 °C</span><span class="chip t">Molde a 30 °C, húmedo</span><span class="chip ph">pH antes de hornear 5,1–5,2</span></div>
     <p class="note tnote"></p>
     <div class="grid2">
@@ -580,7 +582,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 
   <!-- 6 -->
   <div class="phase" style="--ph:var(--cocoa)">
-    <div class="phase-head"><h3>6 · Decoración y horneado</h3><span class="when"><span class="dn" data-o="0" data-cap="1" data-fmt="wd">·</span> ~20:20 o <span class="dn" data-o="1" data-cap="0" data-fmt="wd">·</span> ~10:30</span></div>
+    <div class="phase-head"><h3>6 · Decoración y horneado</h3><span class="when"><span id="w6a"><span class="dn" data-o="0" data-cap="1" data-fmt="wd">·</span> ~<span id="w6"></span> o </span><span class="dn" data-o="1" data-cap="0" data-fmt="wd">·</span> ~10:30</span></div>
     <div class="chips"><span class="chip">Calor estático</span><span class="chip">Sin vapor</span><span class="chip t">Sonda 92 °C en el centro</span></div>
     <p class="note tnote"></p>
     <div class="grid2">
@@ -673,7 +675,7 @@ body.printall .only-cacao{display:revert} body.printall tr.only-cacao{display:ta
 <script>
 (function(){
 const S=['300 g','500 g','750 g','900 g'], IDX=[0,1,2,3];
-const DOC_DATE='2026-12-19'; /* fecha de la última revisión del dossier: actualizar en cada cambio */
+const DOC_DATE='2026-12-25'; /* fecha de la última revisión del dossier: actualizar en cada cambio */
 const fmt=n=>{if(typeof n==='string')return n;const r=Math.round(n*10)/10;return (Number.isInteger(r)?String(r):r.toFixed(1).replace('.',','))+' g'};
 const fmtN=n=>{const r=Math.round(n);return r.toLocaleString('es-ES')};
 /* columnas: molde 300 · 500 · 750 · 900 g (750 = 500 × 1,5, cuadrado con 900 ÷ 1,2) */
@@ -706,6 +708,7 @@ function totals(i){
 }
 function row(name,vals,cls){return `<tr class="${cls||''}"><td>${name}</td>${vals.map(v=>`<td class="n">${fmt(v)}</td>`).join('')}</tr>`}
 function render(){
+  setSchedule();
   const pl=planCycles(counts); CYC=pl.cycles; CYC_N=CYC.length; ACT=Math.min(ACT,CYC_N-1); CN=CYC[ACT];
   body.classList.toggle('cyc-later',ACT>0);
   body.classList.toggle('cyc-rest',ACT>0&&!CN.some(x=>x));
@@ -776,7 +779,8 @@ function render(){
   const lit=Math.max(1,Math.ceil((ACT>0?piece:inF*2.44)/250));
   document.getElementById('bano').textContent=`${lit} L de agua tibia + ${lit*2} g de azúcar`;
   document.querySelectorAll('.rf').forEach(el=>{const [m,h]=RF[+el.dataset.k];el.textContent=`${m} g madre + ${m} g harina + ${Math.round(m*h)} g agua`});
-  const rfName=[`${dayW(-2,1)} 20:00`,`${dayW(-1,1)} 08:30 · 1º`,`12:30 · 2º`,`16:30 · 3º`];
+  const hq=h=>{let m=Math.round((((8+h)%24)+24)%24*60);return `${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
+  const rfName=[`${dayW(-2,1)} 20:00`,`${dayW(-1,1)} ${hq(.5-SH)} · 1º`,`${hq(4.5-SH)} · 2º`,`${hq(8.5-SH)} · 3º`];
   const rrow=(n,m,h,label)=>`<tr><td>${n}</td><td class="n">${m} g${label||''}</td><td class="n">${m} g</td><td class="n">${Math.round(m*h)} g</td><td class="n">${fmtN(m*(2+h))} g</td></tr>`;
   document.getElementById('refrescos').innerHTML=(ACT===0?(liqOn?`<tr class="only-liq"><td>${dayW(-4,1)} · conversión</td><td class="n">${inW} g líq.</td><td class="n">${inW*2} g</td><td class="n">${Math.round(inW*0.75)} g</td><td class="n">${fmtN(inW*3.75)} g</td></tr><tr class="only-liq"><td>${dayW(-3,1)} · refuerzo</td><td class="n">${inTh} g</td><td class="n">${inTh} g</td><td class="n">${Math.round(inTh*0.44)} g</td><td class="n">${fmtN(inTh*2.44)} g</td></tr>`:'')+rrow(rfName[0],inF,.44)
       :`<tr><td>Pieza guardada del ciclo ${ACT}</td><td class="n">${piece} g</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>`)
@@ -804,6 +808,10 @@ function render(){
    : `<dt>Sin moldes</dt><dd>—</dd>`;
   renderTandas();
   stepHours();
+  {const t=tl(0),hq=h=>{let m=Math.round((((8+h)%24)+24)%24*60);return `${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
+   const parts=[];if(S1>0)parts.push(`1º impasto de ${13-S1>=12.5?'12 h 30 min':'12 h'}`);if(SH>0)parts.push(`día de la madre desde las ${hq(-SH)}`);
+   document.getElementById('ff-note').textContent=t.freno?`Con ${FF} h no llega al horno antes de las 21:00 ni adelantando el plan: la tanda A pasa al freno y se hornea a la mañana siguiente.`
+     :`Horno de la tanda A hacia las ${hq(t.oven)}.${parts.length?' Para no hornear tarde: '+parts.join(' y ')+'.':''}`;}
   {const ds=cn=>[3,2,1,0].map(i=>cn[i]?`${cn[i]} × ${S[i]}`:'').filter(Boolean).join(' + ');
    const others=CYC.map((cn,c)=>({cn,c})).filter(x=>x.c!==ACT&&x.cn.some(Boolean)).map(x=>{const d=dayAbs(x.c);return `ciclo ${x.c+1} (${ds(x.cn)}, horno el ${DN[d.getDay()]} ${d.getDate()})`});
    const html=CYC_N>1&&CN.some(Boolean)?`<b>Ciclo ${ACT+1} de ${CYC_N}: estas cantidades son solo para ${ds(CN)} de tus ${ds(counts)}.</b><span>El resto va en otro día: ${others.join('; ')}, cada uno con su propio 1º impasto. No repartas el 1º impasto de un ciclo entre ciclos ni hagas dos ciclos el mismo día. Para ver otro ciclo, cámbialo en Mi hornada.</span>`:'';
@@ -876,12 +884,16 @@ function pack(mass,cn){
 }
 const bdesc=b=>[3,2,1,0].map(i=>{const c=b.items.filter(x=>x===i).length;return c?`${c}×${S[i].replace(' g','')}`:''}).filter(Boolean).join(' + ');
 const bsum=(b,f)=>b.items.reduce((a,i)=>a+f(i),0);
-const MIX=1+50/60, T2=26.75, STEP=MIX+1/6;  /* 2º impasto de la tanda A: día D 10:45; cada tanda, 1 h 50 de amasado con espiral + 10 min para lavar el bol */
+const MIX=1+50/60, STEP=MIX+1/6;
+/* fermentación final (FF, h). Para que la tanda A vaya al horno hacia las 20:20 (h 36,33):
+   primero se acorta el 1º impasto hasta 1 h (S1, queda en 12 h) y luego se adelanta el día de la madre hasta 1,5 h (SH). */
+let FF=8, SH=0, S1=0, T2=26.75;
+function setSchedule(){const need=Math.max(0,FF-6.5);S1=Math.min(1,need);SH=Math.min(1.5,need-S1);T2=26.75-SH-S1;}  /* 2º impasto de la tanda A: día D 10:45; cada tanda, 1 h 50 de amasado con espiral + 10 min para lavar el bol */
 const CUT=37;  /* día D 21:00: no se hornea más tarde; esas tandas pasan la noche con freno */
 /* tandas que caben en un día: las que pasan al molde como tarde a las 21:00 */
 const maxBatches=()=>{let k=0;while(T2+k*STEP+MIX+1.25<=CUT)k++;return Math.max(1,k)};
-const tl=k=>{const s=T2+k*STEP, mix=s+MIX, oven=mix+7.75;
-  return oven>CUT?{s,mix,mold:mix+1.25,oven:50.5,out:51.8,freno:true}:{s,mix,mold:mix+1.25,oven,out:mix+9.05,freno:false}};
+const tl=k=>{const s=T2+k*STEP, mix=s+MIX, oven=mix+1.25+FF;
+  return oven>CUT?{s,mix,mold:mix+1.25,oven:50.5,out:51.8,freno:true}:{s,mix,mold:mix+1.25,oven,out:oven+1.3,freno:false}};
 function hhmmAbs(h){const t=8+h, day=Math.floor(t/24)-1, d=dayAbs(day);let H=Math.floor(t)%24,M=Math.round((t-Math.floor(t))*60);if(M===60){M=0;H=(H+1)%24}
   return `${DS[d.getDay()]} ${d.getDate()} ${String(H).padStart(2,'0')}:${String(M).padStart(2,'0')}`}
 function hhmm(h){const t=8+h, day=Math.floor(t/24)-1;let H=Math.floor(t)%24,M=Math.round((t-Math.floor(t))*60);if(M===60){M=0;H=(H+1)%24}
@@ -946,7 +958,7 @@ const camCap=()=>{const v=parseFloat(String(camIn.value).replace(',','.'));retur
 function chamberIv(cn,c){
   const B=pack(totals,cn), capG=capKg()*1000, off=24*c, tag=CYC_N>1||c>0?` del ciclo ${c+1}`:'';
   const tot1=cn.reduce((a,x,i)=>a+x*imp1T(i),0), n1=!tot1?0:(tot1>capG?pack(imp1T,cn).length:1);
-  const iv=[]; if(n1) iv.push([13+off,26+off,n1*BOWL,'1º impasto'+tag,false]);
+  const iv=[]; if(n1) iv.push([13-SH+off,26-SH-S1+off,n1*BOWL,'1º impasto'+tag,false]);
   B.forEach((b,k)=>{const t=tl(k),u=b.items.reduce((a,i)=>a+UNITS[i],0),L='tanda '+LET[k]+tag;
     iv.push([t.mix+off,t.mold+off,BOWL,'reposo en bloque de la '+L,true]);
     if(t.freno){iv.push([t.mold+off,CUT+off,u,'moldes de la '+L,false]);iv.push([47+off,t.oven+off,u,'moldes de la '+L+' (reactivación)',false]);}
@@ -994,7 +1006,9 @@ const nf=v=>String(Math.round(v*10)/10).replace('.',',');
 /* hora de cada paso: referencias a la tanda A del ciclo que se ve */
 function stepHours(){
   const t=tl(0), hm=h=>{let m=Math.round(((h%24)+24)%24*60/5)*5+8*60;m=((m%1440)+1440)%1440;return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
-  const base={a:0,s:t.s,m:t.mix,d:t.mold,o:t.oven,u:t.out};
+  const base={a:-SH,s:t.s,m:t.mix,d:t.mold,o:t.oven,u:t.out};
+  const W=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  W('w2',`${hm(-SH)} – ${hm(12.5-SH)}`);W('w3',hm(13-SH));W('w4',hm(t.s));W('w5',hm(t.mix));W('w6',hm(t.oven));{const a=document.getElementById('w6a');if(a)a.hidden=!!t.freno;}
   document.querySelectorAll('[data-at]').forEach(el=>{const [k,v]=el.dataset.at.split(':');
     const txt=k==='r'?`${hm(t.mold)} → ~${hm(t.oven)}`:k==='c'?`${hm(t.out)} → ${hm(t.out+12)}`:hm(base[k]+(+v||0));
     let sp=el.querySelector(':scope > .sthr'); if(!sp){sp=document.createElement('span');sp.className='sthr';el.prepend(sp)} sp.textContent=txt;});
@@ -1025,6 +1039,9 @@ function renderCam(){
   if(over) document.getElementById('cam-msg').textContent=`No cabe en tu cámara: el ${hhmmAbs(c.hard.at)} coinciden ${c.hard.who.join(' y ')} (${nf(c.hard.v)} plazas). Quita panettones o amplía la cámara.`;
   return {c,cap,over};
 }
+{const v=parseFloat(store.get('pan-ff'));if([6,7,8,9,10].includes(v))FF=v;}
+const ffIn=document.getElementById('ff');ffIn.value=String(FF);
+ffIn.addEventListener('change',()=>{FF=+ffIn.value;store.set('pan-ff',String(FF));ACT=0;render()});
 camIn.addEventListener('input',()=>{store.set('pan-cam',camIn.value);document.getElementById('cam-msg').textContent='';ACT=0;render()});
 
 /* gantt: h0 = víspera del horno a las 08:00 (día de la madre). Abarca desde el primer paso del ciclo hasta que el último panettone se ha enfriado */
@@ -1032,19 +1049,19 @@ function gantt(){
   const liq=tL.checked, B2=pack(totals), nb=Math.max(1,B2.length), capG=capKg()*1000;
   const tot1=CN.reduce((a,c,i)=>a+c*imp1T(i),0), n1=tot1>capG?pack(imp1T).length:1;
   const lanes=[], restDay=!CN.some(x=>x);
-  if(!restDay){const prep=ACT===0?[[-46,-37,'c-madre','Naranja confitada','y chocolate al congelador'],[1,5,'c-madre','Crema y glassa','durante la mañana']]:[[1,5,'c-madre','Crema y glassa','nuevas para este ciclo']];
-    if(cacao()) prep.push([10.5,13,'c-madre','Pasta de cacao','']);
+  if(!restDay){const prep=ACT===0?[[-46,-37,'c-madre','Naranja confitada','y chocolate al congelador'],[1-SH,5-SH,'c-madre','Crema y glassa','durante la mañana']]:[[1-SH,5-SH,'c-madre','Crema y glassa','nuevas para este ciclo']];
+    if(cacao()) prep.push([10.5-SH,13-SH,'c-madre','Pasta de cacao','']);
     lanes.push(['Preparaciones',prep]);
   }
   const madre=[];
   if(ACT===0){
     if(liq) madre.push([-72,-70,'c-temp','Atemperar',''],[-70,-66,'c-madre','Conversión','28 °C'],[-66,-48,'c-cold','Nevera',''],[-48,-46,'c-temp','Atemperar',''],[-46,-44,'c-madre','Refuerzo',''],[-44,-13.5,'c-cold','Nevera','']);
     madre.push([-13.5,-12,'c-temp','Atemperar','1–2 h'],[-12,-10.5,'c-madre','Refresco','20:00'],[-10.5,0,'c-cold','Nevera','']);
-  } else madre.push([-11.5,0,'c-cold','Pieza en nevera','del ciclo '+ACT]);
-  madre.push([0,.4,'c-madre','Baño',''],[.5,12.5,'c-madre','3 refrescos','28 °C']);
-  if(ACT<CYC_N-1) madre.push([12.5,24,'c-cold','Pieza','para el ciclo '+(ACT+2)]);
+  } else madre.push([-11.5-SH,-SH,'c-cold','Pieza en nevera','del ciclo '+ACT]);
+  madre.push([-SH,.4-SH,'c-madre','Baño',''],[.5-SH,12.5-SH,'c-madre','3 refrescos','28 °C']);
+  if(ACT<CYC_N-1) madre.push([12.5-SH,24-SH,'c-cold','Pieza','para el ciclo '+(ACT+2)]);
   lanes.push(['Masa madre',madre]);
-  if(!restDay) lanes.push(['1º impasto',[[13,26,'c-masa',n1>1?`1º impasto · ${n1} tandas`:'1º impasto','26 °C · 12–14 h'],[26,26.75,'c-cold','','']]]);
+  if(!restDay) lanes.push(['1º impasto',[[13-SH,26-SH-S1,'c-masa',n1>1?`1º impasto · ${n1} tandas`:'1º impasto',`26 °C · ${S1>=1?12:13-S1} h`],[26-SH-S1,T2,'c-cold','','']]]);
   let end=52;
   for(let k=0;k<(restDay?0:nb);k++){const t=tl(k);
     const head=[[t.s,t.mix,'c-masa','2º','masa 24–26 °C'],[t.mix,t.mold,'c-masa','Bloque','']];
