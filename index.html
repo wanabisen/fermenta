@@ -2362,10 +2362,10 @@
             { name: 'Crema pastelera',           g: 7,  note: 'Fría de nevera' },
             { name: 'Miel / vainilla',           g: 5,  note: '' },
             { name: 'Azúcar',                    g: 22, note: '' },
-            { name: 'Sal',                       g: 4,  note: '' },
+            { name: 'Sal',                       g: 2,  note: '≈1% de la harina total' },
             { name: 'Yemas',                     g: 32, note: 'Frías' },
             { name: 'Mantequilla',               g: 47, note: 'Pomada (no derretida)' },
-            { name: 'Agua bassinage',            g: 37, note: 'Helada' },
+            { name: 'Agua bassinage',            g: 37, note: 'Helada · en hilos; para en cuanto deje de absorber, aunque sobre' },
             { name: 'Chocolate (congelado)',     g: 91, note: 'Congelado hasta el último momento' },
         ];
 
@@ -2378,12 +2378,29 @@
             { name: 'La Glassa (cobertura crujiente)', desc: '75g harina de almendra + 100g azúcar blanco + 10g maicena + 35-40g clara. Mezcla con tenedor (NO montar). Debe quedar pasta densa y opaca. Reposo en nevera hasta el domingo.', warn: 'Si queda líquida añade maicena de 2 en 2g. Nunca montar las claras.' },
         ];
 
+        // Fase previa: fortalecer la madre (3-5 días antes de hornear)
+        const PANETTONE_STRENGTHEN = [
+            { name: 'Cámara', desc: '28°C reales, comprobados con un termómetro dentro.' },
+            { name: 'Rutina', desc: '2 refrescos al día a 28°C, proporción 1:1:0.45 (madre : harina W415 : agua). Ejemplo: 50g + 50g + 23g.' },
+            { name: 'Agua', desc: 'A 30-35°C, para que la madre quede a 26-28°C.' },
+            { name: 'Si no puedes atenderla', desc: 'Refresco 1:2 (madre : harina), rulo en film y a la nevera. Al sacarla, a 28°C hasta que esté tensa antes del siguiente refresco.' },
+            { name: 'Si huele a vinagre o el pH baja de 4.0', desc: 'Bagnetto antes del refresco.' },
+        ];
+        const PANETTONE_READY = [
+            'Triplica en 3.5-4h a 28°C (doblar no basta)',
+            'Olor a yogur suave, no a vinagre',
+            'pH 4.1-4.3 en el punto',
+        ];
+        const PANETTONE_NOT_READY = 'Si no lo cumple: no hagas panettone. Sigue con la rutina 1-2 días más.';
+
         // Danger signals
         const PANETTONE_DANGERS = [
-            { problem: 'Madre poco activa', signal: 'No dobla en 4h · huele a vinagre · pH > 4.3', fix: 'Repite bagnetto + un refresco extra antes de continuar.' },
-            { problem: 'Masa sobrecalentada (2º impasto)', signal: 'T masa > 26°C durante el amasado', fix: 'Para la amasadora. Mete la masa 15 min en nevera y retoma.' },
+            { problem: 'Madre sin fuerza', signal: 'Tarda más de 4h en doblar a 28°C', fix: 'No hagas panettone. Vuelve a la rutina de 2 refrescos al día 1-2 días más, hasta que triplique en 3.5-4h en 3 refrescos seguidos.' },
+            { problem: 'Madre ácida', signal: 'Huele a vinagre · pH < 4.0', fix: 'Bagnetto antes del siguiente refresco y sigue con la rutina.' },
+            { problem: 'Fermentación final demasiado lenta', signal: 'Más de 8h a 30°C sin llegar a 1 dedo del borde (sin contar el freno nocturno)', fix: 'Comprueba con un termómetro que la cámara está a 30°C reales y espera a 1 dedo del borde. Para la próxima, fortalece más la madre: le faltaba fuerza.' },
+            { problem: 'Masa sobrecalentada (2º impasto)', signal: 'T masa por encima de 26-27°C durante el amasado', fix: 'Para la amasadora. Mete la masa 15 min en nevera y retoma.' },
             { problem: 'Glassa demasiado líquida', signal: 'Cae de la cuchara sin resistencia', fix: 'Añade maicena de 2 en 2g. Nunca montar las claras.' },
-            { problem: '1º impasto no triplica', signal: 'Menos de x3 en 14h · pH < 5.2', fix: 'No continues. La madre no estaba lista. Revisa Fase 2.' },
+            { problem: '1º impasto no triplica', signal: 'Menos de x3 en 14h · pH < 5.2', fix: 'No continues. La madre no estaba lista. Vuelve a la fase Fortalecer la madre.' },
             { problem: 'Glassa quemada por el chocolate', signal: 'Color negro antes de los 30 min (900g) o 25 min (500g)', fix: 'Cubre con aluminio inmediatamente y baja 5°C.' },
             { problem: 'Cúpula que no sube', signal: 'Masa plana tras fermentación final', fix: 'T de fermentación baja o masa ácida. Comprueba pH.' },
             { problem: 'Chocolate que mancha la miga de gris', signal: 'Miga con vetas oscuras uniformes', fix: 'El chocolate se derritió parcialmente. La próxima vez congela más tiempo.' },
@@ -4270,7 +4287,13 @@
                 lines.push('\nReceta: Víctor Molina Pitarch · V2.0');
                 lines.push(`Harina Manitoba El Amasadero W415\n`);
 
-                lines.push(`━━━ FASE 0 · PREPARACIÓN PREVIA (${dayName(-3).toUpperCase()}) ━━━`);
+                lines.push(`━━━ FASE PREVIA · FORTALECER LA MADRE (3-5 días antes: ${dayName(-5).toUpperCase()} A ${dayName(-2).toUpperCase()}) ━━━`);
+                PANETTONE_STRENGTHEN.forEach(p => lines.push(`  • ${p.name}: ${p.desc}`));
+                lines.push('  Madre lista (3 refrescos seguidos):');
+                PANETTONE_READY.forEach(r => lines.push(`  ✓ ${r}`));
+                lines.push(`  ⚠️ ${PANETTONE_NOT_READY}`);
+
+                lines.push(`\n━━━ FASE 0 · PREPARACIÓN PREVIA (${dayName(-3).toUpperCase()}) ━━━`);
                 PANETTONE_PREP.forEach(p => {
                     lines.push(`\n• ${p.name}`);
                     lines.push(`  ${p.desc}`);
@@ -4282,6 +4305,7 @@
                     lines.push(`  ${i.name}: ${round(i.g, 1)}g${i.note ? ' (' + i.note + ')' : ''}`);
                 });
                 lines.push(`  Total: ${round(impasto1Total, 0)}g`);
+                lines.push('  Masa por debajo de 26-27°C al final del amasado');
                 lines.push('  Fermentación: 25-26°C · 12-14h · debe TRIPLICAR · pH ideal 5.2-5.4');
 
                 lines.push(`\n━━━ FASE 4 · SEGUNDO IMPASTO (${dayName(0).toUpperCase()} MAÑANA) ━━━`);
@@ -4289,7 +4313,8 @@
                     lines.push(`  ${i.name}: ${round(i.g, 1)}g${i.note ? ' (' + i.note + ')' : ''}`);
                 });
                 lines.push(`  Total añadido: ${round(impasto2Total, 0)}g`);
-                lines.push('  Temperatura ideal: 24-26°C · test de membrana translúcida');
+                lines.push('  Bassinage: en hilos, y para en cuanto la masa deje de absorber, aunque sobre agua');
+                lines.push('  Temperatura ideal: 24-26°C, siempre por debajo de 26-27°C · test de membrana translúcida');
 
                 lines.push('\n━━━ FASE 6 · HORNEADO ━━━');
                 lines.push(`  Temperatura: ${moldData.bakeTemp}°C`);
@@ -4318,19 +4343,25 @@
             };
 
             // Checklist items
+            const strengthenDays = `${dayName(-5)} a ${dayName(-2)}`;
             const allChecks = [
+                ...(liquidStarter ? [{ id: 'conversion', day: `${dayName(-7)}-${dayName(-6)} (semana anterior)`, text: 'Conversión líquida → sólida completada, antes de fortalecer' }] : []),
+                { id: 'fort_camara',    day: strengthenDays, text: 'Cámara a 28°C reales, comprobados con un termómetro dentro' },
+                { id: 'fort_rutina',    day: strengthenDays, text: '2 refrescos al día 1:1:0.45 a 28°C · agua a 30-35°C · madre a 26-28°C' },
+                { id: 'fort_triplica',  day: strengthenDays, text: 'Madre lista: triplica en 3.5-4h a 28°C en 3 refrescos seguidos' },
+                { id: 'fort_olor_ph',   day: strengthenDays, text: 'Madre lista: olor a yogur suave y pH 4.1-4.3 en el punto' },
                 { id: 'prep_naranja',   day: dayName(-3),  text: 'Naranja confitada hecha y secando en rejilla' },
                 { id: 'prep_choco',     day: dayName(-3),  text: 'Chocolate troceado en el congelador' },
                 { id: 'prep_aux',       day: dayName(-3),  text: 'Pasta de naranja, crema pastelera y glassa en nevera' },
-                ...(liquidStarter ? [{ id: 'conversion', day: dayName(-4) + '-' + dayName(-3), text: 'Conversión líquida → sólida completada' }] : []),
                 { id: 'fri_refresh',    day: dayName(-2), text: 'Refresco de activación. Madre dura en nevera' },
-                { id: 'sat_bagnetto',   day: dayName(-1),  text: 'Bagnetto + 3 refrescos completos · pH 4.1' },
-                { id: 'sat_impasto1',   day: dayName(-1) + ' noche', text: '1er impasto amasado y en fermentación 25-26°C' },
+                { id: 'sat_bagnetto',   day: dayName(-1),  text: 'Bagnetto + 3 refrescos completos · triplica en 3.5-4h · pH 4.1-4.3' },
+                { id: 'sat_impasto1',   day: dayName(-1) + ' noche', text: '1er impasto con la masa por debajo de 26-27°C y en fermentación 25-26°C' },
                 { id: 'sun_triplica',   day: dayName(0), text: '1er impasto triplicado · pH > 5.2 · OK para continuar' },
-                { id: 'sun_impasto2',   day: dayName(0), text: '2º impasto OK · T 24-26°C · membrana translúcida' },
+                { id: 'sun_bassinage',  day: dayName(0), text: 'Bassinage en hilos, parando en cuanto la masa deja de absorber' },
+                { id: 'sun_impasto2',   day: dayName(0), text: '2º impasto OK · masa por debajo de 26-27°C · membrana translúcida' },
                 { id: 'sun_choco',      day: dayName(0), text: 'Chocolate aún congelado al incorporarlo' },
                 { id: 'sun_pirlado',    day: dayName(0), text: 'Pirlado doble · cargado en molde' },
-                { id: 'sun_ferm_final', day: dayName(0), text: 'Fermentación final: cuerpo a 1 dedo del borde · pH 5.1-5.2' },
+                { id: 'sun_ferm_final', day: dayName(0), text: 'Fermentación final: cuerpo a 1 dedo del borde en 8h o menos · pH 5.1-5.2' },
                 { id: 'sun_glassa',     day: dayName(0), text: 'Piel secada 10 min · glassa aplicada · almendras + perlado' },
                 { id: 'sun_horno',      day: dayName(0), text: `Horneado ${moldData.bakeTemp}°C · sonda lista para 92°C` },
                 { id: 'sun_volteo',     day: dayName(0), text: 'VOLTEO inmediato · enfriar 12h boca abajo' },
@@ -4359,6 +4390,34 @@
                     {printAll && <h2 className="print-h">📜 Proceso</h2>}
                     {(printAll || activeTab === 'process') && (
                         <div className="animate-in">
+                            {/* Fase previa — Fortalecer la madre */}
+                            <div className="phase-card">
+                                <div className="phase-card-header">
+                                    <div className="phase-card-title">💪 Fase previa · Fortalecer la madre</div>
+                                    <span className="phase-day">{dayName(-5)} a {dayName(-2)}</span>
+                                </div>
+                                <div style={{fontSize: '0.83rem', color: 'var(--text-soft)', marginBottom: '0.5rem', lineHeight: 1.55}}>
+                                    Empieza entre 3 y 5 días antes de hornear.{liquidStarter ? ' Si partes de madre líquida, conviértela antes.' : ''}
+                                </div>
+                                <table className="recipe-table" style={{marginBottom: '0.6rem'}}>
+                                    <tbody>
+                                        {PANETTONE_STRENGTHEN.map(p => (
+                                            <tr key={p.name}><td style={{width: '32%', color: 'var(--text-soft)', fontWeight: 600}}>{p.name}</td><td>{p.desc}</td></tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                                <div className="info-note" style={{fontSize: '0.8rem'}}>
+                                    <strong>Madre lista</strong>, si lo cumple en 3 refrescos seguidos:
+                                    <ul style={{paddingLeft: '1.2rem', marginTop: '0.3rem'}}>
+                                        {PANETTONE_READY.map(r => <li key={r}>{r}</li>)}
+                                    </ul>
+                                </div>
+                                <div className="danger-box">
+                                    <div className="danger-box-title">⚠️ Antes de seguir</div>
+                                    {PANETTONE_NOT_READY}
+                                </div>
+                            </div>
+
                             {/* Phase 0 — Prep */}
                             <div className="phase-card">
                                 <div className="phase-card-header">
@@ -4399,16 +4458,16 @@
                                     <span className="phase-day">{dayName(-1)} mañana</span>
                                 </div>
                                 <div style={{fontSize: '0.85rem', color: 'var(--text-soft)', marginBottom: '0.6rem', lineHeight: 1.55}}>
-                                    <strong style={{color: 'var(--text)'}}>Objetivo:</strong> <span className="ph-pill ok">pH 4.1</span> y fuerza bruta.
+                                    <strong style={{color: 'var(--text)'}}>Objetivo:</strong> <span className="ph-pill ok">pH 4.1-4.3</span> y que triplique en 3.5-4h.
                                 </div>
                                 <table className="recipe-table" style={{marginBottom: '0.5rem'}}>
                                     <tbody>
                                         <tr><td style={{width: '70px', color: 'var(--text-soft)', fontWeight: 600}}>07:30</td><td><strong>Bagnetto:</strong> rodajas de 1cm en 1L agua tibia + 2g azúcar · 20 min · escurrir bien. Lava el exceso de ácido acético.</td></tr>
-                                        <tr><td style={{color: 'var(--text-soft)', fontWeight: 600}}>08:30</td><td><strong>Ciclo 3 refrescos:</strong> proporción 1:1:0.45 · 28°C · 3.5-4h por ciclo. pH final ideal 4.1 (rango 4.0-4.2).</td></tr>
+                                        <tr><td style={{color: 'var(--text-soft)', fontWeight: 600}}>08:30</td><td><strong>Ciclo 3 refrescos:</strong> proporción 1:1:0.45 · 28°C · 3.5-4h por ciclo. Agua a 30-35°C. pH final 4.1-4.3.</td></tr>
                                     </tbody>
                                 </table>
                                 <div className="info-note" style={{fontSize: '0.78rem'}}>
-                                    <strong>Sin pHmetro:</strong> la madre está lista cuando dobla en menos de 4h y huele a yogur fresco (ácido láctico), no a vinagre. Alveolado regular, sin burbujas grandes.
+                                    <strong>Sin pHmetro:</strong> la madre está lista cuando triplica en 3.5-4h (doblar no basta) y huele a yogur suave (ácido láctico), no a vinagre. Alveolado regular, sin burbujas grandes.
                                 </div>
                             </div>
 
@@ -4419,7 +4478,8 @@
                                     <span className="phase-day">{dayName(-1)} noche</span>
                                 </div>
                                 <div style={{fontSize: '0.83rem', color: 'var(--text-soft)', marginBottom: '0.5rem', lineHeight: 1.55}}>
-                                    <strong style={{color: 'var(--text)'}}>Fermentación:</strong> 25-26°C · 12-14h. Debe <strong>TRIPLICAR</strong> volumen.
+                                    <strong style={{color: 'var(--text)'}}>Al terminar de amasar:</strong> masa por debajo de 26-27°C.
+                                    <br/><strong style={{color: 'var(--text)'}}>Fermentación:</strong> 25-26°C · 12-14h. Debe <strong>TRIPLICAR</strong> volumen.
                                     <br/><strong style={{color: 'var(--text)'}}>pH final:</strong> <span className="ph-pill ok">5.2-5.4</span>
                                 </div>
                                 <div className="danger-box">
@@ -4436,7 +4496,7 @@
                                     <span className="phase-day">{dayName(0)} mañana</span>
                                 </div>
                                 <div style={{fontSize: '0.83rem', color: 'var(--text-soft)', marginBottom: '0.6rem', lineHeight: 1.55}}>
-                                    Amasado intensivo. Controla la temperatura de la masa en todo momento — <strong>no debe superar 26°C.</strong>
+                                    Amasado intensivo. Controla la temperatura de la masa en todo momento — <strong>debe terminar por debajo de 26-27°C.</strong>
                                 </div>
                                 <div style={{fontSize: '0.82rem', color: 'var(--text)', lineHeight: 1.65}}>
                                     <div style={{marginBottom: '0.35rem'}}><strong>Orden de amasado:</strong></div>
@@ -4445,12 +4505,12 @@
                                         <li>Azúcar + yemas · alternar en 3-4 tandas, recuperar velo entre cada una</li>
                                         <li>Aromas: sal + miel + pasta naranja + crema pastelera</li>
                                         <li>Mantequilla en pomada, añadir despacio, recuperar velo</li>
-                                        <li>Bassinage (agua helada) en hilos muy finos. Para si T &gt; 26°C</li>
+                                        <li>Bassinage (agua helada) en hilos muy finos. <strong>Para en cuanto la masa deje de absorber, aunque sobre agua</strong>, o si se acerca a 26-27°C</li>
                                         <li>Chocolate <strong>congelado</strong>: 1 min a velocidad mínima, solo integrar</li>
                                     </ol>
                                 </div>
                                 <div className="info-note" style={{marginTop: '0.7rem', fontSize: '0.78rem'}}>
-                                    <strong>Test de membrana:</strong> estira un trozo entre los dedos. Debe ser translúcida sin romperse. Temp final: 24-26°C.
+                                    <strong>Test de membrana:</strong> estira un trozo entre los dedos. Debe ser translúcida sin romperse. Temp final: 24-26°C, siempre por debajo de 26-27°C.
                                 </div>
                             </div>
 
@@ -4465,7 +4525,7 @@
                                         <tr><td><strong>1.</strong> Reposo en bloque</td><td className="qty">45 min · 28°C, tapado</td></tr>
                                         <tr><td><strong>2.</strong> Pirlado</td><td className="qty">Bolear suave → 15 min → bolear fuerte</td></tr>
                                         <tr><td><strong>3.</strong> Cargar molde</td><td className="qty">{Math.round(moldData.loadCrudo)}g por molde</td></tr>
-                                        <tr><td><strong>4.</strong> Fermentación final</td><td className="qty">30°C, hasta 1 dedo del borde</td></tr>
+                                        <tr><td><strong>4.</strong> Fermentación final</td><td className="qty">30°C, hasta 1 dedo del borde · más de 8h es señal de peligro</td></tr>
                                     </tbody>
                                 </table>
                                 <div style={{fontSize: '0.83rem', color: 'var(--text-soft)', lineHeight: 1.55}}>
@@ -4610,7 +4670,7 @@
                             checks={checks}
                             onToggle={onToggleCheck}
                             onReset={onResetChecks}
-                            note="Proceso de 5 días: marca cada paso según avanzas. El progreso se guarda aunque cierres la página."
+                            note="Proceso de 6 días: marca cada paso según avanzas. El progreso se guarda aunque cierres la página."
                         />
                     )}
 
@@ -5652,7 +5712,7 @@
                                     </div>
                                     <div className="hero-stat">
                                         <div className="label">Proceso</div>
-                                        <div className="value" style={{fontSize: '1.3rem'}}>5 días</div>
+                                        <div className="value" style={{fontSize: '1.3rem'}}>6 días</div>
                                     </div>
                                     <div className="hero-stat">
                                         <div className="label">Hornea</div>
@@ -5905,7 +5965,7 @@
                                         <button className={`dough-btn ${doughType === 'panettone' ? 'active' : ''}`}
                                             onClick={() => setDoughType('panettone')}>
                                             <span className="top"><span className="emoji">🎄</span> Panettone</span>
-                                            <span className="sub">Chocolate · 5 días</span>
+                                            <span className="sub">Chocolate · 6 días</span>
                                         </button>
                                     </div>
                                 </div>
@@ -5954,8 +6014,9 @@
                                             {panLiquidStarter && (
                                                 <div style={{marginTop: '0.85rem', padding: '0.85rem 1rem', background: 'var(--cold-soft)', border: '1px solid var(--cold)', borderRadius: 'var(--radius-sm)', fontSize: '0.82rem', color: 'var(--text)', lineHeight: 1.55}}>
                                                     <div style={{fontWeight: 700, color: 'var(--cold)', marginBottom: '0.3rem'}}>Fase 0-bis · Conversión líquida → sólida</div>
-                                                    <strong>{panDayName(panBakeDay, -4)}:</strong> 20g madre líquida + 40g harina Manitoba + 15g agua tibia. Amasa fuerte (bola dura), 28°C hasta doblar, después nevera.
-                                                    <br/><strong>{panDayName(panBakeDay, -3)}:</strong> Saca el centro (50g), refresca con 50g harina + 22g agua. Forma rulo apretado, deja endurecer a t.a., nevera.
+                                                    <strong>{panDayName(panBakeDay, -7)} de la semana anterior:</strong> 20g madre líquida + 40g harina Manitoba + 15g agua tibia. Amasa fuerte (bola dura), 28°C hasta doblar, después nevera.
+                                                    <br/><strong>{panDayName(panBakeDay, -6)}:</strong> Saca el centro (50g), refresca con 50g harina + 22g agua. Forma rulo apretado, deja endurecer a t.a., nevera.
+                                                    <br/>Desde el {panDayName(panBakeDay, -5)}, sigue con la fase Fortalecer la madre.
                                                 </div>
                                             )}
                                         </div>
@@ -5973,7 +6034,7 @@
                                                 </select>
                                             </div>
                                             <div style={{fontSize: '0.78rem', color: 'var(--text-soft)', fontStyle: 'italic', marginTop: '0.5rem'}}>
-                                                Proceso de 5 días: empiezas el {panDayName(panBakeDay, -4)} y horneas el {panDayName(panBakeDay, 0)}. Todas las fases y el checklist se ajustan a este día.
+                                                {panLiquidStarter ? `Proceso de 8 días: conviertes la madre el ${panDayName(panBakeDay, -7)} de la semana anterior, la fortaleces desde el ${panDayName(panBakeDay, -5)}` : `Proceso de 6 días: empiezas a fortalecer la madre el ${panDayName(panBakeDay, -5)}`} y horneas el {panDayName(panBakeDay, 0)}. Si la madre ya está fuerte, puedes empezar hasta 3 días antes ({panDayName(panBakeDay, -3)}). Todas las fases y el checklist se ajustan a este día.
                                             </div>
                                         </div>
                                     </>
